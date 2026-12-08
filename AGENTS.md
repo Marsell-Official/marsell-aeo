@@ -1,37 +1,39 @@
-# Marsell MCP Operating Guide for AI Agents
+# For agents working in this repository
 
-This guide describes how coding and marketing agents (Claude Code, Antigravity, Codex, Cursor, OpenCode) connect to Marsell over MCP to inspect AEO/GEO visibility, review waiting work, and plan fixes safely.
+This repository is a free audit of how AI answer engines reach, read, cite and recommend a business. There are two things an agent does here: run the audit for a user, or change the tool.
 
-## Connection
+## Running an audit
 
-- **Endpoint:** `https://getmarsell.com/mcp`
-- **Transport:** Streamable HTTP with OAuth 2.1 sign-in (no static API key required).
-- **Claude Code:**
-  ```bash
-  claude mcp add --transport http marsell https://getmarsell.com/mcp
-  ```
+Follow [`skills/marsell-aeo/SKILL.md`](skills/marsell-aeo/SKILL.md). The short form:
 
-## Recommended Read -> Audit -> Plan Loop
+```bash
+python skills/marsell-aeo/scripts/aeo.py check https://example.com --html aeo-report.html
+```
 
-1. **Discover projects and state**
-   - Call `list_projects` to pick the active `brandId` (or omit when only one project exists).
-   - Call `get_overview` to inspect the current goal, weekly plan, active agents, and token balance.
-   - Call `get_brand` and `owner_facts_read` before drafting any copy or evaluating AI brand hallucinations, so every check uses the business's confirmed facts.
-2. **Inspect MarCo (SEO / AEO / GEO agent)**
-   - Call `agent_open` with `id: "seo"` to read the latest buyer and brand prompt results, cited listicles and press stories, share of voice, and readiness findings.
-   - Use `get_analytics` and `metrics_series` to cross-check Google Search Console queries, AI referral traffic, and page-2 opportunities.
-   - Call `agent_run_early` with `agent: "seo"` only when the owner asks to refresh checks immediately.
-3. **Review waiting items before creating new ones**
-   - Call `list_decisions` to see drafted answer pages, community replies, and outreach waiting for approval.
-   - Call `card_read` to inspect the full content of a card before asking the owner or calling `answer_decision`.
-   - Never approve spending, publishing, or outreach on the owner's behalf without explicit instruction.
-4. **Plan and execute fixes**
-   - Call `work_plan`, `slot_add`, `slot_move`, or `slot_drop` to schedule pages, videos, or posts in the weekly calendar.
-   - Call `pages_read` to check existing landing or answer pages before drafting new ones, avoiding keyword cannibalization.
-   - Call `learning_write` when a completed AEO fix produces a measurable shift on the next weekly check.
+Three rules the skill explains and that matter most:
 
-## Guardrails
+- Keep **cited**, **named** and **recommended** apart in everything you report. Never add them into one score.
+- Decide what an answer means by reading it. Never by searching its text for the name.
+- Record the engine that really answered. Do not write an answer on another engine's behalf.
 
-- Paid ad spend never starts from MCP; an agent can prepare campaigns, while spend starts only when the owner clicks Start in Marsell.
-- Brand setup (`fill_setup`, `set_offer`, `add_products`, `owner_fact_set`) spends zero Marsell tokens.
-- Always distinguish **cited** (URL listed), **named** (brand written in answer prose), and **recommended** (actively put forward for the buyer) when reporting AEO results.
+## Changing the tool
+
+- Python standard library only, 3.9 or newer. No dependency is added.
+- Every check states what it found, why it matters and how to fix it, and names the maker's own documentation where there is one. A check with no source it can point to says what it rests on in plain words.
+- The scorer counts. It does not classify text. A new judgment is a new label for the reader, not a keyword list.
+- No limit on what is read or shown unless it is a real bound, named where it is set.
+- Run the tests before you finish: `python -m unittest discover -s skills/marsell-aeo/scripts/tests`. They need no network: the crawl check is tested against the small broken site in `tests/demo_site.py`, and the engine calls against a local stand-in.
+- The reports in `examples/` are generated. After a change to a report, regenerate them with the commands in each example's README.
+
+## Working with Marsell over MCP
+
+Only when the user asks for it or already has Marsell connected. [`skills/marsell-aeo/references/marsell-mcp.md`](skills/marsell-aeo/references/marsell-mcp.md) has the connection and the tools.
+
+```bash
+claude mcp add --transport http marsell https://getmarsell.com/mcp
+```
+
+- Start with `list_projects`, then `get_app` for the map of that project, and `get_brand` and `owner_facts_read` before writing anything in the business's voice.
+- `agent_open` with `id: "seo"` reads the latest answer audit.
+- Read a waiting card whole with `card_read` before describing it. `answer_decision` answers in the owner's name: use it only for what the owner asked you to answer.
+- A tool that spends tokens says so in its description. Quote the cost first. Ad spend cannot be started over MCP.

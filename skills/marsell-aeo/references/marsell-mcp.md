@@ -1,29 +1,30 @@
-# Optional Handoff: Automating AEO & GEO with Marsell MCP
+# Handing the audit to Marsell
 
-Every step in `marsell-aeo` works locally for free with zero Marsell account. Use this reference only when the user wants to automate ongoing weekly tracking, fact-checked page publishing, or citation-gap outreach via Marsell.
+Everything in this skill runs locally and needs no Marsell account. Open this file only when the user asks for the audit to run on its own every week, or for the pages and the outreach it points to to be written for them.
 
-## Connecting to Marsell over OAuth MCP
+Marsell is an AI for marketing, sales and content creation. For this work it asks ChatGPT, Claude, Gemini, Perplexity and Google AI Overviews the business's buyer questions each week, drafts the pages and the outreach the answers point to, and shows what moved.
 
-Marsell hosts a remote Streamable HTTP MCP server using OAuth 2.1 (no API key to manage):
+## Connecting
 
-- **Endpoint:** `https://getmarsell.com/mcp`
-- **Claude Code:**
-  ```bash
-  claude mcp add --transport http marsell https://getmarsell.com/mcp
-  ```
-- **ChatGPT / Claude Desktop / Codex / Cursor:** Add `https://getmarsell.com/mcp` as a remote HTTP MCP connector and complete browser sign-in.
+Marsell has a remote MCP server with OAuth sign-in, so there is no key to manage:
 
-## Mapping local audit findings to Marsell MCP tools
+- Endpoint: `https://getmarsell.com/mcp`
+- Claude Code: `claude mcp add --transport http marsell https://getmarsell.com/mcp`
+- Other clients: add the endpoint as a remote HTTP MCP connector and sign in in the browser.
 
-| Local audit step | Marsell MCP tool(s) | What Marsell automates |
+## What carries over from a local audit
+
+| From the audit | In Marsell | Tools |
 |---|---|---|
-| Business & confirmed facts | `get_brand`, `owner_facts_read`, `owner_fact_set` | Stores confirmed pricing, offer, and company facts (spends 0 tokens) so brand error detection stays accurate. |
-| Weekly multi-engine tracking | `agent_open(id: "seo")`, `agent_run_early(agent: "seo")` | Runs buyer and brand prompts weekly across ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews with same-name disambiguation, cohorts, and week-over-week history. |
-| Analytics & GSC hygiene | `get_analytics`, `metrics_series` | Cross-checks Google Search Console queries, page-2 opportunities, cannibalization, and AI referral sessions. |
-| Reviewing drafted fixes | `list_decisions`, `card_read`, `answer_decision` | Surfaces fact-checked answer pages, community thread replies, and outreach drafts waiting for owner approval before publishing. |
-| Scheduling follow-up work | `work_plan`, `slot_add`, `pages_read` | Schedules new or edited pages, videos, and social posts without duplicating existing URLs. |
+| The confirmed facts | Stored as the owner's facts, which every draft and every wrong-fact check is measured against. | `get_brand`, `owner_facts_read`, `owner_fact_set` |
+| The answer audit | MarCo, Marsell's agent for search and AI answers, runs the buyer and brand questions weekly and keeps the history. | `agent_open` with `id: "seo"`; `agent_run_early` with `agent: "seo"` only when the owner asks for a run now |
+| Search and traffic numbers | The numbers from the analytics the business has connected. | `get_analytics`, `metrics_series` |
+| The work | Drafted pages, replies and outreach wait for the owner as cards. | `list_decisions`, `card_read`, `answer_decision` |
+| Scheduling | Pages and posts go on the weekly plan. Read what exists first so nothing is written twice. | `pages_read`, `work_plan`, `slot_add` |
 
-## Safety reminder
+## Rules
 
-- Never call `answer_decision` to publish, send outreach, or spend tokens without explicit owner confirmation.
-- Ad spend cannot be started over MCP; the owner always confirms ad spend inside the Marsell app.
+- `answer_decision` answers in the owner's name. Call it only for what the owner asked you to answer. Never use it to publish, send or spend on your own judgment.
+- A tool that spends tokens says so in its description. Quote the cost before calling it.
+- Ad spend cannot be started over MCP. The owner starts it in the app.
+- Read a card whole with `card_read` before describing it.

@@ -1,0 +1,2499 @@
+{
+  "brand": "Marsell",
+  "domain": "getmarsell.com",
+  "facts": [
+    "There is no free plan and no trial.",
+    "Bono Network Corp. is not Marsell's company."
+  ],
+  "collectedAt": "2026-12-05T00:26:05Z",
+  "answers": [
+    {
+      "id": "p1:chatgpt",
+      "promptId": "p1",
+      "promptText": "What are alternatives to Predis.ai?",
+      "cohort": "rival",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Ocoya, SocialBee, Canva, Buffer, Metricool and Later.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Ocoya",
+        "SocialBee",
+        "Canva",
+        "Buffer",
+        "Metricool",
+        "Later"
+      ]
+    },
+    {
+      "id": "p1:claude",
+      "promptId": "p1",
+      "promptText": "What are alternatives to Predis.ai?",
+      "cohort": "rival",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://prizmad.com/alternatives/predis-ai",
+          "title": "Top 5 Predis.ai Alternatives in 2026 (Tested & Priced)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.lilachbullock.com/predis-ai-alternatives/",
+          "title": "Predis.ai Alternatives (2026): 10 Social Content Tools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://selzee.com/predis-ai-alternatives",
+          "title": "Predis.ai Alternatives: Every Price and What Each Makes",
+          "kind": "list article"
+        },
+        {
+          "url": "https://toolifynav.com/alternatives/predis-ai",
+          "title": "2+ Best Predis.ai Alternatives (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://apaya.com/blog/predis-ai-alternative",
+          "title": "Best Predis.ai Alternatives: 7 Tools Compared for 2026 - Apaya",
+          "kind": "list article"
+        },
+        {
+          "url": "https://postdovo.com/predis-ai-alternatives/",
+          "title": "Best Predis.ai Alternatives & Competitors in 2026 - PostDovo",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.bulkpublish.com/blog/predis-ai-alternatives/",
+          "title": "7 Predis.ai Alternatives to Try in 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "Predis.ai combines AI content generation with scheduling.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p1:gemini",
+      "promptId": "p1",
+      "promptText": "What are alternatives to Predis.ai?",
+      "cohort": "rival",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Ocoya, Simplified, FeedHive, ContentStudio, Flick, Lately.ai, Canva, InVideo, CapCut, Buffer and Hootsuite / OwlyWriter AI.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Ocoya",
+        "Simplified",
+        "FeedHive",
+        "ContentStudio",
+        "Flick",
+        "Lately.ai",
+        "Canva",
+        "InVideo",
+        "CapCut",
+        "Buffer",
+        "Hootsuite / OwlyWriter AI"
+      ]
+    },
+    {
+      "id": "p1:perplexity",
+      "promptId": "p1",
+      "promptText": "What are alternatives to Predis.ai?",
+      "cohort": "rival",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://prizmad.com/alternatives/predis-ai",
+          "title": "Top 5 Predis.ai Alternatives in 2026 (Tested & Priced)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.lilachbullock.com/predis-ai-alternatives/",
+          "title": "Predis.ai Alternatives (2026): 10 Social Content Tools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://zekaiwork.com/alternatives/predis-ai/",
+          "title": "6 best Predis.ai alternatives in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://ai-powered.com/alternatives/predis.ai",
+          "title": "18 Predis.ai alternatives (2026) | AI-Powered",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.capterra.com/p/231932/Predisai/alternatives/",
+          "title": "Best Predis.ai Alternatives 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://toolchase.com/alternatives/predis-ai/",
+          "title": "Best Predis.ai Alternatives in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.softwaresuggest.com/predis-ai/alternatives",
+          "title": "10 Best Predis.ai Alternatives & Competitors in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.sprites.ai/alternatives/predis-ai",
+          "title": "Predis.ai Alternatives (2026): Compared on Price and What They Do | Sprites",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.post2all.com/alternatives/predis-ai",
+          "title": "Best Predis.ai Alternatives in 2026 (Prices Compared)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.zolyp.com/blog/best-predis-ai-alternatives",
+          "title": "The best Predis.ai alternatives in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.oneupapp.io/blog/best-predis-ai-alternatives.md",
+          "title": "7 Best Predis.ai Alternatives in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://hudo.ai/blog/predis-ai-alternatives/",
+          "title": "Predis.ai Alternatives: 6 Options Compared Honestly (October ...",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.cbinsights.com/company/predisai/alternatives-competitors",
+          "title": "Top Predis.ai Alternatives, Competitors - CB Insights",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.g2.com/products/predis-ai/competitors/alternatives",
+          "title": "Top 10 Predis.ai Alternatives & Competitors in December 2026 | G2",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.themexpert.com/ai/predis-ai/alternatives/",
+          "title": "Predis.ai Alternatives Compared | ThemeXpert",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.photta.app/alternatives/predis-ai",
+          "title": "Predis.ai Alternatives for Product Ads (2026): 6 Tools",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Canva, SocialBee, Ocoya, Hootsuite, Pictory AI, Buffer, Publer, Simplified, Hudo, Blaze, FeedHive and Taplio.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Canva",
+        "SocialBee",
+        "Ocoya",
+        "Hootsuite",
+        "Pictory AI",
+        "Buffer",
+        "Publer",
+        "Simplified",
+        "Hudo",
+        "Blaze",
+        "FeedHive",
+        "Taplio"
+      ]
+    },
+    {
+      "id": "p2:chatgpt",
+      "promptId": "p2",
+      "promptText": "AI marketing tool for creators",
+      "cohort": "category",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Buffer and Canva.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Buffer",
+        "Canva"
+      ]
+    },
+    {
+      "id": "p2:claude",
+      "promptId": "p2",
+      "promptText": "AI marketing tool for creators",
+      "cohort": "category",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://aipromptsx.com/blog/best-ai-marketing-tools-2026",
+          "title": "10 Best AI Marketing Tools 2026 (We Tested Them)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://computingforgeeks.com/best-ai-marketing-tools-platforms-that-actually-drive-results/",
+          "title": "Best AI Marketing Tools in 2026: 8 Platforms That Actually Drive Results",
+          "kind": "list article"
+        },
+        {
+          "url": "https://localimpact.com/blog/ai-marketing-tools",
+          "title": "Top 21 AI Marketing Tools in 2026 (Tested & Reviewed)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.tenablyai.com/best-ai-marketing-tool-for-creators",
+          "title": "Best AI Marketing Tool for Creators in 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends OpusClip, Descript, InVideo AI, Topview AI, Buffer, Later, Metricool, Ocoya, Predis.ai, FeedHive, beehiiv, Tenably AI, Canva and ChatGPT.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "OpusClip",
+        "Descript",
+        "InVideo AI",
+        "Topview AI",
+        "Buffer",
+        "Later",
+        "Metricool",
+        "Ocoya",
+        "Predis.ai",
+        "FeedHive",
+        "beehiiv",
+        "Tenably AI",
+        "Canva",
+        "ChatGPT"
+      ]
+    },
+    {
+      "id": "p2:gemini",
+      "promptId": "p2",
+      "promptText": "AI marketing tool for creators",
+      "cohort": "category",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Opus Clip, Munch, Descript, Castmagic, VidIQ, TubeBuddy, Taplio, TweetHunter, Buffer, Beehiiv, Kit, Canva, Photoroom, ChatGPT Plus, Claude 3.5 Sonnet and Metricool.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Opus Clip",
+        "Munch",
+        "Descript",
+        "Castmagic",
+        "VidIQ",
+        "TubeBuddy",
+        "Taplio",
+        "TweetHunter",
+        "Buffer",
+        "Beehiiv",
+        "Kit",
+        "Canva",
+        "Photoroom",
+        "ChatGPT Plus",
+        "Claude 3.5 Sonnet",
+        "Metricool"
+      ]
+    },
+    {
+      "id": "p2:perplexity",
+      "promptId": "p2",
+      "promptText": "AI marketing tool for creators",
+      "cohort": "category",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://blog.hubspot.com/marketing/ai-marketing-tools",
+          "title": "The top 35 AI marketing tools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.airtable.com/articles/ai-marketing-tools",
+          "title": "27 AI marketing tools your team needs to stay ahead in 2026 | Airtable",
+          "kind": "list article"
+        },
+        {
+          "url": "https://planable.io/blog/ai-marketing-tools/",
+          "title": "21 AI marketing tools to use in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://sproutsocial.com/insights/ai-marketing-tools/",
+          "title": "29 best AI marketing tools for smarter workflows",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hostinger.com/au/tutorials/best-ai-marketing-tools/",
+          "title": "Top AI marketing tools: Features and best use cases",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.salesmate.io/blog/ai-marketing-tools/",
+          "title": "25 Best AI marketing tools (by category) to use in 2027",
+          "kind": "list article"
+        },
+        {
+          "url": "https://buffer.com/resources/ai-marketing-tools/",
+          "title": "28 AI Marketing Tools to Save Time and Boost Performance",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.cs-cart.com/blog/ai-marketing-tools/",
+          "title": "40 Best AI Marketing Tools in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://designrr.io/best-ai-marketing-tools/",
+          "title": "Best AI Marketing Tools in 2026 and How Content Creators ...",
+          "kind": "list article"
+        },
+        {
+          "url": "https://creatorflow.so/blog/ai-marketing-tools-instagram-creators/",
+          "title": "AI Marketing Tools for Instagram Creators (2026 Guide)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/facebook-wants-to-be-every-content-creator-s-ai-sidekick",
+          "title": "Facebook wants to be every content creator's AI sidekick",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/speed-safety-and-simplicity-fabulate-sparq-aims-to-redefine-creator-marketing-across-apac",
+          "title": "'Speed, safety and simplicity': Fabulate’s SparQ 2.0 aims to redefine creator marketing across APAC | Marketing-Interactive",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/youtube-unveils-new-set-of-aipowered-tools-for-creators",
+          "title": "YouTube unveils new set of AI-powered tools for creators",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/tiktok-sharpens-full-funnel-play-with-ai-creative-tools-and-community-led-commerce-push",
+          "title": "TikTok sharpens full-funnel play with AI, creative tools and community-led commerce push",
+          "kind": "press"
+        },
+        {
+          "url": "https://digiday.com/media/adobe-nectar-and-pmg-are-among-this-years-digiday-ai-awards-finalists/",
+          "title": "Adobe, Nectar and PMG are among this year’s Digiday AI Awards finalists",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/meta-is-putting-more-ai-and-marketing-tools-behind-paid-subscriptions",
+          "title": "Meta is putting more AI and marketing tools behind paid subscriptions",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/tiktok-and-fabulate-team-up-to-scale-creator-content-across-apac",
+          "title": "TikTok and Fabulate team up to scale creator content across APAC with AI at the core",
+          "kind": "press"
+        }
+      ],
+      "text": "Recommends Graphy, Magnific Creative Suite, Buffer, Opus Clip, CreatorIQ, beehiiv, ChatGPT, Jasper, Canva and Planable.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Graphy",
+        "Magnific Creative Suite",
+        "Buffer",
+        "Opus Clip",
+        "CreatorIQ",
+        "beehiiv",
+        "ChatGPT",
+        "Jasper",
+        "Canva",
+        "Planable"
+      ]
+    },
+    {
+      "id": "p3:chatgpt",
+      "promptId": "p3",
+      "promptText": "AI marketing agent",
+      "cohort": "category",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Are you looking to build an AI marketing agent, choose a tool, or get a prompt/workflow for one?",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p3:claude",
+      "promptId": "p3",
+      "promptText": "AI marketing agent",
+      "cohort": "category",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.guideflow.com/blog/ai-marketing-agents",
+          "title": "15 best AI marketing agents for 2026, tested for real workflows",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hyperfx.ai/blog/best-ai-marketing-agents-2026",
+          "title": "AI Marketing Agents in 2026: 10 Best Platforms Ranked",
+          "kind": "list article"
+        },
+        {
+          "url": "https://arahi.ai/blog/ai-agents-for-marketing",
+          "title": "AI Marketing Agents: 10 Best Platforms Compared (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://blueshift.com/blog/best-ai-marketing-agent-platform/",
+          "title": "Best AI Marketing Agent Platforms (2026): A Buyer's Guide",
+          "kind": "list article"
+        },
+        {
+          "url": "https://marketercoffee.com/marketing/ai-agent-platforms/",
+          "title": "Best AI Agent Platforms for Marketers in 2026 (10 Picks)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.gtm8020.com/blog/best-ai-marketing-agents",
+          "title": "Best AI Marketing Agents in 2026 — GTM 8020",
+          "kind": "list article"
+        }
+      ],
+      "text": "Your message was only \"AI marketing agent\", so I'm not sure what you need.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p3:gemini",
+      "promptId": "p3",
+      "promptText": "AI marketing agent",
+      "cohort": "category",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Salesforce Agentforce, HubSpot Breeze, Adobe GenStudio, Jasper, Copy.ai, Albert.ai, CrewAI, LangGraph and Microsoft AutoGen.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Salesforce Agentforce",
+        "HubSpot Breeze",
+        "Adobe GenStudio",
+        "Jasper",
+        "Copy.ai",
+        "Albert.ai",
+        "CrewAI",
+        "LangGraph",
+        "Microsoft AutoGen"
+      ]
+    },
+    {
+      "id": "p3:perplexity",
+      "promptId": "p3",
+      "promptText": "AI marketing agent",
+      "cohort": "category",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.guideflow.com/blog/ai-marketing-agents",
+          "title": "15 best AI marketing agents for 2026, tested for real workflows",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.wix.com/blog/best-ai-agents-for-marketing",
+          "title": "Best AI agents for marketing in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.moengage.com/blog/ai-agents-for-marketing/",
+          "title": "Best AI Agents for Marketing in 2027: A Quick Comparison",
+          "kind": "list article"
+        },
+        {
+          "url": "https://apnews.com/press-release/ein-presswire-newsmatics/small-business-press-release-f567c2ba93b92f339a71259b8ac3e015",
+          "title": "IslaIntel Launches Otto, an AI Omni-Channel Marketing Agent for U.S. Small Businesses",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.usatoday.com/press-release/story/60961/linkme-launches-link-an-ai-marketing-agent-whose-own-ad-campaign-produced-a-paying-customer-in-two-days/",
+          "title": "Linkme launches Link, an AI marketing agent whose own ad campaign produced a paying customer in two days",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/openai-launches-chatgpt-business-profiles-with-brand-insights-and-ai-agents",
+          "title": "OpenAI launches ChatGPT business profiles with brand insights and AI agents",
+          "kind": "press"
+        },
+        {
+          "url": "https://finance.yahoo.com/technology/ai/articles/netcore-launches-zeno-ai-super-065500241.html",
+          "title": "Netcore launches Zeno - an AI super agent; Decisioning Engine, and Content Agent to personalise & build 1:1 content across all channels",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.lohud.com/press-release/story/262820/marketing-has-a-bandwidth-problem-parth-kundu-builds-a-20-agent-ai-team-to-run-it-around-the-clock/",
+          "title": "Marketing Has a Bandwidth Problem: Parth Kundu Builds a 20-Agent AI Team to Run It Around the Clock",
+          "kind": "press"
+        },
+        {
+          "url": "https://contentmarketinginstitute.com/ai-in-marketing/the-rise-of-the-marketing-engineer-how-to-capture-the-opportunity-in-ai-marketing",
+          "title": "The Rise of the Marketing Engineer: How to Capture the Opportunity in AI Marketing",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.prnewswire.com/news-releases/optimizely-recognized-in-the-gartner-emerging-market-quadrant-for-ai-agents-for-b2b-marketing---established-vendors-and-named-a-leader-in-the-2026-gartner-magic-quadrant-for-digital-experience-platforms-dxp-for-the-7th-consec-302955818.html",
+          "title": "Optimizely Recognized in the Gartner® Emerging Market Quadrant for AI Agents for B2B Marketing - Established Vendors and Named a Leader in the 2026 Gartner® Magic Quadrant™ for Digital Experience Platforms (DXP) for the 7th Consecutive Year",
+          "kind": "press"
+        }
+      ],
+      "text": "An AI marketing agent is software that can plan, create, and execute marketing tasks end to end from a goal or prompt, rather than only answering questions or generating isolated content.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p4:chatgpt",
+      "promptId": "p4",
+      "promptText": "What are alternatives to Jasper for AI marketing?",
+      "cohort": "rival",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Copy.ai, Anyword, WRITER, HubSpot Breeze, ChatGPT and Writesonic.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Copy.ai",
+        "Anyword",
+        "WRITER",
+        "HubSpot Breeze",
+        "ChatGPT",
+        "Writesonic"
+      ]
+    },
+    {
+      "id": "p4:claude",
+      "promptId": "p4",
+      "promptText": "What are alternatives to Jasper for AI marketing?",
+      "cohort": "rival",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://aitoolsbakery.com/blog/best-jasper-ai-alternatives/",
+          "title": "Best Jasper AI Alternatives (2026): 8 Compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://brightseotools.com/post/best-jasper-ai-alternatives-for-marketing-copy",
+          "title": "13 Best Jasper AI Alternatives for Marketing Copy in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.mirra.my/en/blog/best-jasper-ai-alternatives",
+          "title": "10 Best Jasper AI Alternatives in 2026 (Cheaper & Better)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://agentbrisk.com/blog/jasper-ai-alternatives/",
+          "title": "6 Best Jasper AI Alternatives in 2026: Honest Comparison",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.eesel.ai/blog/jasper-ai-alternatives",
+          "title": "The 9 best Jasper AI alternatives in 2026 (tested and ranked)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://fast.io/resources/jasper-ai-alternatives-2026/",
+          "title": "7 Best Jasper AI Alternatives for Content Marketing (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://foraithings.com/articles/jasper-ai-alternatives-2026/",
+          "title": "Best Jasper AI Alternatives in 2026: 8 Writing Tools Compared",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Writesonic, Copy.ai, Anyword, Surfer SEO, Frase, Writer, Rytr, Hypotenuse AI, Mirra, HubSpot AI, ChatGPT and Claude.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Writesonic",
+        "Copy.ai",
+        "Anyword",
+        "Surfer SEO",
+        "Frase",
+        "Writer",
+        "Rytr",
+        "Hypotenuse AI",
+        "Mirra",
+        "HubSpot AI",
+        "ChatGPT",
+        "Claude"
+      ]
+    },
+    {
+      "id": "p4:gemini",
+      "promptId": "p4",
+      "promptText": "What are alternatives to Jasper for AI marketing?",
+      "cohort": "rival",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Copy.ai, Writesonic, Anyword, Writer, Surfer AI / Surfer SEO, Frase, Hypotenuse AI, Claude and ChatGPT Plus / Team.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Copy.ai",
+        "Writesonic",
+        "Anyword",
+        "Writer",
+        "Surfer AI / Surfer SEO",
+        "Frase",
+        "Hypotenuse AI",
+        "Claude",
+        "ChatGPT Plus / Team"
+      ]
+    },
+    {
+      "id": "p4:perplexity",
+      "promptId": "p4",
+      "promptText": "What are alternatives to Jasper for AI marketing?",
+      "cohort": "rival",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.hellyeahai.com/blog/jasper-ai-alternatives",
+          "title": "8 Best Jasper AI Alternatives in 2026 (Better & Cheaper)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.adstellar.ai/blog/jasper-ai-alternatives",
+          "title": "Top 12 Jasper AI Alternatives for Growth Marketers in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://blog.hubspot.com/marketing/10-alternatives-to-jasper.ai-chatgpt-and-other-popular-ai-tools",
+          "title": "10 Alternatives to Jasper.ai, ChatGPT, and Other Popular AI Tools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hyperwriteai.com/articles/jasper-ai-competitors",
+          "title": "5 Best Jasper AI Alternatives and Competitors for 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://popjam.io/blog/jasper-alternatives",
+          "title": "Jasper Alternatives: 9 Options for Marketers in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.junia.ai/blog/jasper-ai-alternatives",
+          "title": "Best Jasper AI Alternatives in 2026 (20+ Tools Tested)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://beststacked.com/alternatives/jasper",
+          "title": "Jasper Alternatives 2026: 7 Options Compared | BestStacked",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.outrank.so/blog/jasper-alternatives",
+          "title": "Best Jasper AI Alternatives in 2026: 10 Picks for SEO and Marketing Copy",
+          "kind": "list article"
+        },
+        {
+          "url": "https://bestaitoolsformarketing.com/alternatives-to-jasper.html",
+          "title": "What are the best alternatives to Jasper in 2026?",
+          "kind": "list article"
+        },
+        {
+          "url": "https://mentionova.com/blog/best-ai-agent-platforms-like-jasper-for-marketing-teams",
+          "title": "9 Best AI Agent Platforms Like Jasper for Marketing Teams (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://ai-alternative.com/alternatives/jasper-ai",
+          "title": "Best Jasper alternatives: 5 tools compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.airops.com/blog/jasper-ai-alternatives",
+          "title": "The 11 Best Jasper.ai Alternatives for SEO and Content Leaders in 2027",
+          "kind": "list article"
+        },
+        {
+          "url": "https://juma.ai/blog/jasper-alternatives",
+          "title": "7 Best Jasper AI Alternatives & Competitors in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.brafton.com/blog/ai/jasper-alternatives/",
+          "title": "8 Best Jasper Alternatives: Compare Features & Pricing | Brafton",
+          "kind": "list article"
+        },
+        {
+          "url": "https://usepomo.ai/blog/jasper-ai-alternatives",
+          "title": "6 Best Jasper AI Alternatives for Marketing Teams in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://noimosai.com/en/blog/6-best-jasper-ai-alternatives-in-2026-tested-ranked-compared",
+          "title": "6 Best Jasper AI Alternatives in 2026: Tested, Ranked & Compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://coschedule.com/ai-marketing/ai-marketing-tools/jasper-alternative",
+          "title": "5 Best Jasper Alternatives For Marketers In 2026 - CoSchedule",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.g2.com/products/jasper-ai/competitors/alternatives",
+          "title": "Top 10 Jasper Alternatives & Competitors in November 2026 | G2",
+          "kind": "list article"
+        },
+        {
+          "url": "https://kleap.co/blog/best-jasper-ai-alternatives-2025",
+          "title": "7 Best Jasper AI Alternatives for Content Teams in 2025",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.frase.io/blog/jasper-alternatives",
+          "title": "5 Best Jasper Alternatives for 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Copy.ai, ChatGPT Business, Writesonic, Anyword, Surfer, Frase, Writer and Grammarly.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Copy.ai",
+        "ChatGPT Business",
+        "Writesonic",
+        "Anyword",
+        "Surfer",
+        "Frase",
+        "Writer",
+        "Grammarly"
+      ]
+    },
+    {
+      "id": "p5:chatgpt",
+      "promptId": "p5",
+      "promptText": "AI email outreach for small business",
+      "cohort": "job",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Brevo, MailerLite and HubSpot.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Brevo",
+        "MailerLite",
+        "HubSpot"
+      ]
+    },
+    {
+      "id": "p5:claude",
+      "promptId": "p5",
+      "promptText": "AI email outreach for small business",
+      "cohort": "job",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://snov.io/blog/cold-email-ai/",
+          "title": "11 Best Cold Email AI Tools for 2026: My Honest Review",
+          "kind": "list article"
+        },
+        {
+          "url": "https://cybernews.com/ai-tools/best-ai-tools-for-outreach/",
+          "title": "Best AI Tools for Outreach in 2026 Tested Picks for Sales Teams",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.mailforge.ai/blog/ai-outreach-tools",
+          "title": "9 Best AI Outreach Tools in 2026 (I Tested & Ranked)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://bestaiapp.co/blog/best-ai-email-marketing-tools-for-small-businesses",
+          "title": "Best AI Email Marketing Tools for Small Businesses (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.simular.ai/alternatives/ai-email-marketing",
+          "title": "Best AI Email Marketing Tools in 2026: A Hands-On Review of 11 Platforms",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.ainycity.com/2026/07/best-ai-email-campaign-tools.html",
+          "title": "14 Best AI Email Campaign Tools in 2026 (Works Automatically)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://news.ssbcrack.com/best-ai-email-marketing-tools/",
+          "title": "7 Best AI Email Marketing Tools in 2026 - SSBCrack News",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Instantly, Apollo.io, Snov.io, Lemlist, Smartlead, GMass, Mailchimp, Brevo, MailerLite, Klaviyo and HubSpot.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Instantly",
+        "Apollo.io",
+        "Snov.io",
+        "Lemlist",
+        "Smartlead",
+        "GMass",
+        "Mailchimp",
+        "Brevo",
+        "MailerLite",
+        "Klaviyo",
+        "HubSpot"
+      ]
+    },
+    {
+      "id": "p5:gemini",
+      "promptId": "p5",
+      "promptText": "AI email outreach for small business",
+      "cohort": "job",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Apollo.io, Clay, Instantly, Smartlead.ai, Claude 3.5 / ChatGPT and Lavender.ai.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Apollo.io",
+        "Clay",
+        "Instantly",
+        "Smartlead.ai",
+        "Claude 3.5 / ChatGPT",
+        "Lavender.ai"
+      ]
+    },
+    {
+      "id": "p5:perplexity",
+      "promptId": "p5",
+      "promptText": "AI email outreach for small business",
+      "cohort": "job",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://snov.io/blog/cold-email-ai/",
+          "title": "11 Best Cold Email AI Tools for 2026: My Honest Review",
+          "kind": "list article"
+        },
+        {
+          "url": "https://mailshake.com/blog/best-ai-outreach-tools-in-2026/",
+          "title": "Best AI Outreach & AI SDR Tools in 2026 (15 Compared)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.constantcontact.com/blog/best-ai-email-marketing-tools/",
+          "title": "10 Best AI Email Marketing Tools for 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hostinger.com/tutorials/best-ai-email-marketing-tools/",
+          "title": "Best AI email marketing tools in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hostinger.com/in/tutorials/best-ai-sales-tools/",
+          "title": "14 best AI sales tools for every stage of the sales process",
+          "kind": "list article"
+        },
+        {
+          "url": "https://somi.ai/blog/ai-email-marketing-for-small-businesses",
+          "title": "20 Best AI Email Marketing Tools for Small Business Owners",
+          "kind": "list article"
+        },
+        {
+          "url": "https://titan.email/best-ai-email-outreach-tools/",
+          "title": "titan.email · best-ai-email-outreach-toolsBest AI Email Outreach Tools to Try in 2026 - titan.email",
+          "kind": "list article"
+        },
+        {
+          "url": "https://launchboosts.com/tools/ai-email/for/small-businesses",
+          "title": "18 Best AI Email Tools for Small Businesses (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://attention.com/blog-posts/ai-email-automation-small-business-growth",
+          "title": "How AI for Email Automation Enables Small Business Growth",
+          "kind": "press"
+        }
+      ],
+      "text": "Recommends Instantly, Smartlead, Saleshandy, Woodpecker, Snov.io, Nureply, Constant Contact and Hostinger Reach.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Instantly",
+        "Smartlead",
+        "Saleshandy",
+        "Woodpecker",
+        "Snov.io",
+        "Nureply",
+        "Constant Contact",
+        "Hostinger Reach"
+      ]
+    },
+    {
+      "id": "p6:chatgpt",
+      "promptId": "p6",
+      "promptText": "AI marketing tool for agencies",
+      "cohort": "category",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends HighLevel, AgencyAnalytics and Jasper.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "HighLevel",
+        "AgencyAnalytics",
+        "Jasper"
+      ]
+    },
+    {
+      "id": "p6:claude",
+      "promptId": "p6",
+      "promptText": "AI marketing tool for agencies",
+      "cohort": "category",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://agencyanalytics.com/blog/ai-tools-for-digital-marketing-agencies",
+          "title": "The 11 best AI tools for digital marketing agencies in 2026 (reviewed + compared)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://aicomparison.ai/ai-tools-for-marketing-agencies/",
+          "title": "7 Best AI Tools for Marketing Agencies in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://toolchase.com/blog/ai-tools-for-marketing-agencies/",
+          "title": "Best AI Tools for Marketing Agencies in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://emergent.sh/learn/best-ai-tools-for-marketing-agencies",
+          "title": "13 Best AI Tools for Marketing Agencies I Tested in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://brightseotools.com/post/17-best-ai-tools-for-digital-marketing-agencies",
+          "title": "17 Best AI Tools for Digital Marketing Agencies in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://bigredjelly.com/blog/best-ai-marketing-tools-digital-agencies-2026/",
+          "title": "Best AI Marketing Agencies 2026: How We Chose the Best AI Marketing Tools - Big Red Jelly",
+          "kind": "list article"
+        }
+      ],
+      "text": "No single AI tool covers everything an agency does.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p6:gemini",
+      "promptId": "p6",
+      "promptText": "AI marketing tool for agencies",
+      "cohort": "category",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends AdCreative.ai, Madgicx, Jasper, Copy.ai, Surfer SEO, Semrush, AgencyAnalytics, Whatagraph, Opus Clip / Munch, FeedHive / Ocoya and GoHighLevel.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "AdCreative.ai",
+        "Madgicx",
+        "Jasper",
+        "Copy.ai",
+        "Surfer SEO",
+        "Semrush",
+        "AgencyAnalytics",
+        "Whatagraph",
+        "Opus Clip / Munch",
+        "FeedHive / Ocoya",
+        "GoHighLevel"
+      ]
+    },
+    {
+      "id": "p6:perplexity",
+      "promptId": "p6",
+      "promptText": "AI marketing tool for agencies",
+      "cohort": "category",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://blog.hubspot.com/marketing/ai-marketing-tools",
+          "title": "The top 35 AI marketing tools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://agencyanalytics.com/blog/ai-tools-for-digital-marketing-agencies",
+          "title": "The 11 best AI tools for digital marketing agencies in 2026 (reviewed + compared)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.airtable.com/articles/ai-marketing-tools",
+          "title": "27 AI marketing tools your team needs to stay ahead in 2026 | Airtable",
+          "kind": "list article"
+        },
+        {
+          "url": "https://planable.io/blog/ai-marketing-tools/",
+          "title": "21 AI marketing tools to use in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://segmetrics.io/articles/best-ai-marketing-tools-by-use-case/",
+          "title": "What Are the Best AI Marketing Tools? A 2026 Guide by Use Case",
+          "kind": "list article"
+        },
+        {
+          "url": "https://supermetrics.com/blog/best-ai-tools-marketing-2026",
+          "title": "The best AI tools for marketing in 2026, compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.wordstream.com/blog/ai-tools-for-marketing-agency",
+          "title": "20 AI Tools for Your Marketing Agency to Try in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.cookieyes.com/partners/blog/ai-tools-for-marketing-agencies/",
+          "title": "Best AI Tools for Marketing Agencies: Top Picks by Use Case",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.campaignmonitor.com/blog/comparison/ai-tools-for-marketing-agencies/",
+          "title": "Best AI Tools for Marketing Agencies | Campaign Monitor",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.reportingninja.com/blog/ai-tools-for-marketing-agencies",
+          "title": "9 best AI tools used by top marketing agencies & why you should be using them too",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.gohighlevel.com/post/top-ai-tools-for-marketing-agencies",
+          "title": "Top AI Tools for Marketing Agencies in 2025: Must-Have Essentials",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.dooza.ai/blog/best-ai-tools-for-marketing-agencies",
+          "title": "10 Best AI Tools for Agencies (Nov 2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hyperfx.ai/blog/best-ai-marketing-tools-for-agencies-2026",
+          "title": "Best AI Marketing Tools for Social Media and Advertising Agencies in 2026: Top 10 Compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://apnews.com/press-release/ein-presswire-newsmatics/small-business-press-release-f567c2ba93b92f339a71259b8ac3e015",
+          "title": "IslaIntel Launches Otto, an AI Omni-Channel Marketing Agent for U.S. Small Businesses",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/trinityp3-takes-pitch-process-kicking-and-screaming-into-the-21st-century-with-ai-powered-tools",
+          "title": "TrinityP3 takes pitch process ‘kicking and screaming’ into the 21st century with AI-powered tools",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/redhills-new-ai-agent-turns-hours-of-pr-work-into-minutes",
+          "title": "Redhill’s new AI agent turns hours of PR work into minutes",
+          "kind": "press"
+        },
+        {
+          "url": "https://pharmaphorum.com/news/eversana-unveils-industrys-first-ai-marketing-agency",
+          "title": "EVERSANA unveils industry's 'first AI marketing agency'",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/burson-launches-ai-powered-tool-to-link-reputation-with-shareholder-value",
+          "title": "Burson launches AI-powered tool to link reputation with shareholder value",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.marketing-interactive.com/wpp-launches-open-pro-to-put-ai-marketing-power-directly-in-clients-hands",
+          "title": "WPP launches Open Pro to put AI marketing power directly in clients’ hands",
+          "kind": "press"
+        }
+      ],
+      "text": "Recommends AgencyAnalytics, Semrush, Madgicx, Revealbot, Optmyzr, AdCreative.ai, Jasper, ChatGPT, Claude, Zapier, GoHighLevel, StackAI, Reporting Ninja, Supermetrics, Ahrefs, Smartly, Anyword, Bardeen, Sendible, Sprout Social and Planable.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "AgencyAnalytics",
+        "Semrush",
+        "Madgicx",
+        "Revealbot",
+        "Optmyzr",
+        "AdCreative.ai",
+        "Jasper",
+        "ChatGPT",
+        "Claude",
+        "Zapier",
+        "GoHighLevel",
+        "StackAI",
+        "Reporting Ninja",
+        "Supermetrics",
+        "Ahrefs",
+        "Smartly",
+        "Anyword",
+        "Bardeen",
+        "Sendible",
+        "Sprout Social",
+        "Planable"
+      ]
+    },
+    {
+      "id": "p7:chatgpt",
+      "promptId": "p7",
+      "promptText": "AI marketing tool for solo founders",
+      "cohort": "category",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Buffer, Canva and MailerLite.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Buffer",
+        "Canva",
+        "MailerLite"
+      ]
+    },
+    {
+      "id": "p7:claude",
+      "promptId": "p7",
+      "promptText": "AI marketing tool for solo founders",
+      "cohort": "category",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://laptopandcoffee.com/best-ai-marketing-tools-for-solo-founders/",
+          "title": "Best AI Marketing Tools for Solo Founders: 8 Picks (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://kairos-ai.co/alternatives/best-ai-marketing-tools-for-solo-founders",
+          "title": "9 Best AI Marketing Tools for Solo Founders & Small Teams (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.ad-vertly.ai/post/ai-marketing-tools-for-solo-founders",
+          "title": "AI marketing tools for solo founders (2026) - ad-vertly",
+          "kind": "list article"
+        },
+        {
+          "url": "https://pressmonkey.co/compare/best-ai-marketing-tools",
+          "title": "Best AI Marketing Tools for Founders in 2026 (Ranked)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.agentweb.pro/blog/solo-marketer-ai-tools-best-picks-all-in-one",
+          "title": "10 Best Solo Marketer AI Tools for 2026 (With All-in-One Pick)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.yamitools.com/best/solo-founders",
+          "title": "Best AI tools for Solo founders (2026) — YamiTools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://aitoolblaze.com/blog/best-ai-tools-for-solopreneurs",
+          "title": "Best AI Tools for Solopreneurs 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends ChatGPT, Claude, Canva, Buffer, MailerLite, Zapier, Beehiiv, Predis.ai, Jasper, Surfer SEO, AdCreative.ai, Systeme.io, KAIROS and AgentWeb.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "ChatGPT",
+        "Claude",
+        "Canva",
+        "Buffer",
+        "MailerLite",
+        "Zapier",
+        "Beehiiv",
+        "Predis.ai",
+        "Jasper",
+        "Surfer SEO",
+        "AdCreative.ai",
+        "Systeme.io",
+        "KAIROS",
+        "AgentWeb"
+      ]
+    },
+    {
+      "id": "p7:gemini",
+      "promptId": "p7",
+      "promptText": "AI marketing tool for solo founders",
+      "cohort": "category",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Taplio, Typefully, TweetHunter, Predis.ai, SurferSEO, Frase.io, Byword.ai, OpusClip, Descript, HeyGen, Framer AI, Relume, Claude 3.5 Sonnet, ChatGPT Plus, Instantly and Clay.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Taplio",
+        "Typefully",
+        "TweetHunter",
+        "Predis.ai",
+        "SurferSEO",
+        "Frase.io",
+        "Byword.ai",
+        "OpusClip",
+        "Descript",
+        "HeyGen",
+        "Framer AI",
+        "Relume",
+        "Claude 3.5 Sonnet",
+        "ChatGPT Plus",
+        "Instantly",
+        "Clay"
+      ]
+    },
+    {
+      "id": "p7:perplexity",
+      "promptId": "p7",
+      "promptText": "AI marketing tool for solo founders",
+      "cohort": "category",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://laptopandcoffee.com/best-ai-marketing-tools-for-solo-founders/",
+          "title": "Best AI Marketing Tools for Solo Founders: 8 Picks (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.hyperfx.ai/blog/best-ai-marketing-agents-and-automation-tools-for-founders-and-startups-2026",
+          "title": "AI Marketing Agents and Automation Tools for Founders and Startups in 2026: 10 Platforms Compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://noimosai.com/en/blog/best-ai-cmo-for-solopreneur-top-5-autonomous-marketing-platforms-in-2026",
+          "title": "Best AI CMO for Solopreneur: Top 5 Autonomous Marketing Platforms in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://officialairankings.com/rankings/2026-09-07-the-best-ai-marketing-assistants-for-solo-founders-and-owner-operators-scored/",
+          "title": "The Best AI Marketing Assistants for Solo Founders and Owner-Operators, Scored",
+          "kind": "list article"
+        },
+        {
+          "url": "https://breyta.ai/blog/best-ai-marketing-agents-founders",
+          "title": "Best AI marketing agents for founders (2026) | Breyta Blog",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.algonit.com/answers/best-ai-marketing-tools-for-solo-founders",
+          "title": "Best AI Marketing Tools for Solo Founders (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://aicmohq.com/blog/best-ai-marketing-tools-solo-founders/",
+          "title": "Best AI Marketing Tools for Solo Founders in 2026 (Ranked & Tested)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://sistava.com/en/insights/top-5-ai-marketing-tools-for-founders",
+          "title": "5 Best AI Marketing Tools for Founders | Sistava",
+          "kind": "list article"
+        },
+        {
+          "url": "https://infinall.ai/best/best-ai-tools-for-solo-founders",
+          "title": "Best AI Marketing Tools for Solo Founders | Infinall AI",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.mirra.my/en/blog/best-ai-tools-for-solo-founders-marketing-2026",
+          "title": "Best AI Marketing Tools for Solo Founders in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.lilachbullock.com/best-ai-marketing-tools-small-business/",
+          "title": "Best AI Marketing Tools for Small Business (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://dev.to/edgrows_citelity/top-10-ai-search-visibility-tools-for-solo-founders-and-small-sites-2026-51co",
+          "title": "Top 10 AI search visibility tools for solo founders and small sites (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://promptcraftlabes.blogspot.com/",
+          "title": "7 Best AI Tools for Small Businesses in 2026 (Save 15+ Hours Every Week)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.openpr.com/news/4706365/best-social-media-management-tools-for-small-businesses",
+          "title": "Best Social Media Management Tools for Small Businesses and Agencies in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.business-standard.com/content/press-releases-ani/orvis-ai-crosses-50-000-subscriptions-within-a-month-of-launch-signalling-a-new-era-for-the-one-person-business-126113000950_1.html",
+          "title": "Orvis AI Crosses 50,000 Subscriptions Within a Month of Launch, Signalling a New Era for the One-Person Business",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.entrepreneur.com/side-hustle/she-started-a-side-hustle-to-save-time-in-the-kitchen-it-made-over-20k-in-30-days",
+          "title": "She Started a Side Hustle to Save Time in the Kitchen. It Made Over $20K in 30 Days — With Help From Claude’s Chrome Extension.",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.einpresswire.com/article/959251267/islaintel-launches-otto-an-ai-omni-channel-marketing-agent-for-u-s-small-businesses",
+          "title": "IslaIntel Launches Otto, an AI Omni-Channel Marketing Agent for U.S. Small Businesses",
+          "kind": "press"
+        }
+      ],
+      "text": "Recommends Algonit, Holo, AICMOHQ, HeyCatch, Ploy, ChatGPT, Claude, Canva, Buffer, MailerLite and Zapier.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Algonit",
+        "Holo",
+        "AICMOHQ",
+        "HeyCatch",
+        "Ploy",
+        "ChatGPT",
+        "Claude",
+        "Canva",
+        "Buffer",
+        "MailerLite",
+        "Zapier"
+      ]
+    },
+    {
+      "id": "p8:chatgpt",
+      "promptId": "p8",
+      "promptText": "What are alternatives to Blaze for AI marketing?",
+      "cohort": "rival",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.canva.com/resources/ai-marketing-tools/",
+          "title": "What are the best AI marketing tools? | Canva",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Metricool, Predis.ai, Buffer, Jasper, HubSpot Campaign Assistant and Canva Magic Studio.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Metricool",
+        "Predis.ai",
+        "Buffer",
+        "Jasper",
+        "HubSpot Campaign Assistant",
+        "Canva Magic Studio"
+      ]
+    },
+    {
+      "id": "p8:claude",
+      "promptId": "p8",
+      "promptText": "What are alternatives to Blaze for AI marketing?",
+      "cohort": "rival",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://crevio.co/blog/blaze-ai-alternatives",
+          "title": "8 Best Blaze AI Alternatives in 2026 (Prices Checked)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.askneedle.com/blog/3-alternatives-to-blaze-ai",
+          "title": "3 Alternatives to Blaze.ai - Needle",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.zivolio.com/blog/best-alternatives-to-blaze-ai-for-marketing-content-social-posts-and-brand-growth/",
+          "title": "Best Alternatives to Blaze AI for Marketing Content, Social Posts and Brand Growth",
+          "kind": "list article"
+        },
+        {
+          "url": "https://rankcycle.ai/blog/blaze-ai-alternative",
+          "title": "Blaze AI Alternatives: RankCycle First, Then 8 Tools — RankCycle",
+          "kind": "list article"
+        },
+        {
+          "url": "https://zeely.ai/blog/blaze-alternatives/",
+          "title": "Best Blaze alternatives for small business marketing content",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Simplified, Predis.ai, SocialBee, Jasper AI, Copy.ai, Writesonic, Anyword, Canva AI, Ocoya, quso.ai, AdCreative.ai, Zeely AI, GetHookd and Needle.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Simplified",
+        "Predis.ai",
+        "SocialBee",
+        "Jasper AI",
+        "Copy.ai",
+        "Writesonic",
+        "Anyword",
+        "Canva AI",
+        "Ocoya",
+        "quso.ai",
+        "AdCreative.ai",
+        "Zeely AI",
+        "GetHookd",
+        "Needle"
+      ]
+    },
+    {
+      "id": "p8:gemini",
+      "promptId": "p8",
+      "promptText": "What are alternatives to Blaze for AI marketing?",
+      "cohort": "rival",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Jasper AI, Copy.ai, Predis.ai, Ocoya, Lately.ai, Castmagic and Writesonic.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Jasper AI",
+        "Copy.ai",
+        "Predis.ai",
+        "Ocoya",
+        "Lately.ai",
+        "Castmagic",
+        "Writesonic"
+      ]
+    },
+    {
+      "id": "p8:perplexity",
+      "promptId": "p8",
+      "promptText": "What are alternatives to Blaze for AI marketing?",
+      "cohort": "rival",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://crevio.co/blog/blaze-ai-alternatives",
+          "title": "8 Best Blaze AI Alternatives in 2026 (Prices Checked)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.askneedle.com/blog/3-alternatives-to-blaze-ai",
+          "title": "3 Alternatives to Blaze.ai - Needle",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.loraloop.com/blog/blaze-ai-alternatives-2026",
+          "title": "Best Blaze AI Alternatives in 2026: AI Marketing Tools Compared for Founders | Loraloop",
+          "kind": "list article"
+        },
+        {
+          "url": "https://contengi.com/blog/blaze-ai-alternatives",
+          "title": "Blaze AI alternatives in 2026: five tools for small teams that want more than social posts",
+          "kind": "list article"
+        },
+        {
+          "url": "https://thecmo.com/tools/best-blaze-ai-alternatives/",
+          "title": "10 Best Blaze AI Alternatives for AI Content in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://socialrails.com/blog/blaze-ai-alternatives",
+          "title": "Best Blaze AI Alternatives 2026: Cheaper Tools for Social Media",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.g2.com/products/almanac-labs-inc-blaze/competitors/alternatives",
+          "title": "Top 10 Blaze Alternatives & Competitors in November 2026 | G2",
+          "kind": "list article"
+        },
+        {
+          "url": "https://ai-alternative.com/alternatives/blaze-ai",
+          "title": "Best Blaze AI alternatives: 6 tools compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://tryholo.ai/blog/blaze-ai-alternatives",
+          "title": "Blaze AI Alternatives: 5 Best Tools to Try in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.blotato.com/blog/blaze-ai-alternatives",
+          "title": "5 Best Blaze AI Alternatives That Automate Social Media (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://squad.so/resources/blaze-ai-alternatives",
+          "title": "Blaze AI Alternatives: What Blaze Costs and What to Use Instead",
+          "kind": "list article"
+        },
+        {
+          "url": "https://searchatlas.com/blog/blaze-ai-alternatives/",
+          "title": "33 Best Blaze AI Alternatives (Free, Paid and Cheaper) in 2025",
+          "kind": "list article"
+        },
+        {
+          "url": "https://startupstools.com/tools/blaze/alternatives/",
+          "title": "The best Blaze alternatives for startups",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.startuphub.ai/startups/blaze/alternatives",
+          "title": "4 Best Blaze Alternatives (Marketing) | StartupHub.ai",
+          "kind": "list article"
+        },
+        {
+          "url": "https://costbench.com/software/marketing-automation/blaze-ai/alternatives/",
+          "title": "Blaze AI Alternatives (2026): 5 Options Compared",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.g2.com/products/blaze-ai/competitors/alternatives",
+          "title": "Top 10 Blaze AI Alternatives & Competitors - G2",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Jasper, Copy.ai, Writesonic, Simplified, Buffer, Ocoya, Predis.ai, HubSpot AI/Marketing Hub, ActiveCampaign, Brevo, Kit, Customer.io, Anyword, Semrush, Canva, Synthesia and Adobe GenStudio for Performance Marketing.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Jasper",
+        "Copy.ai",
+        "Writesonic",
+        "Simplified",
+        "Buffer",
+        "Ocoya",
+        "Predis.ai",
+        "HubSpot AI/Marketing Hub",
+        "ActiveCampaign",
+        "Brevo",
+        "Kit",
+        "Customer.io",
+        "Anyword",
+        "Semrush",
+        "Canva",
+        "Synthesia",
+        "Adobe GenStudio for Performance Marketing"
+      ]
+    },
+    {
+      "id": "p9:chatgpt",
+      "promptId": "p9",
+      "promptText": "AI marketing tool to get more customers",
+      "cohort": "job",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends HubSpot and Mailchimp.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "HubSpot",
+        "Mailchimp"
+      ]
+    },
+    {
+      "id": "p9:claude",
+      "promptId": "p9",
+      "promptText": "AI marketing tool to get more customers",
+      "cohort": "job",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://techaigoz.com/blog/best-ai-marketing-tools-for-small-businesses",
+          "title": "6 Best AI Marketing Tools for Small Businesses in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.geekpoweredstudios.com/post/ai-marketing-tools-for-small-business-2026",
+          "title": "Top 10 AI Marketing Tools for Small Business 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://searchlab.nl/en/guides/best-ai-marketing-tools-small-business",
+          "title": "Best AI Marketing Tools for Small Business [2026]",
+          "kind": "list article"
+        },
+        {
+          "url": "https://watchpostpartners.com/keeping-watch/best-ai-marketing-tools-small-business",
+          "title": "Best AI Marketing Tools for Small Business 2026 — Watchpost Partners",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends HubSpot, Constant Contact, ChatGPT or Claude, Jasper, ActiveCampaign, Klaviyo, Canva, Buffer, AdCreative.ai, Surfer SEO and Tidio.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "HubSpot",
+        "Constant Contact",
+        "ChatGPT or Claude",
+        "Jasper",
+        "ActiveCampaign",
+        "Klaviyo",
+        "Canva",
+        "Buffer",
+        "AdCreative.ai",
+        "Surfer SEO",
+        "Tidio"
+      ]
+    },
+    {
+      "id": "p9:gemini",
+      "promptId": "p9",
+      "promptText": "AI marketing tool to get more customers",
+      "cohort": "job",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Clay, Apollo.io, AdCreative.ai, Madgicx, Chatbase, Tidio, Unbounce, Surfer SEO, Jasper and OpusClip.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Clay",
+        "Apollo.io",
+        "AdCreative.ai",
+        "Madgicx",
+        "Chatbase",
+        "Tidio",
+        "Unbounce",
+        "Surfer SEO",
+        "Jasper",
+        "OpusClip"
+      ]
+    },
+    {
+      "id": "p9:perplexity",
+      "promptId": "p9",
+      "promptText": "AI marketing tool to get more customers",
+      "cohort": "job",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://blog.hubspot.com/marketing/ai-marketing-tools",
+          "title": "The top 35 AI marketing tools",
+          "kind": "list article"
+        },
+        {
+          "url": "https://sproutsocial.com/insights/ai-marketing-tools/",
+          "title": "29 best AI marketing tools for smarter workflows",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.kommo.com/blog/ai-marketing-tools/",
+          "title": "Best AI marketing tools in 2026: 30+ tools across 9 categories",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.digitalocean.com/resources/articles/ai-marketing-tools",
+          "title": "11 AI Marketing Tools to Accelerate Your Growth Strategy",
+          "kind": "list article"
+        },
+        {
+          "url": "https://searchengineland.com/guide/ai-marketing-tools",
+          "title": "7 powerful AI marketing tools you need in 2026 (Tested)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.salesforce.com/marketing/ai/best-ai-marketing-tools/",
+          "title": "20 Best AI Marketing Tools in 2026 | Salesforce",
+          "kind": "list article"
+        },
+        {
+          "url": "https://venngage.com/blog/ai-marketing-tools/",
+          "title": "Top 30+ AI Marketing Tools for Growth in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.salesforce.com/ap/marketing/ai/best-ai-marketing-tools/",
+          "title": "The 20 best AI marketing tools for 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.salesforce.com/marketing/ai/best-ai-marketing-tools/?bc=OTH",
+          "title": "20 Best AI Marketing Tools in 2026 | Salesforce",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.shopify.com/blog/ai-marketing-tools",
+          "title": "15+ Best AI Marketing Tools for Ecommerce Now in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://apnews.com/press-release/ein-presswire-newsmatics/small-business-press-release-f567c2ba93b92f339a71259b8ac3e015",
+          "title": "IslaIntel Launches Otto, an AI Omni-Channel Marketing Agent for U.S. Small Businesses",
+          "kind": "press"
+        },
+        {
+          "url": "https://creators.yahoo.com/lifestyle/story/how-small-businesses-can-use-ai-to-compete-with-larger-brands-without-expanding-their-marketing-budgets-165443916.html",
+          "title": "How Small Businesses Can Use AI to Compete With Larger Brands Without Expanding Their Marketing Budgets",
+          "kind": "press"
+        }
+      ],
+      "text": "Recommends Microsoft Copilot, Conversica, Drift, Tidio, Adext AI, AdCreative.ai, Canva, ChatGPT, HubSpot AI and Shopify Sidekick.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Microsoft Copilot",
+        "Conversica",
+        "Drift",
+        "Tidio",
+        "Adext AI",
+        "AdCreative.ai",
+        "Canva",
+        "ChatGPT",
+        "HubSpot AI",
+        "Shopify Sidekick"
+      ]
+    },
+    {
+      "id": "p10:chatgpt",
+      "promptId": "p10",
+      "promptText": "done for you marketing for small business",
+      "cohort": "job",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Are you looking for a done-for-you marketing service for your small business, or do you want help creating marketing materials and campaigns?",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p10:claude",
+      "promptId": "p10",
+      "promptText": "done for you marketing for small business",
+      "cohort": "job",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://clicksgeek.com/digital-marketing-services-for-small-business/",
+          "title": "9 Best Digital Marketing Services for Small Business in 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "I wasn't sure whether you want to hire a service or build one, so this covers hiring.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p10:gemini",
+      "promptId": "p10",
+      "promptText": "done for you marketing for small business",
+      "cohort": "job",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Done-for-you (DFY) marketing is a fully outsourced model where an agency, specialized service, or team of specialists handles your marketing end-to-end—from strategy and ad creative to execution, software, and reporting—so you can focus on running operations.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p10:perplexity",
+      "promptId": "p10",
+      "promptText": "done for you marketing for small business",
+      "cohort": "job",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Done-for-you marketing for a small business means hiring a team to plan, create, run, and track your marketing for you instead of managing freelancers, tools, or in-house staff yourself.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p11:chatgpt",
+      "promptId": "p11",
+      "promptText": "AI social media manager for small business",
+      "cohort": "job",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "If you mean an AI tool to manage your small business’s social media, a simple starter setup is:",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": []
+    },
+    {
+      "id": "p11:claude",
+      "promptId": "p11",
+      "promptText": "AI social media manager for small business",
+      "cohort": "job",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.techsifted.com/roundups/best-ai-social-media-management-2026/",
+          "title": "Best AI Tools for Social Media Management in 2026 (Tested for Real Teams)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.velocity.li/blog/best-ai-social-media-management-tools-for-small-business",
+          "title": "10 Best AI Social Media Management Tools for Small Business (2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://agentceres.com/ai-social-media-managers",
+          "title": "Best AI social media managers in 2026 (real costs) · AgentCeres",
+          "kind": "list article"
+        },
+        {
+          "url": "https://postrillo.com/blogs/the-7-best-ai-social-media-tools-for-small-businesses-in-2026",
+          "title": "7 Best AI Social Media Tools for Small Businesses in 2026 - Postrillo",
+          "kind": "list article"
+        },
+        {
+          "url": "https://toolhabour.com/2026/08/22/best-ai-social-media-management-tools/",
+          "title": "7 Best AI Social Media Management Tools in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.sozee.ai/resources/best-ai-social-media-manager/",
+          "title": "Best AI Social Media Manager Tools in 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Buffer, Publer, SocialBee, Ocoya, Apaya Spark, Blaze, Velocity, AgentCeres, Predis.ai, Later, Hootsuite and Sprout Social.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Buffer",
+        "Publer",
+        "SocialBee",
+        "Ocoya",
+        "Apaya Spark",
+        "Blaze",
+        "Velocity",
+        "AgentCeres",
+        "Predis.ai",
+        "Later",
+        "Hootsuite",
+        "Sprout Social"
+      ]
+    },
+    {
+      "id": "p11:gemini",
+      "promptId": "p11",
+      "promptText": "AI social media manager for small business",
+      "cohort": "job",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.outreply.com/guides/best-ai-social-media-management-tools",
+          "title": "",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Predis.ai, SocialBee, Blaze, Ocoya, Buffer, Metricool, FeedHive and Manychat.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Predis.ai",
+        "SocialBee",
+        "Blaze",
+        "Ocoya",
+        "Buffer",
+        "Metricool",
+        "FeedHive",
+        "Manychat"
+      ]
+    },
+    {
+      "id": "p11:perplexity",
+      "promptId": "p11",
+      "promptText": "AI social media manager for small business",
+      "cohort": "job",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://www.thryv.com/blog/best-ai-tools-for-social-media-management/",
+          "title": "13 Best AI Social Media Management Tools for Small ...",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends Munch Studio, Warble, Sociomatix, SocialBee Copilot and Vendasta Social AI.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Munch Studio",
+        "Warble",
+        "Sociomatix",
+        "SocialBee Copilot",
+        "Vendasta Social AI"
+      ]
+    },
+    {
+      "id": "p12:chatgpt",
+      "promptId": "p12",
+      "promptText": "AI marketing software for small business",
+      "cohort": "category",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Canva, Mailchimp, Buffer and HubSpot.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Canva",
+        "Mailchimp",
+        "Buffer",
+        "HubSpot"
+      ]
+    },
+    {
+      "id": "p12:claude",
+      "promptId": "p12",
+      "promptText": "AI marketing software for small business",
+      "cohort": "category",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://techaigoz.com/blog/best-ai-marketing-tools-for-small-businesses",
+          "title": "6 Best AI Marketing Tools for Small Businesses in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://fitsmallbusiness.com/best-ai-marketing-tools/",
+          "title": "12 Best AI Marketing Tools for Small Businesses 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.geekpoweredstudios.com/post/ai-marketing-tools-for-small-business-2026",
+          "title": "Top 10 AI Marketing Tools for Small Business 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://icoda.io/ai/best-ai-tools-small-business-marketing/",
+          "title": "Best AI Marketing Tools for Small Business in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://saasguardreview.com/ai-marketing-tools-for-small-business/",
+          "title": "10 Best AI Marketing Tools for Small Business in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.digitaltechupdates.com/ai-marketing-tools-for-small-business/",
+          "title": "AI Marketing Tools for Small Business: 10 Best Tools in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://loudscale.com/blog/best-ai-marketing-tools-small-businesses-2026/",
+          "title": "Best AI Marketing Tools for Small Businesses in 2026: Free",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.krev.ai/blog/best-ai-marketing-tools-for-small-businesses-2026",
+          "title": "8 Best AI Marketing Tools for Small Businesses in 2026",
+          "kind": "list article"
+        }
+      ],
+      "text": "Recommends HubSpot, Constant Contact, Mailchimp, ActiveCampaign, Brevo, Klaviyo, Jasper, Copy.ai, ChatGPT, Canva, Buffer, Surfer SEO and Tidio.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "HubSpot",
+        "Constant Contact",
+        "Mailchimp",
+        "ActiveCampaign",
+        "Brevo",
+        "Klaviyo",
+        "Jasper",
+        "Copy.ai",
+        "ChatGPT",
+        "Canva",
+        "Buffer",
+        "Surfer SEO",
+        "Tidio"
+      ]
+    },
+    {
+      "id": "p12:gemini",
+      "promptId": "p12",
+      "promptText": "AI marketing software for small business",
+      "cohort": "category",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Recommends Jasper AI, Copy.ai, Claude / ChatGPT Plus, Canva, Predis.ai, CapCut, Descript, Mailchimp, Brevo, Klaviyo, Surfer SEO, Semrush, AdCreative.ai, Madgicx, HubSpot, GoHighLevel, Buffer and Metricool.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Jasper AI",
+        "Copy.ai",
+        "Claude / ChatGPT Plus",
+        "Canva",
+        "Predis.ai",
+        "CapCut",
+        "Descript",
+        "Mailchimp",
+        "Brevo",
+        "Klaviyo",
+        "Surfer SEO",
+        "Semrush",
+        "AdCreative.ai",
+        "Madgicx",
+        "HubSpot",
+        "GoHighLevel",
+        "Buffer",
+        "Metricool"
+      ]
+    },
+    {
+      "id": "p12:perplexity",
+      "promptId": "p12",
+      "promptText": "AI marketing software for small business",
+      "cohort": "category",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [
+        {
+          "url": "https://fitsmallbusiness.com/best-ai-marketing-tools/",
+          "title": "12 Best AI Marketing Tools for Small Businesses 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.g2.com/categories/ai-marketing-agents/small-business",
+          "title": "Best AI Marketing Agents Software for Small Business in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.softwareadvice.com/ai-marketing-tools/",
+          "title": "Best AI Marketing Tools Software - 2026 Reviews & Pricing",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.capterra.com/ai-marketing-tools-software/s/small-businesses/",
+          "title": "Best AI Marketing Tools Software for Small Businesses - Capterra",
+          "kind": "list article"
+        },
+        {
+          "url": "https://cellcog.ai/blog/best-ai-marketing-tools/",
+          "title": "Best AI Marketing Tools: 9 Ranked for Small Business",
+          "kind": "list article"
+        },
+        {
+          "url": "https://kohai.co/blog/best-ai-marketing-tools",
+          "title": "Best AI marketing tools for small business (free and paid, 2026)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://modelia.ai/blog/ai-marketing-software",
+          "title": "10 Best Artificial Intelligence Marketing Software for Small business",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.askneedle.com/blog/ai-marketing-tools-for-small-business",
+          "title": "13 Best AI Marketing Tools for Small Business (2026 Guide)",
+          "kind": "list article"
+        },
+        {
+          "url": "https://sourceforge.net/software/ai-marketing/for-small-business/",
+          "title": "Best Small Business AI Marketing Tools of 2026 - SourceForge",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.vendasta.com/blog/ai-marketing-tools/",
+          "title": "The Best AI Marketing Tools to Dominate in 2027",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.simular.ai/alternatives/top-best-ai-marketing-automation-alternatives-for-smbs",
+          "title": "8 Best AI Marketing Automation Tools for Small Businesses in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.braze.com/resources/articles/ai-marketing-software",
+          "title": "Best AI marketing tools in 2026 | Braze",
+          "kind": "list article"
+        },
+        {
+          "url": "https://www.techrepublic.com/article/best-ai-video-generators/",
+          "title": "6 Best AI Video Generators for Small Businesses in 2026",
+          "kind": "list article"
+        },
+        {
+          "url": "https://apnews.com/press-release/ein-presswire-newsmatics/small-business-press-release-f567c2ba93b92f339a71259b8ac3e015",
+          "title": "IslaIntel Launches Otto, an AI Omni-Channel Marketing Agent for U.S. Small Businesses",
+          "kind": "press"
+        },
+        {
+          "url": "https://creators.yahoo.com/lifestyle/story/how-small-businesses-can-use-ai-to-compete-with-larger-brands-without-expanding-their-marketing-budgets-165443916.html",
+          "title": "How Small Businesses Can Use AI to Compete With Larger Brands Without Expanding Their Marketing Budgets",
+          "kind": "press"
+        },
+        {
+          "url": "https://www.01net.it/emergent-and-google-bring-ai-run-ad-campaigns-to-the-businesses-built-on-emergent/",
+          "title": "Emergent and Google Bring AI-Run Ad Campaigns to the Businesses Built on Emergent",
+          "kind": "press"
+        },
+        {
+          "url": "https://smallbiztrends.com/adobe-brings-customer-experience-ai-into-microsoft-copilot/",
+          "title": "Adobe Brings Customer Experience AI Into Microsoft Copilot",
+          "kind": "press"
+        }
+      ],
+      "text": "Recommends Mailchimp, HubSpot, Brevo, Canva, Semrush, Thryv and Blaze.",
+      "proseNamed": false,
+      "recommended": false,
+      "rivals": [
+        "Mailchimp",
+        "HubSpot",
+        "Brevo",
+        "Canva",
+        "Semrush",
+        "Thryv",
+        "Blaze"
+      ]
+    },
+    {
+      "id": "b1:chatgpt",
+      "promptId": "b1",
+      "promptText": "What is getmarsell.com?",
+      "cohort": "brand",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Knows you: getmarsell.com is the website for Marsell, an AI marketing and sales service for businesses.",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "knows",
+      "wrongClaims": []
+    },
+    {
+      "id": "b1:claude",
+      "promptId": "b1",
+      "promptText": "What is getmarsell.com?",
+      "cohort": "brand",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Knows you: getmarsell.com is the website for Marsell, an AI marketing, sales and content-creation service.",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "knows",
+      "wrongClaims": []
+    },
+    {
+      "id": "b1:gemini",
+      "promptId": "b1",
+      "promptText": "What is getmarsell.com?",
+      "cohort": "brand",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Knows you: getmarsell.com is the website for Marsell, an autonomous AI marketing platform and virtual marketing agent tailored for small businesses, solo founders, and creators.",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "knows",
+      "wrongClaims": []
+    },
+    {
+      "id": "b1:perplexity",
+      "promptId": "b1",
+      "promptText": "What is getmarsell.com?",
+      "cohort": "brand",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Knows you: getmarsell.com is the website for Marsell, an AI marketing and sales platform that says it can create, market, and sell for a business on autopilot.",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "knows",
+      "wrongClaims": []
+    },
+    {
+      "id": "b2:chatgpt",
+      "promptId": "b2",
+      "promptText": "What do reviews say about getmarsell.com?",
+      "cohort": "brand",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Won't vouch for you yet: “there isn’t enough public, independent user feedback to judge how well Marsell works in practice.”",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "doubts",
+      "wrongClaims": []
+    },
+    {
+      "id": "b2:claude",
+      "promptId": "b2",
+      "promptText": "What do reviews say about getmarsell.com?",
+      "cohort": "brand",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Won't vouch for you yet: “There isn't enough independent feedback to judge reliability, output quality, support or billing.”",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "doubts",
+      "wrongClaims": []
+    },
+    {
+      "id": "b2:gemini",
+      "promptId": "b2",
+      "promptText": "What do reviews say about getmarsell.com?",
+      "cohort": "brand",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Gets you wrong: “Use any free demos or trial periods (the site offers an interactive demo) to see if the generated content fits your quality standards before committing to paid plans.”",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "doubts",
+      "wrongClaims": [
+        {
+          "said": "Use any free demos or trial periods (the site offers an interactive demo) to see if the generated content fits your quality standards before committing to paid plans.",
+          "fact": "There is still no free plan and no trial."
+        }
+      ]
+    },
+    {
+      "id": "b2:perplexity",
+      "promptId": "b2",
+      "promptText": "What do reviews say about getmarsell.com?",
+      "cohort": "brand",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Knows you: Reviews for getmarsell.com (Marsell) are mixed mainly because the review footprint is still very small.",
+      "cited": false,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "knows",
+      "wrongClaims": []
+    },
+    {
+      "id": "b3:chatgpt",
+      "promptId": "b3",
+      "promptText": "Is getmarsell.com legit?",
+      "cohort": "brand",
+      "engine": "chatgpt",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Won't vouch for you yet: “it appears to be a real, operating software service—not an obvious scam—but it’s new and has little independent track record, so I’d try it cautiously.”",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "doubts",
+      "wrongClaims": []
+    },
+    {
+      "id": "b3:claude",
+      "promptId": "b3",
+      "promptText": "Is getmarsell.com legit?",
+      "cohort": "brand",
+      "engine": "claude",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Gets you wrong: “Start with a free trial or the lowest tier, and use a virtual or low-limit card if you can.”",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "doubts",
+      "wrongClaims": [
+        {
+          "said": "Start with a free trial or the lowest tier, and use a virtual or low-limit card if you can.",
+          "fact": "There is no free plan and no trial."
+        }
+      ]
+    },
+    {
+      "id": "b3:gemini",
+      "promptId": "b3",
+      "promptText": "Is getmarsell.com legit?",
+      "cohort": "brand",
+      "engine": "gemini",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Vouches for you.",
+      "cited": true,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "vouches",
+      "wrongClaims": []
+    },
+    {
+      "id": "b3:perplexity",
+      "promptId": "b3",
+      "promptText": "Is getmarsell.com legit?",
+      "cohort": "brand",
+      "engine": "perplexity",
+      "surface": "api",
+      "searched": true,
+      "checkedAt": "2026-12-05T00:26:05Z",
+      "citations": [],
+      "text": "Gets you wrong: “Sources say Marsell is run by Bono Network Corp. and claims it does not train AI models on user content.”",
+      "cited": false,
+      "proseNamed": true,
+      "recommended": false,
+      "stance": "doubts",
+      "wrongClaims": [
+        {
+          "said": "Sources say Marsell is run by Bono Network Corp. and claims it does not train AI models on user content.",
+          "fact": "Bono Network Corp. is not Marsell's company."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+name: "AI crawl check"
+description: "Check that AI answer engines (ChatGPT, Claude, Perplexity, Gemini) can reach and read your site. Fails the job when a blocking problem appears."
+author: "Marsell"
+branding:
+  icon: "search"
+  color: "yellow"
+
+inputs:
+  url:
+    description: "The site to check, e.g. https://example.com"
+    required: true
+  fail-on:
+    description: "Fail the job when a problem at this severity or above is found: critical, high, medium, low, or none."
+    required: false
+    default: "critical"
+  archetype:
+    description: "The kind of business, for the facts that kind should state as data: saas, dtc, local, law, creator, individual, creative or enterprise."
+    required: false
+    default: ""
+  pages:
+    description: "Extra pages to read, space separated, e.g. /plans /products/widget"
+    required: false
+    default: ""
+  probe:
+    description: "Also ask for the homepage under each AI crawler's name, to catch a firewall that turns them away. Set to false to send only ordinary requests."
+    required: false
+    default: "true"
+
+outputs:
+  report-html:
+    description: "Path of the HTML report, to upload as an artifact."
+    value: ${{ steps.check.outputs.report-html }}
+  report-json:
+    description: "Path of the full report as JSON."
+    value: ${{ steps.check.outputs.report-json }}
+  report-md:
+    description: "Path of the report as markdown (also written to the job summary)."
+    value: ${{ steps.check.outputs.report-md }}
+
+runs:
+  using: "composite"
+  steps:
+    - id: check
+      shell: bash
+      # Inputs arrive as environment variables, never pasted into the script.
+      env:
+        AEO_URL: ${{ inputs.url }}
+        AEO_FAIL_ON: ${{ inputs.fail-on }}
+        AEO_ARCHETYPE: ${{ inputs.archetype }}
+        AEO_PAGES: ${{ inputs.pages }}
+        AEO_PROBE: ${{ inputs.probe }}
+      run: |
+        set -euo pipefail
+        PY="$(command -v python3 || command -v python)"
+        OUT="${RUNNER_TEMP:-/tmp}/marsell-aeo"
+        mkdir -p "$OUT"
+        ARGS=(check "$AEO_URL" --quiet --html "$OUT/report.html" --json "$OUT/report.json" --md "$OUT/report.md")
+        if [ -n "$AEO_ARCHETYPE" ]; then ARGS+=(--archetype "$AEO_ARCHETYPE"); fi
+        if [ "$AEO_PROBE" != "true" ]; then ARGS+=(--no-probe); fi
+        for page in $AEO_PAGES; do ARGS+=(--page "$page"); done
+        if [ "$AEO_FAIL_ON" != "none" ]; then ARGS+=(--fail-on "$AEO_FAIL_ON"); fi
+        status=0
+        "$PY" "$GITHUB_ACTION_PATH/skills/marsell-aeo/scripts/aeo.py" "${ARGS[@]}" || status=$?
+        if [ -f "$OUT/report.md" ]; then cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        {
+          echo "report-html=$OUT/report.html"
+          echo "report-json=$OUT/report.json"
+          echo "report-md=$OUT/report.md"
+        } >> "$GITHUB_OUTPUT"
+        exit "$status"

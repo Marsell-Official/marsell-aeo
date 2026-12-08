@@ -1,0 +1,134 @@
+"""The whole site check, run against the demo site that ships beside these tests."""
+
+import contextlib
+import io
+import json
+import re
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import demo_site  # noqa: E402
+from marsell_aeo import cli, llms, report_html, report_text, sitecheck  # noqa: E402
+
+
+class DemoSite(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.server = demo_site.start()
+        cls.origin = f"http://127.0.0.1:{cls.server.server_address[1]}"
+        cls.report = sitecheck.audit_site(cls.origin, archetype="dtc", timeout=5)
+        cls.checks = {check["id"]: check for check in cls.report["checks"]}
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.server.shutdown()
+        cls.server.server_close()
+
+    def failing(self, check_id: str, severity: str) -> dict:
+        check = self.checks[check_id]
+        self.assertEqual((check["status"], check["severity"]), ("fail", severity), check["title"])
+        self.assertTrue(check["why"] and check["fix"], "a failing check says why it matters and what to do")
+        return check
+
+    def test_a_blocked_search_crawler_is_critical_and_named(self) -> None:
+        check = self.failing("ai_search_access", "critical")
+        self.assertIn("OAI-SearchBot", check["summary"])
+        self.assertIn("PerplexityBot", check["summary"])
+        self.assertNotIn("Claude-SearchBot", check["summary"])
+        self.assertIn("User-agent: OAI-SearchBot\nAllow: /", check["snippet"])
+
+    def test_a_blocked_grounding_token_is_high_and_training_is_a_choice(self) -> None:
+        self.assertIn("Google-Extended", self.failing("ai_live_access", "high")["summary"])
+        training = self.checks["ai_training_choice"]
+        self.assertEqual(training["status"], "info")
+        for name in ("GPTBot", "ClaudeBot", "CCBot"):
+            self.assertIn(name, training["summary"])
+
+    def test_the_firewall_is_caught_turning_claude_away(self) -> None:
+        check = self.failing("firewall", "medium")
+        self.assertIn("Claude-SearchBot", check["summary"])
+        self.assertIn("challenge page", check["summary"])
+        self.assertIn("from your network", check["summary"], "the caveat is said wherever the finding is")
+        probes = {bot["token"]: bot["probe"] for bot in self.report["bots"] if bot["probe"]}
+        self.assertEqual(probes["Claude-User"]["result"], "challenged")
+        self.assertEqual(probes["OAI-SearchBot"]["result"], "ok")
+
+    def test_noindex_a_script_shell_and_a_hidden_price_are_found(self) -> None:
+        self.assertIn("/about", self.failing("indexable", "critical")["summary"])
+        self.assertIn("/pricing", self.failing("raw_html", "high")["summary"])
+        self.failing("pricing_readable", "medium")
+
+    def test_identity_and_discovery(self) -> None:
+        self.assertIn("description", self.failing("title_description", "low")["title"])
+        entity = self.failing("entity", "low")
+        self.assertIn('"name": "Northside Coffee Roasters"', entity["snippet"])
+        self.failing("product_facts", "medium")
+        self.assertIn("2026-11-26", self.failing("sitemap_dates", "low")["summary"])
+        self.assertEqual(self.checks["sitemap"]["status"], "pass")
+        self.assertEqual(self.checks["llms_txt"]["status"], "info", "llms.txt is a note, never a failure")
+
+    def test_the_summary_counts_what_the_checks_say(self) -> None:
+        counts = self.report["summary"]["counts"]
+        for severity in sitecheck.SEVERITIES:
+            self.assertEqual(counts[severity], sum(1 for c in self.report["checks"] if c["status"] == "fail" and c["severity"] == severity))
+        self.assertEqual(counts["critical"], 2)
+        self.assertIn("2 critical problems", self.report["summary"]["verdict"])
+        self.assertTrue(sitecheck.worst_at_or_above(self.report, "critical"))
+
+    def test_every_check_is_one_of_the_four_questions_and_cites_a_real_address(self) -> None:
+        groups = {group for group, _ in sitecheck.GROUPS}
+        for check in self.report["checks"]:
+            self.assertIn(check["group"], groups)
+            self.assertIn(check["status"], ("pass", "fail", "info", "unknown"))
+            if check["source"]:
+                self.assertRegex(check["source"], r"^https://")
+
+    def test_every_renderer_shows_the_report(self) -> None:
+        page = report_html.render(site=self.report)
+        self.assertIn("robots.txt blocks 2 AI search crawlers", page)
+        self.assertIn("Northside Coffee Roasters", page)
+        # Self-contained: nothing is loaded from anywhere.
+        self.assertIsNone(re.search(r"<link[^>]+href=|<script[^>]+src=|<img[^>]+src=|@import|url\(", page))
+        markdown = report_text.site_markdown(self.report)
+        self.assertIn("### CRITICAL: robots.txt blocks 2 AI search crawlers", markdown)
+        self.assertIn("| OAI-SearchBot |", markdown)
+        plain = report_text.site_terminal(self.report, paint=report_text.Paint(force=False))
+        self.assertNotIn("\x1b[", plain)
+        self.assertIn("BLOCKED", plain)
+        json.dumps(self.report)  # the report is plain data
+
+    def test_the_command_line_exit_code_is_for_ci(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "site.json"
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                self.assertEqual(cli.main(["check", self.origin, "--no-probe", "--timeout", "5", "--quiet", "--json", str(out), "--fail-on", "high"]), 1)
+                self.assertEqual(cli.main([self.origin, "--no-probe", "--timeout", "5", "--quiet"]), 0, "a bare address means check, and nothing fails unless asked")
+            saved = json.loads(out.read_text(encoding="utf-8"))
+            self.assertNotIn("firewall", {check["id"] for check in saved["checks"]}, "--no-probe sends no request in a crawler's name")
+
+    def test_llms_txt_is_drafted_from_the_sitemap_without_the_noindex_page(self) -> None:
+        text, made_from = llms.generate(self.origin, max_pages=10, timeout=5)
+        self.assertTrue(text.startswith("# Northside Coffee Roasters"))
+        self.assertIn(f"[The roasting log]({self.origin}/blog): Notes from the roastery.", text)
+        self.assertNotIn(f"{self.origin}/about)", text)
+        self.assertEqual(made_from["pagesRead"], 10)
+        self.assertEqual(made_from["pagesInSitemap"], 23)
+
+
+class Unreachable(unittest.TestCase):
+    def test_a_site_that_does_not_answer_says_so_and_stops(self) -> None:
+        report = sitecheck.audit_site("http://127.0.0.1:9", timeout=2)  # the discard port: nothing listens there
+        self.assertEqual(report["checks"][0]["id"], "site_reachable")
+        self.assertEqual(report["checks"][0]["severity"], "critical")
+        self.assertIn("did not", report["summary"]["verdict"])
+        report_html.render(site=report)
+        report_text.site_markdown(report)
+
+
+if __name__ == "__main__":
+    unittest.main()

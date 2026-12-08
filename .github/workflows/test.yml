@@ -1,0 +1,59 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.9" }
+          - { os: ubuntu-latest, python: "3.11" }
+          - { os: ubuntu-latest, python: "3.13" }
+          - { os: windows-latest, python: "3.12" }
+          - { os: macos-latest, python: "3.12" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run the tests (standard library only, nothing to install)
+        run: python -m unittest discover -s skills/marsell-aeo/scripts/tests -v
+      - name: The command runs from a checkout
+        run: python skills/marsell-aeo/scripts/aeo.py score examples/getmarsell.com/answers.json --format md
+
+  action:
+    name: The action, on the demo site
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start the demo site
+        run: |
+          python3 skills/marsell-aeo/scripts/tests/demo_site.py 8765 &
+          sleep 2
+      - name: The check finds its problems and fails the step
+        id: broken
+        continue-on-error: true
+        uses: ./
+        with:
+          url: http://127.0.0.1:8765
+          archetype: dtc
+          fail-on: critical
+      - name: It failed, and it wrote the reports
+        env:
+          OUTCOME: ${{ steps.broken.outcome }}
+          REPORT_HTML: ${{ steps.broken.outputs.report-html }}
+          REPORT_JSON: ${{ steps.broken.outputs.report-json }}
+        run: |
+          test "$OUTCOME" = "failure"
+          test -s "$REPORT_HTML"
+          test -s "$REPORT_JSON"

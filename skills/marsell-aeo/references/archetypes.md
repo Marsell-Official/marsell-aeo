@@ -1,6 +1,10 @@
-# The 8 Business Archetypes for AEO & GEO
+# Eight kinds of business
 
-Different business types earn AI recommendations from completely different sources. Never apply a SaaS blog playbook to a local dentist or an ecommerce store. Pick the matching archetype first and build prompts, checks, and fixes from that column.
+Different kinds of business earn AI recommendations from different sources. A software playbook does nothing for a dentist, and a dentist's does nothing for a shop. Pick the kind first, then take the questions, the places assistants read, and the fixes from its section.
+
+The kind is also what `aeo check --archetype <kind>` takes. For `local` and `law` it checks that the address, telephone and opening hours are stated as data. For `dtc` it checks product price and stock. For `creator` and `individual` it checks that the person is named with links to their profiles. For the others it adds nothing to the crawl check and still shapes the questions.
+
+In the question patterns below, "Category" is the `category` cohort, "Job / problem" is `job`, "Rival" is `rival`, "Local" is `place` and "Brand" is `brand`.
 
 ## 1. `saas` (SaaS, developer tools, AI apps, APIs)
 

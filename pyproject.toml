@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marsell-aeo"
+dynamic = ["version"]
+description = "See what AI answer engines can read on a site, and what they say about a business. Free AEO and GEO audit: one command, no dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "Marsell" }]
+keywords = ["aeo", "geo", "ai-search", "llm-seo", "chatgpt", "perplexity", "claude", "gemini", "robots-txt", "llms-txt", "seo"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Internet :: WWW/HTTP :: Site Management",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Marsell-Official/marsell-aeo"
+Marsell = "https://getmarsell.com"
+
+[project.scripts]
+marsell-aeo = "marsell_aeo.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "skills/marsell-aeo/scripts" }
+packages = ["marsell_aeo"]
+
+[tool.setuptools.dynamic]
+version = { attr = "marsell_aeo.__version__" }

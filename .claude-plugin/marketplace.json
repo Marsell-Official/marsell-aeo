@@ -1,6 +1,6 @@
 {
   "name": "marsell",
-  "description": "Free AEO & GEO audit skills from Marsell (getmarsell.com)",
+  "description": "Free AEO and GEO audit skills from Marsell (getmarsell.com)",
   "owner": {
     "name": "Marsell",
     "url": "https://getmarsell.com"
@@ -9,7 +9,7 @@
     {
       "name": "marsell-aeo",
       "source": "./",
-      "description": "Free MIT-licensed AEO & GEO audit skill covering 8 business archetypes, RFC 9309 crawler checks, decoupled citation scoring, and optional Marsell MCP handoff.",
+      "description": "Audit how ChatGPT, Claude, Gemini and Perplexity reach, read, cite and recommend a business: a crawl check with fixes to paste, answers scored as cited, named and recommended, and one HTML report to share.",
       "license": "MIT",
       "homepage": "https://github.com/Marsell-Official/marsell-aeo"
     }

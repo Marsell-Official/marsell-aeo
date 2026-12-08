@@ -1,0 +1,85 @@
+{
+  "brand": "Marsell",
+  "domain": "getmarsell.com",
+  "facts": [
+    "There is no free plan and no trial.",
+    "Bono Network Corp. is not Marsell's company."
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "text": "What are alternatives to Predis.ai?",
+      "cohort": "rival"
+    },
+    {
+      "id": "p2",
+      "text": "AI marketing tool for creators",
+      "cohort": "category"
+    },
+    {
+      "id": "p3",
+      "text": "AI marketing agent",
+      "cohort": "category"
+    },
+    {
+      "id": "p4",
+      "text": "What are alternatives to Jasper for AI marketing?",
+      "cohort": "rival"
+    },
+    {
+      "id": "p5",
+      "text": "AI email outreach for small business",
+      "cohort": "job"
+    },
+    {
+      "id": "p6",
+      "text": "AI marketing tool for agencies",
+      "cohort": "category"
+    },
+    {
+      "id": "p7",
+      "text": "AI marketing tool for solo founders",
+      "cohort": "category"
+    },
+    {
+      "id": "p8",
+      "text": "What are alternatives to Blaze for AI marketing?",
+      "cohort": "rival"
+    },
+    {
+      "id": "p9",
+      "text": "AI marketing tool to get more customers",
+      "cohort": "job"
+    },
+    {
+      "id": "p10",
+      "text": "done for you marketing for small business",
+      "cohort": "job"
+    },
+    {
+      "id": "p11",
+      "text": "AI social media manager for small business",
+      "cohort": "job"
+    },
+    {
+      "id": "p12",
+      "text": "AI marketing software for small business",
+      "cohort": "category"
+    },
+    {
+      "id": "b1",
+      "text": "What is getmarsell.com?",
+      "cohort": "brand"
+    },
+    {
+      "id": "b2",
+      "text": "What do reviews say about getmarsell.com?",
+      "cohort": "brand"
+    },
+    {
+      "id": "b3",
+      "text": "Is getmarsell.com legit?",
+      "cohort": "brand"
+    }
+  ]
+}

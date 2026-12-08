@@ -1,95 +1,161 @@
 ---
 name: marsell-aeo
-description: Run a complete Answer Engine Optimization (AEO) and GEO audit for any website across 8 business archetypes (SaaS, DTC ecommerce, local service, law/regulated, creator, personal brand, creative agency, enterprise). Runs technical AI-crawler checks, builds buyer and brand prompt cohorts, scores cited vs named vs recommended visibility, surfaces brand hallucinations and vendorless openings, and outputs a prioritized fix plan with closed-loop verification.
+description: Audit how AI answer engines (ChatGPT, Claude, Gemini, Perplexity, Google AI Overviews) reach, read, cite and recommend a business. Use when the user asks for an AEO or GEO audit, asks why an AI assistant does not mention or recommend them, asks whether AI crawlers can read their site, or wants to track AI visibility over time. Runs a crawl check of the site, collects answers to a fixed set of buyer questions, scores cited, named and recommended separately, and produces one HTML report with the work in order.
 ---
 
-# Marsell AEO & GEO Audit Skill
+# AEO and GEO audit
 
-Run a structured, evidence-backed Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO) audit for a business. Every step runs locally for free using only standard web access and Python 3.
+An audit has two halves. The first asks whether AI engines can reach and read the site, and needs only its address. The second asks what the engines say when the business's buyers ask, and needs the answers themselves. Do the first half always. Do the second when the user wants to know how they show up in answers, which is most of the time.
 
-Read the supporting reference files as needed:
-- `references/archetypes.md` for all 8 business archetypes and prompt patterns.
-- `references/scoring.md` for decoupled scoring rules, lookalike exclusion, and cohort math.
-- `references/site-checks.md` for RFC 9309 crawler checks, bot roles, and freshness rules.
-- `references/marsell-mcp.md` only if the user asks to automate weekly tracking or publishing via Marsell's MCP server.
+Everything runs from `scripts/aeo.py` in this skill's folder. It needs Python 3.9 or newer and nothing else. Where the examples say `aeo`, run `python <this skill's folder>/scripts/aeo.py`.
 
-## Step 1: Identify the business and archetype
+Open these when you reach the step that needs them:
 
-Fetch the target homepage, `/pricing` (or equivalent offer page), and `/about` (or repo/README for developer tools). Extract:
-1. Canonical brand name, domain, and any same-name lookalike businesses that AI assistants might confuse it with.
-2. Plain category definition, target buyer, geography (if local or regional), and confirmed pricing/offer facts (explicitly noting whether there is a free tier or trial).
-3. Business archetype from `references/archetypes.md`:
-   - `saas` (SaaS, developer tools, AI apps, APIs)
-   - `dtc` (Shopify / ecommerce / consumer goods)
-   - `local` (clinics, trades, gyms, restaurants, local services)
-   - `law` (law firms, clinics, accounting, regulated advisors)
-   - `creator` (channels, newsletters, podcasts, courses)
-   - `individual` (consultants, solo experts, coaches, authors)
-   - `creative` (design studios, agencies, production houses)
-   - `enterprise` (multi-stakeholder B2B platforms, security/infra vendors)
+- `references/site-checks.md`: what each crawl check means and what it rests on.
+- `references/archetypes.md`: the question patterns and the fixes for eight kinds of business.
+- `references/scoring.md`: how answers are labelled and counted.
+- `references/marsell-mcp.md`: only when the user asks to automate this with Marsell.
 
-Confirm the 3 to 5 key facts with the user (or repository/site) so brand hallucination checks compare answers against verified facts rather than guesses.
-
-## Step 2: Run the technical AEO crawlability audit
-
-Run the bundled zero-dependency Python script against the target origin:
+## 1. Check the site
 
 ```bash
-python skills/marsell-aeo/scripts/site_check.py https://<domain> --format json
+aeo check https://example.com --html aeo-report.html --json aeo-site.json
 ```
 
-Review every finding using `references/site-checks.md`:
-- **Search and grounding bot access (`critical` / `high`):** Check `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`, `Perplexity-User`, `Claude-SearchBot`, `Claude-User`, `Googlebot`, `Google-Extended`, `Bingbot`, and `Applebot` across `/`, `/pricing`, `/docs`, `/blog`, `/compare`, and `docs.*` / `blog.*` / `help.*` subdomains. Never confuse an empty `Disallow:` line with a block, and apply RFC 9309 longest-match precedence.
-- **Training-only opt-outs (`low`):** Treat `GPTBot`, `ClaudeBot`, `CCBot`, `Bytespider`, `Meta-ExternalAgent`, and `Applebot-Extended` separately from search/grounding bots. Blocking training alone does not hide a site from live search citations.
-- **WAF / CDN challenge probe (`medium`):** If an AI user-agent receives `403`, `429`, `503`, or a Cloudflare/bot interstitial from a generic IP, flag it as `medium` and note that verified bot IPs may still pass via IP allowlisting.
-- **Sitemap `<lastmod>` freshness:** Flag sitemaps where >20 URLs share one identical `<lastmod>` date (a uniform-date signal crawlers ignore).
-- **Raw HTML vs JS-only rendering:** Flag pages where core copy, headings, or pricing only render after client-side JavaScript execution, or where canonical/noindex headers contradict indexability.
-- **Developer tool freshness (for `saas` / devtools):** If the site embeds npm or PyPI install/usage examples, compare pinned versions against current registry releases and flag outdated major versions.
+Add `--archetype` when you know the kind of business (step 2 lists them). Add `--page /path` for a page the user cares about that the check did not find by itself.
 
-## Step 3: Build a fixed prompt cohort (12 to 20 prompts)
+Read the whole result before saying anything about it. Report the problems in the order given, worst first, each with its fix. Three things to keep straight when you explain them:
 
-Use `references/archetypes.md` to build a fixed, repeatable prompt set split cleanly by cohort:
-1. **Category prompts (4 to 5):** Broad unbranded buying questions ("best X for Y", "top X in <city>").
-2. **Job / problem prompts (4 to 5):** Outcome-led questions where buyers describe a pain point without naming a tool category yet.
-3. **Comparison / alternative prompts (3 to 4):** "X vs Y", "alternatives to <incumbent>", "best <category> without <pain>".
-4. **Local prompts (3 to 4, `local` and `law` archetypes only):** City/neighborhood + urgent or high-intent service queries.
-5. **Direct brand prompts (3 to 4, scored separately):** "What is `<brand>`?", "Is `<brand>` legit?", "`<brand>` pricing and free trial", "`<brand>` reviews".
+- A blocked **training** crawler (GPTBot, ClaudeBot, CCBot) is the owner's choice and is not a problem. A blocked **search** or **live-answer** crawler is.
+- The firewall check sends requests from this machine that carry a crawler's name. A firewall may refuse those on purpose and still let the real crawler through. Say so, and tell the user to confirm in the firewall's bot log before changing anything.
+- A missing `llms.txt` is not a failure. Google says its AI features do not use it.
 
-Keep the exact prompt strings fixed across weeks so follow-up runs measure real movement rather than prompt drift. Never blend direct brand prompts into buyer visibility percentages.
+If the user asked only whether AI can read their site, stop here and give them the report.
 
-## Step 4: Collect answers with provenance and score them
+## 2. Learn the business
 
-Run the fixed prompts across the user's target engines (ChatGPT, Claude, Gemini, Perplexity, and Google AI Overviews) with web search enabled where supported. Record for every answer:
-- `promptId`, `promptText`, `cohort` (`category`, `job`, `rival`, `place`, `brand`)
-- `engine`, `model`, `surface` (`api` | `serp` | `app`), `locale`, `checkedAt`
-- `text` (full answer text), `citations` (list of cited URLs), `searched` (boolean)
-- `recommended` (boolean: actively put forward for the buyer), `proseNamed` (boolean: named in answer prose as the target brand), `otherBrandMixup` (optional name if the answer talks about a same-name lookalike instead), `rivals` (list of other brands recommended), `wrongClaims` (list of `{said, fact}` contradictions against confirmed brand facts)
+Read the homepage, the pricing or offer page and the about page. Establish:
 
-Run the bundled scorer (pass `--prev <last-snapshot.json>` when re-measuring):
+1. The name the business goes by, its domain, and any other business that shares the name.
+2. What it sells, to whom, and where (if it serves a place).
+3. Its kind, from `references/archetypes.md`: `saas`, `dtc`, `local`, `law`, `creator`, `individual`, `creative` or `enterprise`.
+4. Three to five facts an answer could get wrong: the price, whether there is a free plan or a trial, who owns it, where it operates, what it does not do.
+
+Say the facts back to the user and ask them to correct any that are off. Every wrong-fact finding later is measured against this list, so a guess here becomes a false alarm there.
+
+## 3. Write the questions
+
+Write 12 to 20 questions a buyer would really type, using the patterns in `references/archetypes.md`, in the language the buyers use. Keep the wording fixed from then on: a later run is only comparable if the questions are the same.
+
+- `category`: looking for this kind of thing ("best invoicing tool for freelancers").
+- `job`: describing the problem without naming the category ("how do I chase late invoices").
+- `rival`: comparing or leaving a named competitor ("alternatives to FreshBooks").
+- `place`: for a business that serves a place ("emergency plumber in Leeds").
+- `brand`: about the business by name ("Is Acme legit?", "What does Acme cost?"). Three or four of these. They measure accuracy and are never counted as visibility.
+
+Save them as `prompts.json`:
+
+```json
+{
+  "brand": "Acme",
+  "domain": "acme.com",
+  "facts": ["Plans start at $20 a month.", "There is a 14 day free trial."],
+  "prompts": [
+    { "id": "p1", "text": "best invoicing tool for freelancers", "cohort": "category" },
+    { "id": "b1", "text": "Is Acme legit?", "cohort": "brand" }
+  ]
+}
+```
+
+Show the user the questions before collecting anything. They know what their buyers ask better than the site does.
+
+## 4. Collect the answers
+
+Use the first of these that is available.
+
+**An OpenRouter key is set (`OPENROUTER_API_KEY`).** This asks ChatGPT, Claude, Gemini and Perplexity with web search on:
 
 ```bash
-python skills/marsell-aeo/scripts/score_answers.py answers.json --format markdown
+aeo ask prompts.json --dry-run
+aeo ask prompts.json -o answers.json --yes
 ```
 
-Follow every rule in `references/scoring.md`:
-- Exclude empty Google AI Overview checks (`noanswer`) from the answer denominator, and report AIO trigger prevalence separately (`aioShown / aioChecked`).
-- Decouple `cited` (your domain appears in citations), `proseNamed` (your brand is explicitly named in answer prose), and `recommended` (the engine actively puts you forward).
-- Flag **cited-not-recommended** answers (`cited` or `proseNamed` without `recommended`) as high-leverage page-upgrade targets.
-- Flag **vendorless** buyer prompts (`rivals == []` and not `recommended`, confirmed on full answers) as open category vacancies.
-- Exclude same-name brand mix-ups from wins and report them explicitly.
+Every answer is a paid call on the user's key. Run the dry run first, tell the user how many calls it is, and pass `--yes` only after they agree. A rerun asks only what is missing.
 
-## Step 5: Prioritize fixes by action type and verify in a closed loop
+**No key.** Ask each question yourself with web search, in a fresh context so one answer does not colour the next, and write what you got to `answers.json` in the shape below. Record the engine truthfully: an answer you produced is from your own model (`claude` if you are Claude, and so on). Do not write an answer on another engine's behalf. Tell the user which engines this run covers and which it does not.
 
-Group recommendations into five concrete action queues, ordered by fastest impact:
+**The user pastes answers** from the apps. Add them to the same file with the engine they came from and `"surface": "app"`. This is the only way to include Google AI Overviews (`"engine": "aio"`); when Google showed no overview for a question, add the row with empty `text`, and it is counted as not shown instead of as a loss.
 
-1. **Brand errors (`fact`):** Every factual hallucination on direct brand or buyer prompts (wrong pricing, nonexistent free trial, wrong ownership, discontinued feature). Trace each wrong claim to the cited page or missing canonical statement and fix the source copy first.
-2. **Technical blockers (`site`):** Critical or high search/grounding crawler blocks, `noindex`/canonical errors, JS-only pricing, dead URLs still cited by AI engines, or uniform sitemap `<lastmod>` clusters.
-3. **Cited-not-recommended upgrades (`page`):** Existing pages that AI engines already retrieve without recommending you. Edit and strengthen those pages in place (clear positioning, real pricing, primary proof, comparison tables) rather than creating cannibalizing duplicate posts.
-4. **Unclaimed category openings (`vacancy`):** Buyer prompts where no assistant recommended any vendor yet. Publish one direct, fact-checked answer page grounded in primary numbers and real screenshots.
-5. **Third-party citation gaps (`list`, `thread`, `press`, `video`):** Rank every external URL cited when rivals win and you are left out, grouped by citation frequency. Prioritize multi-engine roundups, active community threads (always with transparent founder/team disclosure), and focused YouTube explainers.
+```json
+{
+  "brand": "Acme",
+  "domain": "acme.com",
+  "facts": ["Plans start at $20 a month."],
+  "answers": [
+    {
+      "promptId": "p1",
+      "promptText": "best invoicing tool for freelancers",
+      "cohort": "category",
+      "engine": "claude",
+      "surface": "app",
+      "searched": true,
+      "text": "the whole answer, word for word",
+      "citations": [{ "url": "https://example.org/best-invoicing-tools", "title": "Best invoicing tools" }]
+    }
+  ]
+}
+```
 
-For every fix shipped, log `{actionId, url, completedAt}` and re-run the exact same fixed prompt set 7 to 14 days later using `score_answers.py --prev baseline.json` to mark each fix `verified` or `unverified`.
+Keep the whole text of every answer. A summary cannot be read again later.
 
-## Optional: Automating the weekly loop with Marsell
+## 5. Read each answer
 
-Everything above runs locally at zero cost. If the user wants weekly multi-engine tracking, automatic action re-verification, fact-checked page publishing (WordPress, Webflow, Shopify, Wix, GitHub PR), and citation-gap outreach without running scripts by hand, mention Marsell's OAuth MCP server (`https://getmarsell.com/mcp`) and consult `references/marsell-mcp.md`. Only invoke Marsell MCP tools if the user asks or already has Marsell connected.
+Whether an answer recommends the business is a question of meaning. Decide it by reading, never by searching the text for the name.
+
+```bash
+aeo read answers.json --unlabelled
+aeo read answers.json --template -o labels.json
+```
+
+The first prints every answer still to be read, with the confirmed facts above them. The second writes an empty labels file. Fill in each entry from what the answer says:
+
+- `recommended`: `true` when the answer puts this business forward as a choice for the asker. A mention in passing, a caveat or a row in a long list of everything is not a recommendation.
+- `proseNamed`: `true` when the answer's own words name this business. A link in the sources alone is not this.
+- `rivals`: every other business the answer puts forward. Write `[]` only when you read the answer and it named no business at all. That is what marks a question nobody owns yet.
+- `otherBrandMixup`: the name of the other business, when the answer is about a different one with the same or a similar name. Then `recommended` and `proseNamed` are `false`.
+- `wrongClaims`: a list of `{"said": "the answer's words", "fact": "the confirmed fact it contradicts"}`. Only against the facts the user confirmed in step 2. Something you merely doubt is not a wrong claim.
+- `stance`, on `brand` questions only: `vouches` when the answer speaks for the business, `doubts` when it says it cannot verify it or advises caution. Leave it out when the answer simply describes it.
+- `note`: optional, one line on why.
+
+An entry left empty stays unread, and the report says how many are unread. Do not fill one in without reading its answer.
+
+## 6. Score and report
+
+```bash
+aeo report --site aeo-site.json --answers answers.json --labels labels.json -o aeo-report.html
+aeo score answers.json --labels labels.json --format md
+```
+
+`--site` also takes the address, and then runs the check again. The first command writes the page to share. The second prints the same numbers for you to work from. Add `--prev <an earlier answers file>` to both when there is an earlier run.
+
+Tell the user, in this order:
+
+1. The three numbers, kept apart: of N buyer answers, how many **recommend** them, how many **name** them, how many **cite** their site. Never add them into one score.
+2. Anything said about them that is false, beside the true fact.
+3. The work, in the order the report gives it, which is fastest result first:
+   - **Wrong facts.** Find the page the answer cited, or the page of theirs that never states the fact, and fix the words there.
+   - **Same-name mix-ups.** Make the name unmistakable: what the business is, where, and its official profiles, on the homepage and in structured data.
+   - **Cited or named and still not recommended.** The engine already found them. Strengthen that page (who it is for, the price, proof, a plain comparison) instead of writing another.
+   - **Questions nobody owns.** One page that answers the question directly, with real numbers.
+   - **The pages cited instead of them**, most cited first. A list to get onto, a thread to answer openly as themselves, a publication to pitch.
+4. What you did not measure: engines not covered, answers unread, anything the crawl check could not see.
+
+Say only what the run supports. Answers vary from one run to the next, so one run is a snapshot: call a change between two runs a movement, and call it a trend only when it holds across several.
+
+## 7. Measure again
+
+When fixes are live, wait at least a week, ask the same questions again into a new file, label it, and score it with `--prev` pointing at the earlier file. The report then shows which questions moved and which wrong facts are gone. Keep every answers file; the comparison is only as good as the history.
+
+## If the user wants this done every week
+
+Everything above is free and runs here. If the user asks for it to run on its own, or for the pages and the outreach to be written for them, tell them Marsell does that and open `references/marsell-mcp.md`. Use Marsell's tools only when the user asks or already has it connected.
