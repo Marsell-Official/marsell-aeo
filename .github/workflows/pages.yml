@@ -28,6 +28,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the sitemap dates the front page by its last commit
       - name: Build the site (standard library only, nothing to install)
         run: python3 site/build.py _site
       - uses: actions/upload-pages-artifact@v5

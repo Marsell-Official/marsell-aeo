@@ -11,8 +11,11 @@ may be indexed.
 from __future__ import annotations
 
 import html
+import json
 import shutil
+import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,13 +78,33 @@ def build(out: Path) -> None:
         if PRIVATE not in text:
             raise SystemExit("The report's head has changed: the noindex tag this script replaces is gone.")
         target.write_text(text.replace(PRIVATE, share_card(page), 1), encoding="utf-8")
-    pages = [BASE] + [f"{BASE}{page['path']}/" for page in REPORTS]
+    # Each page's date is a real one: the front page's last commit, and for a report the day its data was collected.
+    pages = [(BASE, last_commit_day("site/index.html"))]
+    pages += [(f"{BASE}{page['path']}/", data_day([a for a in page["args"] if a.startswith("examples/")])) for page in REPORTS]
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{url}</loc></url>\n" for url in pages)
+        + "".join(f"  <url><loc>{url}</loc><lastmod>{day}</lastmod></url>\n" for url, day in pages)
         + "</urlset>\n",
         encoding="utf-8",
     )
+
+
+def last_commit_day(path: str) -> str:
+    """The day the file last changed in git, or the file's own date where git cannot say (a download with no history)."""
+    try:
+        said = subprocess.run(["git", "-C", str(ROOT), "log", "-1", "--format=%cs", "--", path], capture_output=True, text=True, timeout=30).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        said = ""
+    return said or datetime.fromtimestamp((ROOT / path).stat().st_mtime, timezone.utc).strftime("%Y-%m-%d")
+
+
+def data_day(files: list) -> str:
+    """The latest day any of these example files says its data was collected."""
+    days = []
+    for name in files:
+        data = json.loads((ROOT / name).read_text(encoding="utf-8"))
+        days += [str(data[key])[:10] for key in ("checkedAt", "collectedAt") if data.get(key)]
+    return max(days)
 
 
 if __name__ == "__main__":

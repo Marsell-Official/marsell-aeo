@@ -4,6 +4,7 @@ import contextlib
 import importlib.util
 import io
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -39,7 +40,9 @@ class Site(unittest.TestCase):
             self.assertIn('rel="canonical"', text, name)
             self.assertNotIn('<meta name="robots" content="noindex">', text, name)
         self.assertTrue((self.out / "og.png").stat().st_size > 10_000)
-        self.assertEqual(self.page("sitemap.xml").count("<loc>"), 3)
+        sitemap = self.page("sitemap.xml")
+        self.assertEqual(sitemap.count("<loc>"), 3)
+        self.assertEqual(len(re.findall(r"<lastmod>\d{4}-\d{2}-\d{2}</lastmod>", sitemap)), 3, "every page carries a real date")
 
     def test_the_reports_are_the_tools_own(self) -> None:
         self.assertIn("What AI says when your buyers ask", self.page("getmarsell/index.html"))
