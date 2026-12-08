@@ -175,7 +175,7 @@ jobs:
         with:
           url: https://yoursite.com
           fail-on: high
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: ai-crawl-report
