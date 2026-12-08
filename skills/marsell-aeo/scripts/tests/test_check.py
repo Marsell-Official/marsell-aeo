@@ -120,6 +120,43 @@ class DemoSite(unittest.TestCase):
         self.assertEqual(made_from["pagesInSitemap"], 23)
 
 
+class ProjectPage(unittest.TestCase):
+    """A site that lives in a folder of its host, as a GitHub Pages project site does."""
+
+    def test_its_sitemap_is_looked_for_in_its_own_folder(self) -> None:
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        import threading
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:
+                del format, args
+
+            def do_GET(self) -> None:
+                base = f"http://127.0.0.1:{self.server.server_address[1]}/project/"
+                pages = {
+                    "/project/": ("text/html", "<!doctype html><html><head><title>Project</title></head><body><h1>Project</h1><p>A small page.</p></body></html>"),
+                    "/project/sitemap.xml": ("application/xml", f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{base}</loc></url><url><loc>{base}docs/</loc></url></urlset>'),
+                }
+                kind, body = pages.get(self.path, ("text/plain", ""))
+                data = body.encode("utf-8")
+                self.send_response(200 if self.path in pages else 404)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            report = sitecheck.audit_site(f"http://127.0.0.1:{server.server_address[1]}/project/", timeout=5, probe=False)
+        finally:
+            server.shutdown()
+            server.server_close()
+        check = {c["id"]: c for c in report["checks"]}["sitemap"]
+        self.assertEqual(check["status"], "pass", check["summary"])
+        self.assertIn("2 pages", check["summary"])
+
+
 class Unreachable(unittest.TestCase):
     def test_a_site_that_does_not_answer_says_so_and_stops(self) -> None:
         report = sitecheck.audit_site("http://127.0.0.1:9", timeout=2)  # the discard port: nothing listens there

@@ -19,6 +19,8 @@ it got wrong or left unsaid.
 - Businesses named in the same number of answers were listed in an order that changed from run to run. They are
   now listed by name.
 - The plan says "1 question", not "1 questions".
+- The crawl check now finds the sitemap of a site that lives in a folder of its host, such as a GitHub Pages
+  project site, which cannot publish one at the host's root.
 - The example reports are now live pages: https://marsell-official.github.io/marsell-aeo/
 
 ## 2.0.0 (8 December 2026)

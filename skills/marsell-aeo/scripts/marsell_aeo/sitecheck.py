@@ -285,11 +285,16 @@ def audit_site(
     robots_real = robots_file.status == 200 and not robots_file.looks_like_html()
     robots = robotstxt.parse(robots_file.body) if robots_real else robotstxt.Robots()
 
-    # 2. Sitemaps: the ones robots.txt names, else the usual address.
+    # 2. Sitemaps: the ones robots.txt names, else the usual address. A site that lives in a folder of its host
+    # (a project page such as name.github.io/project/) cannot publish at the host's root, so its own folder is tried too.
     sitemap_start = robots.sitemaps or [f"{origin}/sitemap.xml"]
     sitemaps = read_sitemaps(sitemap_start, timeout=timeout, max_files=max_sitemaps)
     if not robots.sitemaps and not sitemaps["locs"]:
-        for guess in (f"{origin}/sitemap_index.xml", f"{origin}/wp-sitemap.xml"):
+        folder = home_path if home_path.endswith("/") else home_path.rsplit("/", 1)[0] + "/"
+        guesses = [f"{origin}/sitemap_index.xml", f"{origin}/wp-sitemap.xml"]
+        if folder != "/":
+            guesses.insert(0, f"{origin}{folder}sitemap.xml")
+        for guess in guesses:
             tried = read_sitemaps([guess], timeout=timeout, max_files=max_sitemaps)
             if tried["locs"]:
                 sitemaps = tried
