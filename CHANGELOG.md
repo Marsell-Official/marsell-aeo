@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.0.1 (9 December 2026)
+
+What the first run of `ask` against the real OpenRouter showed. All four engines answered; these are the things
+it got wrong or left unsaid.
+
+- An answer that ran on your own provider key (set up in OpenRouter's settings) was counted as costing $0. Its cost
+  is now OpenRouter's fee and the provider's price together, and the total says how many answers were billed that way.
+- Every answer was recorded as searched. Web search is on for every call, and the engine decides whether to use it:
+  an answer with no sources and no search reported is now recorded as `"searched": false`, `ask` says how many there
+  were, and the report says it by engine.
+- Gemini cites Google redirect links, whose address names Google and not the page. `ask` now replaces each with the
+  page it leads to (one request to Google, the page itself is never loaded). One that cannot be followed, or was
+  pasted in, is counted for the site its title names, so a Gemini citation of your site counts as cited.
+- ChatGPT adds `utm_source=openai` to every page it cites. Tracking tags are now ignored, so a page cited by two
+  engines is one page in the list of pages cited instead of you.
+- A page an answer points at twice is counted once for that answer.
+- Businesses named in the same number of answers were listed in an order that changed from run to run. They are
+  now listed by name.
+- The plan says "1 question", not "1 questions".
+- The example reports are now live pages: https://marsell-official.github.io/marsell-aeo/
+
 ## 2.0.0 (8 December 2026)
 
 One command, a report worth sharing, and a way to ask the engines.

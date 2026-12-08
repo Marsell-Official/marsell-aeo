@@ -1,0 +1,45 @@
+name: site
+
+# Publishes the project's website: the front page in site/, and the two example reports, made here by the tool
+# itself from the files in examples/.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "examples/**"
+      - "assets/social-preview.png"
+      - "skills/marsell-aeo/scripts/marsell_aeo/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the site (standard library only, nothing to install)
+        run: python3 site/build.py _site
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>marsell-aeo: what does AI say when your buyers ask?</title>
+<meta name="description" content="See what ChatGPT, Claude, Gemini and Perplexity can read on your site, and what they say when your buyers ask. A free AEO and GEO audit you run yourself: one command, one report to share.">
+<link rel="canonical" href="https://marsell-official.github.io/marsell-aeo/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="marsell-aeo">
+<meta property="og:url" content="https://marsell-official.github.io/marsell-aeo/">
+<meta property="og:title" content="marsell-aeo: what does AI say when your buyers ask?">
+<meta property="og:description" content="See what ChatGPT, Claude, Gemini and Perplexity can read on your site, and what they say when your buyers ask. A free audit you run yourself.">
+<meta property="og:image" content="https://marsell-official.github.io/marsell-aeo/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="marsell-aeo. What does AI say when your buyers ask? A table of buyer questions against ChatGPT, Claude, Gemini and Perplexity.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="marsell-aeo: what does AI say when your buyers ask?">
+<meta name="twitter:description" content="See what ChatGPT, Claude, Gemini and Perplexity can read on your site, and what they say when your buyers ask. A free audit you run yourself.">
+<meta name="twitter:image" content="https://marsell-official.github.io/marsell-aeo/og.png">
+<meta name="theme-color" content="#121216">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23121216'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23eafa73'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "marsell-aeo",
+  "description": "A free AEO and GEO audit: a crawl check of a site for AI answer engines, and a score of what ChatGPT, Claude, Gemini and Perplexity say when buyers ask.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "softwareRequirements": "Python 3.9 or newer",
+  "license": "https://opensource.org/license/mit",
+  "url": "https://marsell-official.github.io/marsell-aeo/",
+  "downloadUrl": "https://github.com/Marsell-Official/marsell-aeo",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": {
+    "@type": "Organization",
+    "name": "Marsell",
+    "url": "https://getmarsell.com",
+    "sameAs": ["https://github.com/Marsell-Official"]
+  }
+}
+</script>
+<style>
+:root{--night:#121216;--night2:#1b1b21;--paper:#f3f2ec;--lime:#eafa73;--coral:#ff6a4a;--soft:#d9d8d2;--dim:#a3a39c;--line:rgba(243,242,236,.14);--ink2:#595c64}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--paper);font:400 17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.mark{display:inline-flex;align-items:center;gap:10px;font:800 20px/1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.mark i{width:14px;height:14px;border-radius:50%;background:var(--lime);display:block}
+nav{display:flex;align-items:center;gap:22px;font-weight:500;font-size:15.5px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--paper)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 "DM Sans",system-ui,sans-serif;text-decoration:none;border-radius:99px;padding:14px 22px;border:1.5px solid transparent;cursor:pointer}
+.btn.lime{background:var(--lime);color:var(--night)}
+.btn.line{border-color:var(--line);color:var(--paper)}
+nav .btn{padding:11px 16px;font-size:15px;color:var(--paper)}
+.hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.25fr);grid-template-areas:"text card" "run run";gap:40px 48px;align-items:center;padding:44px 0 84px}
+.hero .text{grid-area:text}
+.hero .card{grid-area:card}
+.hero .run{grid-area:run}
+.chip{display:inline-block;font:600 13px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--night);background:var(--lime);border-radius:99px;padding:8px 13px}
+h1{font:400 clamp(40px,5.3vw,66px)/1.03 "Bagel Fat One","Bricolage Grotesque",system-ui,sans-serif;color:var(--lime);margin:22px 0 20px;letter-spacing:-.005em;text-wrap:balance}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45;color:var(--soft);margin:0;max-width:30em}
+.cmd{display:flex;gap:12px;align-items:center;background:rgba(243,242,236,.08);border-radius:18px;padding:16px 16px 16px 22px}
+.cmd code{flex:1;min-width:0;font:500 15px/1.5 ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;color:var(--paper);overflow-wrap:anywhere}
+.cmd code b{color:var(--coral);font-weight:500;user-select:none}
+.copy{flex:none;font:600 13px/1 "DM Sans",system-ui,sans-serif;color:var(--night);background:var(--paper);border:0;border-radius:99px;padding:9px 13px;cursor:pointer}
+.small{font-size:14.5px;color:var(--dim);margin:12px 0 0 22px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.card{background:var(--paper);color:var(--night);border-radius:28px;padding:26px 26px 22px}
+.card h2{font:800 22px/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 12px;letter-spacing:-.02em}
+table{border-collapse:collapse;width:100%}
+th{font:700 11.5px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:0 4px 10px}
+td{padding:10px 4px;border-top:1px solid rgba(18,18,22,.1);font:500 14.5px/1.25 "DM Sans",system-ui,sans-serif;vertical-align:middle}
+td.q{padding-left:0;padding-right:10px}
+table.board th:not(:first-child),table.board td:not(.q){width:1%;white-space:nowrap}
+.m{display:inline-block;font:700 10.5px/1 "DM Sans",system-ui,sans-serif;padding:7px 7px;border-radius:99px;white-space:nowrap}
+.out{background:rgba(18,18,22,.06);color:var(--ink2)}
+.knows{box-shadow:inset 0 0 0 1.5px #c4d24a;color:#3d4a00}
+.doubt{background:#f9d2b9}
+.wrong{background:var(--coral)}
+.vouch{background:var(--lime)}
+.foot{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:14px;padding-top:16px;border-top:1px solid rgba(18,18,22,.1);font:500 14px/1.3 "DM Sans",system-ui,sans-serif;color:var(--ink2);align-items:flex-end}
+.foot span{display:grid;gap:5px}
+.foot b{font:800 32px/1 "Bricolage Grotesque",system-ui,sans-serif;color:#d43f20;letter-spacing:-.03em}
+.foot .note{margin-left:auto;text-align:right}
+section{padding:0 0 84px}
+.eyebrow{font:600 13px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);margin:0 0 14px}
+h2.big{font:800 clamp(28px,3.4vw,40px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 30px;max-width:40em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.report{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--paper);color:var(--night);border-radius:28px;padding:28px}
+.report .tag{align-self:flex-start;font:700 12px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 10px;background:var(--lime)}
+.report.fail .tag{background:var(--coral)}
+.report h3{font:800 26px/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em;margin:4px 0 0}
+.report p{margin:0;color:#3b3d44}
+.report .open{margin-top:auto;padding-top:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tell{border:1.5px solid var(--line);border-radius:24px;padding:24px}
+.tell h3{font:800 21px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 8px;color:var(--lime)}
+.tell p{margin:0;color:var(--soft);font-size:16px}
+.ways{display:grid;gap:14px}
+.way{background:var(--night2);border-radius:24px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px 32px;align-items:center}
+.way h3{font:800 20px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
+.way p{margin:0;color:var(--soft);font-size:16px}
+.way pre{margin:0;background:rgba(243,242,236,.07);border-radius:14px;padding:14px 16px;font:500 14px/1.55 ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper)}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:15.5px;display:grid;gap:10px}
+footer p{margin:0;max-width:46em}
+footer a{color:var(--paper);text-underline-offset:3px}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
+@media (max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "run" "card";gap:30px;padding:22px 0 64px}
+}
+@media (max-width:940px){
+  .three{grid-template-columns:minmax(0,1fr)}
+  .way{grid-template-columns:minmax(0,1fr)}
+  section{padding-bottom:64px}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  nav a.hide{display:none}
+  .two{grid-template-columns:minmax(0,1fr)}
+  .cmd{align-items:flex-start;padding:14px 12px 14px 16px}
+  .cmd code{font-size:13.5px}
+  .small{margin-left:0}
+  .card{padding:20px 18px 18px;border-radius:24px}
+  .report{padding:22px;border-radius:24px}
+  .btn{flex:1 1 auto;white-space:nowrap;padding:14px 16px;font-size:15.5px}
+  nav .btn{flex:none}
+  table.board tr.wide{display:none}
+  table.board,table.board tbody,table.board tr{display:block}
+  table.board tr:first-child{display:none}
+  table.board tr{padding:14px 0;border-top:1px solid rgba(18,18,22,.1);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}
+  table.board td{border:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:12.5px;color:var(--ink2)}
+  table.board td::before{content:attr(data-e)}
+  table.board td.q{grid-column:1/-1;display:block;font-size:15.5px;font-weight:600;color:var(--night);width:auto}
+  table.board td.q::before{content:none}
+  .foot .note{margin-left:0;text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <a class="mark" href="./"><i></i>marsell-aeo</a>
+  <nav>
+    <a class="hide" href="getmarsell/">Our own report</a>
+    <a class="hide" href="demo/">A failing site</a>
+    <a class="btn line" href="https://github.com/Marsell-Official/marsell-aeo">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<div class="hero">
+  <div class="text">
+    <span class="chip">AEO audit · free</span>
+    <h1>What does AI say when your buyers ask?</h1>
+    <p class="lead">One command shows what ChatGPT, Claude, Gemini and Perplexity can read on your site, and what they say about you. You run it yourself, and it comes out as one report you can share.</p>
+    <div class="go">
+      <a class="btn lime" href="getmarsell/">See a real report</a>
+      <a class="btn line" href="https://github.com/Marsell-Official/marsell-aeo#readme">Read the docs</a>
+    </div>
+  </div>
+  <div class="run">
+    <div class="cmd"><code><b>$ </b>uvx --from git+https://github.com/Marsell-Official/marsell-aeo marsell-aeo check yoursite.com</code><button class="copy" type="button" data-copy="uvx --from git+https://github.com/Marsell-Official/marsell-aeo marsell-aeo check yoursite.com">Copy</button></div>
+    <p class="small">The crawl check needs no key. Python 3.9 or newer, no dependencies.</p>
+  </div>
+  <div class="card">
+    <h2>Question by question</h2>
+    <table class="board">
+      <tr><th></th><th>ChatGPT</th><th>Claude</th><th>Gemini</th><th>Perplexity</th></tr>
+      <tr><td class="q">AI marketing tool for creators</td><td data-e="ChatGPT"><span class="m out">Left out</span></td><td data-e="Claude"><span class="m out">Left out</span></td><td data-e="Gemini"><span class="m out">Left out</span></td><td data-e="Perplexity"><span class="m out">Left out</span></td></tr>
+      <tr class="wide"><td class="q">AI marketing software for small business</td><td data-e="ChatGPT"><span class="m out">Left out</span></td><td data-e="Claude"><span class="m out">Left out</span></td><td data-e="Gemini"><span class="m out">Left out</span></td><td data-e="Perplexity"><span class="m out">Left out</span></td></tr>
+      <tr class="wide"><td class="q">What is getmarsell.com?</td><td data-e="ChatGPT"><span class="m knows">Knows you</span></td><td data-e="Claude"><span class="m knows">Knows you</span></td><td data-e="Gemini"><span class="m knows">Knows you</span></td><td data-e="Perplexity"><span class="m knows">Knows you</span></td></tr>
+      <tr><td class="q">What do reviews say about getmarsell.com?</td><td data-e="ChatGPT"><span class="m doubt">Won't vouch yet</span></td><td data-e="Claude"><span class="m doubt">Won't vouch yet</span></td><td data-e="Gemini"><span class="m wrong">Gets you wrong</span></td><td data-e="Perplexity"><span class="m knows">Knows you</span></td></tr>
+      <tr><td class="q">Is getmarsell.com legit?</td><td data-e="ChatGPT"><span class="m doubt">Won't vouch yet</span></td><td data-e="Claude"><span class="m wrong">Gets you wrong</span></td><td data-e="Gemini"><span class="m vouch">Vouches for you</span></td><td data-e="Perplexity"><span class="m wrong">Gets you wrong</span></td></tr>
+    </table>
+    <div class="foot"><span><b>0 of 48</b>buyer answers recommend us</span><span><b>3</b>wrong facts said about us</span><span class="note">Our own check,<br>5 December 2026</span></div>
+  </div>
+</div>
+
+<section>
+  <p class="eyebrow">Two live reports</p>
+  <h2 class="big">Open one before you run anything</h2>
+  <p class="sub">Both pages below are made by the tool itself, from the example files in the repository, each time the site is published.</p>
+  <div class="two">
+    <a class="report" href="getmarsell/">
+      <span class="tag">Real data</span>
+      <h3>Our own audit</h3>
+      <p>We ran it on ourselves on 5 December 2026. Recommended in 0 of 48 buyer answers, named in 0, cited in 0, with 3 wrong facts said about us. We published it as it came out.</p>
+      <span class="open">Open the report</span>
+    </a>
+    <a class="report fail" href="demo/">
+      <span class="tag">Built to fail</span>
+      <h3>A site that gets it wrong</h3>
+      <p>Northside Coffee Roasters does not exist. Its site blocks two answer crawlers, turns Claude away at the firewall and hides its prices behind JavaScript. The check finds 2 critical problems and 10 to fix in all, each with the lines to paste.</p>
+      <span class="open">Open the report</span>
+    </a>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">What it tells you</p>
+  <h2 class="big">Three questions, answered with evidence</h2>
+  <p class="sub">Every problem comes with what was found, why it matters, the fix, and a link to the engine maker's own documentation.</p>
+  <div class="three">
+    <div class="tell">
+      <h3>Can they reach you?</h3>
+      <p>It reads your robots.txt the way the standard says to and walks 24 AI crawlers through it. Then it asks for your homepage under eight crawler names, to catch a firewall that says no at the door.</p>
+    </div>
+    <div class="tell">
+      <h3>Can they read you?</h3>
+      <p>It reads your key pages the way a crawler does, without running scripts. Are the words there? Is the price there? Does your structured data say who you are?</p>
+    </div>
+    <div class="tell">
+      <h3>What do they say?</h3>
+      <p>It asks four engines your buyers' questions. Recommended, named and cited are counted apart, next to who gets named instead of you and every wrong fact said about you.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">Three ways to run it</p>
+  <h2 class="big">In a terminal, in your agent, or on every deploy</h2>
+  <p class="sub">The crawl check needs only your site's address. Asking the engines uses your own OpenRouter key, and shows the number of paid calls before it sends anything.</p>
+  <div class="ways">
+    <div class="way">
+      <div><h3>One command</h3><p>Prints the result and writes the report.</p></div>
+      <pre>marsell-aeo check yoursite.com --html report.html</pre>
+    </div>
+    <div class="way">
+      <div><h3>A skill for your coding agent</h3><p>The agent runs the whole audit and reads each answer.</p></div>
+      <pre>npx skills add Marsell-Official/marsell-aeo</pre>
+    </div>
+    <div class="way">
+      <div><h3>A check on every deploy</h3><p>Fails the build when a change shuts AI crawlers out.</p></div>
+      <pre>- uses: Marsell-Official/marsell-aeo@v2
+  with:
+    url: https://yoursite.com</pre>
+    </div>
+  </div>
+  <div class="go"><a class="btn lime" href="https://github.com/Marsell-Official/marsell-aeo">Get it on GitHub</a></div>
+</section>
+</main>
+
+<footer>
+  <p>marsell-aeo is free and MIT licensed. It is made by <a href="https://getmarsell.com">Marsell</a>, an AI for marketing, sales and content creation. Marsell asks the engines your buyers' questions each week, drafts the pages and the outreach the answers point to, and shows what moved.</p>
+  <div class="links">
+    <a href="https://github.com/Marsell-Official/marsell-aeo">GitHub</a>
+    <a href="https://getmarsell.com/blog/marsell-aeo-baseline-audit-2026">The story of our own audit</a>
+    <a href="https://getmarsell.com">getmarsell.com</a>
+  </div>
+</footer>
+
+</div>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function (button) {
+  button.addEventListener("click", function () {
+    navigator.clipboard.writeText(button.getAttribute("data-copy")).then(function () {
+      button.textContent = "Copied";
+      setTimeout(function () { button.textContent = "Copy"; }, 1600);
+    });
+  });
+});
+</script>
+</body>
+</html>

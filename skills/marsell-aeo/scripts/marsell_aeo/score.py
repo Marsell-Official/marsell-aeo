@@ -7,6 +7,7 @@ counted from the text itself is a citation, because a link to a domain is a fact
 
 from __future__ import annotations
 
+import re
 import urllib.parse
 from collections import Counter, defaultdict
 from typing import Any, Dict, List, Optional
@@ -79,13 +80,65 @@ def address_kind(url: str) -> Optional[str]:
     return None
 
 
+# Gemini cites Google redirect links (https://vertexaisearch.cloud.google.com/grounding-api-redirect/...). The
+# address names Google, not the page, and the citation's title is the cited site ("g2.com"). `ask` replaces each
+# with the page it leads to; one that was pasted in, or could not be followed, is counted for the site it names.
+GOOGLE_REDIRECT_HOST = "vertexaisearch.cloud.google.com"
+_SITE_NAME = re.compile(r"^(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})$", re.IGNORECASE)
+
+
+def is_redirect_link(url: str) -> bool:
+    host = normalize_host(url)
+    return host == GOOGLE_REDIRECT_HOST or host.endswith("." + GOOGLE_REDIRECT_HOST)
+
+
+def site_from_title(title: Any) -> str:
+    """A title that is a site and nothing else ("rightfeature.com", "www.g2.com"), as a bare host, or ""."""
+    match = _SITE_NAME.match(str(title or "").strip())
+    return match.group(1).lower() if match else ""
+
+
+def citation_site(citation: dict) -> str:
+    """The site a citation points at: its own host, or for a Google redirect link the site it names. "" when unknown."""
+    if citation.get("site"):
+        return normalize_host(str(citation["site"]))
+    if is_redirect_link(citation.get("url", "")):
+        return site_from_title(citation.get("title"))
+    return normalize_host(citation.get("url", ""))
+
+
+def clean_url(url: str) -> str:
+    """The address without the tracking tags an engine adds to it (ChatGPT adds utm_source=openai to every page it
+    cites), so one page cited by two engines is counted as one page."""
+    try:
+        parts = urllib.parse.urlsplit(url)
+    except ValueError:
+        return url
+    if "utm_" not in parts.query.lower():
+        return url
+    kept = [pair for pair in parts.query.split("&") if pair and not pair.lower().startswith("utm_")]
+    return urllib.parse.urlunsplit(parts._replace(query="&".join(kept)))
+
+
 def _citations(row: dict) -> List[dict]:
-    out = []
+    out: List[dict] = []
+    seen = set()
     for item in row.get("citations") or []:
         if isinstance(item, str) and item.strip():
-            out.append({"url": item.strip()})
-        elif isinstance(item, dict) and item.get("url"):
-            out.append({k: v for k, v in item.items() if k in ("url", "title", "kind") and v})
+            item = {"url": item.strip()}
+        if not (isinstance(item, dict) and item.get("url")):
+            continue
+        cite = {k: v for k, v in item.items() if k in ("url", "title", "kind", "site") and v}
+        cite["url"] = clean_url(str(cite["url"]).strip())
+        site = citation_site(cite)
+        if is_redirect_link(cite["url"]) and site:
+            # The link itself opens for a short while and names nothing: the site it stands for is what is counted.
+            cite.update(url=f"https://{site}/", site=site)
+            if site_from_title(cite.get("title")):
+                del cite["title"]
+        if cite["url"] not in seen:  # one page is one source of an answer, however many times the answer points at it
+            seen.add(cite["url"])
+            out.append(cite)
     return out
 
 
@@ -154,6 +207,16 @@ def apply_labels(answers: List[dict], labels: Any) -> int:
     return matched
 
 
+def unsearched_sentence(score: dict) -> str:
+    """One plain sentence on the answers given without a web search, or "" when there were none recorded."""
+    rows = score.get("unsearched") or []
+    if not rows:
+        return ""
+    parts = [f"{engine_label(r['engine'])} answered {r['unsearched']} of {r['answers']} without searching the web" for r in rows]
+    listed = parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+    return f"{listed}. An answer given from memory cites no page, whoever it is about."
+
+
 def _pct(part: int, whole: int) -> float:
     return round(part / whole * 100, 1) if whole else 0.0
 
@@ -190,6 +253,7 @@ def score_answers(
     cohorts: Dict[str, Counter] = defaultdict(Counter)
     cohort_prompts: Dict[str, set] = defaultdict(set)
     engines: Dict[str, Counter] = defaultdict(Counter)
+    searches: Dict[str, Counter] = defaultdict(Counter)
     mixups: List[dict] = []
     fact_errors: List[dict] = []
     rivals_named: Counter = Counter()
@@ -229,6 +293,9 @@ def score_answers(
             continue  # an engine that showed no answer is not an engine that left the business out
         if not a["labelled"]:
             counts["unlabelled"] += 1
+        searches[engine]["answers"] += 1
+        if a.get("searched") is False:  # recorded as such when collected; a missing field is not a "no"
+            searches[engine]["unsearched"] += 1
 
         for wrong in a.get("wrongClaims") or []:
             if isinstance(wrong, dict):
@@ -306,10 +373,11 @@ def score_answers(
         d["pages"] += 1
     own_list = sorted(own_pages.values(), key=lambda p: (-p["answers"], p["url"]))
 
-    voice = [{"brand": rivals_shown[key], "answers": n, "you": False} for key, n in rivals_named.most_common()]
+    voice = [{"brand": rivals_shown[key], "answers": n, "you": False} for key, n in rivals_named.items()]
     if brand or target_domain:
         voice.append({"brand": brand or target_domain, "answers": counts["named"], "you": True})
-        voice.sort(key=lambda v: (-v["answers"], not v["you"]))
+    # Most named first; on a tie the business itself, then by name, so two runs on the same answers list them alike.
+    voice.sort(key=lambda v: (-v["answers"], not v["you"], v["brand"].lower()))
 
     result: Dict[str, Any] = {
         "brand": brand,
@@ -347,6 +415,8 @@ def score_answers(
             {"engine": e, "answers": engines[e]["answers"], "cited": engines[e]["cited"], "named": engines[e]["named"], "recommended": engines[e]["recommended"]}
             for e in engines_order if engines[e]["answers"]
         ],
+        # Answers an engine gave without searching the web, where the collector recorded it. Such an answer cites no page.
+        "unsearched": [{"engine": e, "answers": searches[e]["answers"], "unsearched": searches[e]["unsearched"]} for e in engines_order if searches[e]["unsearched"]],
         "board": board_rows,
         "vendorlessPrompts": sorted(vendorless),
         "mixups": mixups,

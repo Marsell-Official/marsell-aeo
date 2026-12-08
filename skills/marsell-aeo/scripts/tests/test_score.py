@@ -130,6 +130,49 @@ class Scoring(unittest.TestCase):
         report_html.render(score=result)
 
 
+class Sources(unittest.TestCase):
+    """What the first live run showed, 9 December 2026: how each engine writes down the pages it cites."""
+
+    def test_a_google_redirect_link_counts_for_the_site_it_names(self) -> None:
+        link = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQ"
+        answers = [{"promptId": "p1", "promptText": "best ai marketing tool", "engine": "gemini", "text": "Buffer.", "rivals": ["Buffer"], "citations": [
+            {"url": link + "1", "title": "getmarsell.com"}, {"url": link + "2", "title": "g2.com"}, {"url": link + "3", "title": "www.g2.com"},
+            {"url": link + "4", "title": "A page with a real title"},
+        ]}]
+        got = score.score_answers(answers, target_domain="getmarsell.com")
+        self.assertEqual(got["counts"]["cited"], 1, "the link names Google; its title names the cited site")
+        self.assertEqual(got["ownPagesCited"][0]["url"], "https://getmarsell.com/")
+        self.assertEqual([(p["url"], p["domain"], p["answers"]) for p in got["topCitedPages"]], [
+            ("https://g2.com/", "g2.com", 1),  # two links to one site, counted once for the one answer
+            (link + "4", "vertexaisearch.cloud.google.com", 1),  # names no site and was never followed: shown as it came
+        ])
+        lookalike = score.score_answers([dict(answers[0], citations=[{"url": link + "1", "title": "notgetmarsell.com"}])], target_domain="getmarsell.com")
+        self.assertEqual(lookalike["counts"]["cited"], 0)
+
+    def test_a_tracking_tag_does_not_make_a_second_page(self) -> None:
+        answers = [
+            {"promptId": "p1", "promptText": "q", "engine": "chatgpt", "text": "Buffer.", "rivals": ["Buffer"], "citations": ["https://lists.test/best?utm_source=openai"]},
+            {"promptId": "p1", "promptText": "q", "engine": "claude", "text": "Buffer.", "rivals": ["Buffer"], "citations": ["https://lists.test/best"]},
+            {"promptId": "p2", "promptText": "q2", "engine": "chatgpt", "text": "Buffer.", "rivals": ["Buffer"], "citations": ["https://lists.test/find?q=crm&utm_source=openai&utm_medium=referral"]},
+        ]
+        pages = {p["url"]: (p["answers"], p["engines"]) for p in score.score_answers(answers, target_domain="acme.test")["topCitedPages"]}
+        self.assertEqual(pages, {"https://lists.test/best": (2, ["chatgpt", "claude"]), "https://lists.test/find?q=crm": (1, ["chatgpt"])})
+
+    def test_answers_given_without_a_search_are_said_so(self) -> None:
+        answers = [
+            {"promptId": "p1", "promptText": "q", "engine": "gemini", "text": "Buffer.", "rivals": ["Buffer"], "searched": False},
+            {"promptId": "p2", "promptText": "q2", "engine": "gemini", "text": "Buffer.", "rivals": ["Buffer"], "searched": True, "citations": ["https://lists.test/a"]},
+            {"promptId": "p1", "promptText": "q", "engine": "claude", "text": "Buffer.", "rivals": ["Buffer"]},  # nobody recorded it: not a "no"
+        ]
+        got = score.score_answers(answers, target_domain="acme.test")
+        self.assertEqual(got["unsearched"], [{"engine": "gemini", "answers": 2, "unsearched": 1}])
+        said = "Gemini answered 1 of 2 without searching the web"
+        self.assertIn(said, report_text.score_markdown(got))
+        self.assertIn(said, report_text.score_terminal(got, report_text.Paint(force=False)))
+        self.assertIn(said, report_html.render(score=got))
+        self.assertEqual(score.score_answers(BASELINE, target_domain="getmarsell.com")["unsearched"], [])
+
+
 class Example(unittest.TestCase):
     """The worked example is Marsell's own check of 5 December 2026. Its numbers are the published ones."""
 

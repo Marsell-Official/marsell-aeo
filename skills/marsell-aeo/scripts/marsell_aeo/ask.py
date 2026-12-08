@@ -18,7 +18,7 @@ from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
 from . import REPO_URL, __version__, net, read_json
-from .score import engine_id, engine_label
+from .score import engine_id, engine_label, is_redirect_link, site_from_title
 
 DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
 
@@ -82,14 +82,71 @@ def read_answer(body: dict) -> dict:
         if isinstance(url, str) and url not in seen:
             seen.add(url)
             citations.append({"url": url})
-    usage = body.get("usage") or {}
-    cost = usage.get("cost")
+    usage = body.get("usage")
+    if not isinstance(usage, dict):
+        usage = {}
     return {
         "text": text,
         "citations": citations,
         "model": str(body.get("model") or ""),
-        "costUsd": float(cost) if isinstance(cost, (int, float)) else None,
+        "costUsd": cost_of(usage),
+        "ownKey": usage.get("is_byok") is True,
+        "searches": searches_of(usage),
     }
+
+
+def _dollars(value: Any) -> Optional[float]:
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0 else None
+
+
+def cost_of(usage: dict) -> Optional[float]:
+    """What one answer cost, in US dollars, from its `usage`.
+
+    `cost` is what OpenRouter took from the key's credits. When the call ran on a provider key of the person's own
+    (set up in OpenRouter's settings; `is_byok` is true), `cost` is only OpenRouter's fee, often 0, and the model's
+    price is `cost_details.upstream_inference_cost`, billed by that provider. The answer's cost is the two together.
+    None when the answer reports no usable cost, so a missing price is never shown as $0.
+    """
+    own = _dollars(usage.get("cost"))
+    if usage.get("is_byok") is not True:
+        return own
+    details = usage.get("cost_details")
+    upstream = _dollars(details.get("upstream_inference_cost")) if isinstance(details, dict) else None
+    return None if upstream is None else (own or 0.0) + upstream
+
+
+def searches_of(usage: dict) -> Optional[int]:
+    """How many web searches the engine reports for the answer, or None when it reports no count."""
+    for key in ("server_tool_use_details", "server_tool_use"):
+        block = usage.get(key)
+        count = block.get("web_search_requests") if isinstance(block, dict) else None
+        if isinstance(count, int) and not isinstance(count, bool):
+            return count
+    return None
+
+
+def resolve_citations(citations: List[dict]) -> List[dict]:
+    """Replace each Google redirect link (Gemini's citations) with the page it leads to.
+
+    One request to Google's own host per link, the hop read and not followed, so the cited page is never loaded.
+    A link that cannot be followed keeps its address and carries the site its title names, which is what the
+    scorer counts it for.
+    """
+    waiting = [c for c in citations if is_redirect_link(c["url"])]
+    landed = dict(zip((c["url"] for c in waiting), net.together([c["url"] for c in waiting], net.next_hop)))
+    out: List[dict] = []
+    seen = set()
+    for cite in citations:
+        page = landed.get(cite["url"])
+        named = site_from_title(cite.get("title"))
+        if page and page.lower().startswith(("http://", "https://")) and not is_redirect_link(page):
+            cite = {"url": page, **({"title": cite["title"]} if cite.get("title") and not named else {})}
+        elif cite["url"] in landed and named:
+            cite = {**cite, "site": named}
+        if cite["url"] not in seen:
+            seen.add(cite["url"])
+            out.append(cite)
+    return out
 
 
 def _post(url: str, key: str, payload: dict, timeout: float) -> dict:
@@ -121,11 +178,13 @@ def _post(url: str, key: str, payload: dict, timeout: float) -> dict:
 
 
 def ask_one(prompt: dict, engine: str, model: str, key: str, base_url: str = DEFAULT_BASE_URL, timeout: float = ANSWER_SECONDS) -> dict:
-    payload: Dict[str, Any] = {"model": model, "messages": [{"role": "user", "content": prompt["text"]}], "usage": {"include": True}}
-    if ENGINES.get(engine, {}).get("web", True):
-        # The request shape Marsell's own weekly checks send. With the native engine the model's maker runs the search.
+    payload: Dict[str, Any] = {"model": model, "messages": [{"role": "user", "content": prompt["text"]}]}
+    searches_itself = not ENGINES.get(engine, {}).get("web", True)
+    if not searches_itself:
+        # The request shape Marsell's own weekly checks send. With the native engine the model's maker runs the
+        # search, and the model decides whether this question needs one, as it does in its own app.
         payload["plugins"] = [{"id": "web", "engine": "native", "max_results": 5}]
-    row = {
+    row: Dict[str, Any] = {
         "id": f"{prompt['id']}:{engine}",
         "promptId": prompt["id"],
         "promptText": prompt["text"],
@@ -133,7 +192,6 @@ def ask_one(prompt: dict, engine: str, model: str, key: str, base_url: str = DEF
         "engine": engine,
         "model": model,
         "surface": "api",
-        "searched": True,
         "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
     got = _post(f"{base_url.rstrip('/')}/chat/completions", key, payload, timeout)
@@ -147,10 +205,15 @@ def ask_one(prompt: dict, engine: str, model: str, key: str, base_url: str = DEF
     row.update(
         status="answered" if answer["text"] else "noanswer",
         text=answer["text"],
-        citations=answer["citations"],
+        citations=resolve_citations(answer["citations"]),
         model=answer["model"] or model,
         costUsd=answer["costUsd"],
+        # Whether the engine searched the web for this answer: its own count when it reports one, else its sources.
+        # An answer with neither was given from memory.
+        searched=searches_itself or (answer["searches"] > 0 if answer["searches"] is not None else bool(answer["citations"])),
     )
+    if answer["ownKey"]:
+        row["ownKey"] = True  # billed by the provider, on the person's own key there
     return row
 
 
@@ -201,19 +264,28 @@ def run(
         save()
     if not todo:
         save()
-    costs = [a.get("costUsd") for a in snapshot["answers"] if isinstance(a.get("costUsd"), (int, float))]
+    answered = [a for a in snapshot["answers"] if a.get("status") in ("answered", "noanswer")]
+    costs = [a["costUsd"] for a in answered if isinstance(a.get("costUsd"), (int, float))]
     return {
         "asked": total,
         "answered": sum(1 for a in snapshot["answers"] if a.get("status") == "answered"),
         "errors": [a for a in snapshot["answers"] if a.get("status") == "error"],
         "costUsd": round(sum(costs), 4) if costs else None,
+        "unpriced": len(answered) - len(costs),
+        "ownKey": sum(1 for a in answered if a.get("ownKey")),
+        "unsearched": sum(1 for a in snapshot["answers"] if a.get("status") == "answered" and a.get("searched") is False),
         "answers": len(snapshot["answers"]),
     }
 
 
+def _count(n: int, one: str, many: str) -> str:
+    return f"{n} {one if n == 1 else many}"
+
+
 def describe_plan(prompts: List[dict], engines: List[str], overrides: Optional[Dict[str, str]] = None, already: int = 0) -> str:
     calls = len(prompts) * len(engines) - already
-    lines = [f"{len(prompts)} questions x {len(engines)} engines = {len(prompts) * len(engines)} answers" + (f" ({already} already collected, {calls} to ask)" if already else "") + "."]
+    total = len(prompts) * len(engines)
+    lines = [f"{_count(len(prompts), 'question', 'questions')} x {_count(len(engines), 'engine', 'engines')} = {_count(total, 'answer', 'answers')}" + (f" ({already} already collected, {calls} to ask)" if already else "") + "."]
     for engine in engines:
         lines.append(f"  {engine_label(engine):<11} {model_for(engine, overrides)}")
     lines.append("Each is one paid call on your OpenRouter key, with web search on. OpenRouter reports the cost of each; the total is printed at the end.")

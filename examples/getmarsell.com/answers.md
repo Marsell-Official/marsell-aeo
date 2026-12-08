@@ -43,19 +43,19 @@
 |---|---:|
 | Buffer | 18 |
 | Canva | 17 |
-| Jasper | 11 |
 | Copy.ai | 11 |
+| Jasper | 11 |
 | Predis.ai | 10 |
-| Ocoya | 9 |
 | ChatGPT | 9 |
-| HubSpot | 8 |
+| Ocoya | 9 |
 | AdCreative.ai | 8 |
+| HubSpot | 8 |
 | Anyword | 7 |
-| Writesonic | 7 |
 | Surfer SEO | 7 |
-| Metricool | 6 |
+| Writesonic | 7 |
 | Brevo | 6 |
 | Mailchimp | 6 |
+| Metricool | 6 |
 | and 140 more | |
 
 ## What to do, most direct first
@@ -88,4 +88,4 @@ These pages were cited in answers that left you out. Work down from the ones cit
 - https://snov.io/blog/cold-email-ai/ (list article, 2 answers, Claude, Perplexity)
 - and 196 more in the JSON report
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.0.0.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.0.1.

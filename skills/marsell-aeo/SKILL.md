@@ -82,6 +82,8 @@ aeo ask prompts.json -o answers.json --yes
 
 Every answer is a paid call on the user's key. Run the dry run first, tell the user how many calls it is, and pass `--yes` only after they agree. A rerun asks only what is missing.
 
+Web search is on for every call, and each engine decides whether a question needs one, as it does in its own app. `ask` records `"searched": false` on an answer that came with no sources and no search reported. Such an answer cites no page, so tell the user how many there were before reading anything into "cited".
+
 **No key.** Ask each question yourself with web search, in a fresh context so one answer does not colour the next, and write what you got to `answers.json` in the shape below. Record the engine truthfully: an answer you produced is from your own model (`claude` if you are Claude, and so on). Do not write an answer on another engine's behalf. Tell the user which engines this run covers and which it does not.
 
 **The user pastes answers** from the apps. Add them to the same file with the engine they came from and `"surface": "app"`. This is the only way to include Google AI Overviews (`"engine": "aio"`); when Google showed no overview for a question, add the row with empty `text`, and it is counted as not shown instead of as a loss.
@@ -107,6 +109,8 @@ Every answer is a paid call on the user's key. Run the dry run first, tell the u
 ```
 
 Keep the whole text of every answer. A summary cannot be read again later.
+
+Set `searched` to whether the engine searched the web for that answer, and leave it out when you cannot tell. Copy each cited address as the app gave it: a Google redirect link from Gemini is counted for the site its title names, and a tracking tag such as `utm_source=openai` is ignored.
 
 ## 5. Read each answer
 

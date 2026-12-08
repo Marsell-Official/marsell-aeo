@@ -140,12 +140,23 @@ def cmd_ask(args) -> int:
 
     def progress(row: dict, finished: int, total: int) -> None:
         state = "answered" if row["status"] == "answered" else row.get("error") or row["status"]
-        cites = f", {len(row.get('citations') or [])} sources" if row["status"] == "answered" else ""
+        cites = ""
+        if row["status"] == "answered":
+            sources = len(row.get("citations") or [])
+            cites = ", no web search" if row.get("searched") is False else f", {sources} {'source' if sources == 1 else 'sources'}"
         _err(f"  [{finished}/{total}] {scoring.engine_label(row['engine']):<11} {row['promptText'][:60]:<60} {state}{cites}")
 
     result = asking.run(prompts_file, engines, key, out_path, overrides=overrides, base_url=args.base_url, parallel=args.parallel, fresh=args.fresh, on_answer=progress)
-    cost = f" OpenRouter reported ${result['costUsd']:.4f} for the calls that carried a cost." if result["costUsd"] is not None else " OpenRouter reported no cost; see your usage page there."
+    if result["costUsd"] is None:
+        cost = " OpenRouter reported no cost; see your usage page there."
+    else:
+        cost = f" They cost ${result['costUsd']:.4f}, as OpenRouter reports it"
+        cost += f", not counting {result['unpriced']} that came with no price." if result["unpriced"] else "."
+        if result["ownKey"]:
+            cost += f" {result['ownKey']} ran on your own provider key: that part is billed by the provider, and is in the total."
     _err(f"\n{result['answered']} of {result['answers']} answers collected in {out_path}.{cost}")
+    if result["unsearched"]:
+        _err(f"{result['unsearched']} of them came without a web search (no sources, and no search reported), so they cite no page.")
     if result["errors"]:
         _err(f"{len(result['errors'])} calls failed. Run the same command again to ask only those.")
     _err(f"Next: read them (marsell-aeo read {out_path} --unlabelled), label what each says, then score.")

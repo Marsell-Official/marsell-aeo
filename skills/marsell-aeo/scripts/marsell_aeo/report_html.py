@@ -9,7 +9,7 @@ from typing import Any, List, Optional
 
 from . import REPO_URL, __version__
 from .bots import ROLE_LABEL, ROLE_ORDER
-from .score import COHORT_LABEL, engine_label
+from .score import COHORT_LABEL, engine_label, unsearched_sentence
 from .sitecheck import GROUPS
 
 MARK_LABEL = {
@@ -218,6 +218,8 @@ def _answers_section(score: dict) -> str:
     for row in score["byEngine"]:
         out.append(f'<tr><td>{e(engine_label(row["engine"]))}</td><td class="num">{row["answers"]}</td><td class="num">{row["recommended"]}</td><td class="num">{row["named"]}</td><td class="num">{row["cited"]}</td></tr>')
     out.append("</table></div>")
+    if unsearched_sentence(score):
+        out.append(f'<p class="muted small">{e(unsearched_sentence(score))}</p>')
     if c["aioChecked"]:
         out.append(f'<p class="muted small">Google showed an AI Overview on {c["aioShown"]} of {c["aioChecked"]} questions. The ones with no overview are not counted as answers.</p>')
     out.append("</div></div>")

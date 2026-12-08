@@ -6,6 +6,7 @@ import gzip
 import ssl
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import zlib
 from concurrent.futures import ThreadPoolExecutor
@@ -159,6 +160,25 @@ def fetch(
     except Exception as err:  # DNS failure, refused connection, timeout
         reason = getattr(err, "reason", None)
         return Fetched(url=url, final_url=url, seconds=round(time.monotonic() - started, 2), error=str(reason or err) or err.__class__.__name__)
+
+
+class _NoFollow(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):  # the hop is reported, never taken
+        return None
+
+
+def next_hop(url: str, timeout: float = 8.0) -> Optional[str]:
+    """Where a redirect link points: the Location of its 3xx answer, read without going there. None when it gives none."""
+    opener = urllib.request.build_opener(_NoFollow, urllib.request.HTTPSHandler(context=_context()))
+    request = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA, "Accept": "text/html,*/*;q=0.5"})
+    try:
+        with opener.open(request, timeout=timeout):
+            return None
+    except urllib.error.HTTPError as err:
+        location = (err.headers.get("Location") or "").strip() if err.headers else ""
+        return urllib.parse.urljoin(url, location) if 300 <= err.code < 400 and location else None
+    except Exception:
+        return None
 
 
 def together(items: Sequence[T], work: Callable[[T], R], workers: int = 8) -> list:

@@ -8,7 +8,7 @@ from typing import List, Optional
 
 from . import REPO_URL, __version__
 from .bots import ROLE_LABEL, ROLE_ORDER
-from .score import COHORT_LABEL, engine_label
+from .score import COHORT_LABEL, engine_label, unsearched_sentence
 from .sitecheck import GROUPS, SEVERITIES
 
 MARK_WORD = {
@@ -99,6 +99,8 @@ def score_markdown(score: dict) -> str:
         out.append(f"- **Google AI Overviews shown:** {c['aioShown']} of {c['aioChecked']} ({r['aioTriggerPct']}%). The rest are not counted as answers.")
     if c["unlabelled"]:
         out.append(f"- **Not read yet:** {c['unlabelled']} answers have no labels, so named and recommended are undercounted.")
+    if unsearched_sentence(score):
+        out.append(f"- **No web search:** {unsearched_sentence(score)}")
     if c["errors"]:
         out.append(f"- **Errors:** {c['errors']} calls failed and are not counted.")
     if "diff" in score:
@@ -306,8 +308,10 @@ def score_terminal(score: dict, paint: Optional[Paint] = None) -> str:
     out += [meter("Recommended", c["recommended"]), meter("Named", c["named"]), meter("Cited", c["cited"]), ""]
     if c["unlabelled"]:
         out += ["  " + p.amber(f"{c['unlabelled']} answers have no labels yet, so named and recommended are undercounted."), ""]
+    if unsearched_sentence(score):
+        out += [p.dim(line) for line in _wrap(unsearched_sentence(score), 96, "  ")] + [""]
 
-    q_w = min(42, max(len(r["text"]) for r in score["board"]) + 2) if score["board"] else 20
+    q_w =min(42, max(len(r["text"]) for r in score["board"]) + 2) if score["board"] else 20
     words = [str(TERMINAL_WORD.get(cell["mark"], cell["mark"])) for row in score["board"] for cell in row["cells"].values()]
     widest = max([len(w) for w in words] + [9])
     e_w = [max(len(engine_label(e)), widest) + 2 for e in engines]

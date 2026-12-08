@@ -99,7 +99,6 @@ class Asking(unittest.TestCase):
         for request in Stub.seen:
             self.assertEqual(request["path"], "/api/v1/chat/completions")
             self.assertEqual(request["auth"], "Bearer sk-test")
-            self.assertEqual(request["body"]["usage"], {"include": True})
             self.assertEqual(len(request["body"]["messages"]), 1, "the question alone, as a buyer would type it")
             by_model.setdefault(request["body"]["model"], []).append(request["body"])
         self.assertEqual(set(by_model), {ask.ENGINES[e]["model"] for e in ask.ENGINES})
@@ -116,6 +115,8 @@ class Asking(unittest.TestCase):
         self.assertEqual([c["url"] for c in row["citations"]], ["https://acme.test/pricing", "https://lists.test/best-invoicing"], "each source once")
         self.assertEqual(row["model"], "openai/gpt-6-luna-2026-11-01", "the model that answered, as the provider names it")
         self.assertEqual((row["status"], row["surface"], row["cohort"], row["costUsd"]), ("answered", "api", "category", 0.0125))
+        self.assertIs(row["searched"], True, "it came with sources")
+        self.assertNotIn("ownKey", row)
         self.assertEqual(rows["b1:perplexity"]["citations"], [{"url": "https://lists.test/best-invoicing"}])
         for key in ("recommended", "proseNamed", "rivals", "wrongClaims"):
             self.assertNotIn(key, row, "what an answer means is read by a person or a model, never guessed here")
@@ -162,8 +163,59 @@ class Asking(unittest.TestCase):
 class Reading(unittest.TestCase):
     def test_an_answer_with_parts_and_no_sources_is_read(self) -> None:
         got = ask.read_answer({"choices": [{"message": {"content": [{"type": "text", "text": "Hello "}, {"type": "text", "text": "there."}]}}]})
-        self.assertEqual(got, {"text": "Hello there.", "citations": [], "model": "", "costUsd": None})
+        self.assertEqual(got, {"text": "Hello there.", "citations": [], "model": "", "costUsd": None, "ownKey": False, "searches": None})
         self.assertEqual(ask.read_answer({})["text"], "")
+
+    def test_a_call_on_the_persons_own_provider_key_costs_what_the_provider_charged(self) -> None:
+        # The `usage` of a real answer, 9 December 2026: OpenRouter took nothing, the provider billed the model's price.
+        own_key = {"cost": 0, "is_byok": True, "cost_details": {"upstream_inference_cost": 7.1e-06, "upstream_inference_prompt_cost": 1.6e-06, "upstream_inference_completions_cost": 5.5e-06}}
+        got = ask.read_answer({"choices": [{"message": {"content": "Hello."}}], "usage": own_key})
+        self.assertEqual((got["costUsd"], got["ownKey"]), (7.1e-06, True))
+        self.assertAlmostEqual(ask.cost_of({"cost": 0.002, "is_byok": True, "cost_details": {"upstream_inference_cost": 0.03}}), 0.032, msg="OpenRouter's fee and the provider's price together")
+        self.assertIsNone(ask.cost_of({"cost": 0, "is_byok": True}), "an own-key answer with no provider price has no known cost, never $0")
+        self.assertEqual(ask.cost_of({"cost": 0.0125, "is_byok": False, "cost_details": {"upstream_inference_cost": 0.0125}}), 0.0125, "on OpenRouter's credits the cost is the cost, once")
+        self.assertIsNone(ask.cost_of({}))
+
+    def test_the_engines_own_count_says_whether_it_searched(self) -> None:
+        self.assertEqual(ask.searches_of({"server_tool_use_details": {"web_search_requests": 2}}), 2)
+        self.assertEqual(ask.searches_of({"server_tool_use": {"web_search_requests": 0}}), 0)
+        self.assertIsNone(ask.searches_of({"prompt_tokens": 35}), "no count reported")
+
+
+class Searching(unittest.TestCase):
+    """Whether an engine searched, and where Gemini's Google redirect links lead. No request leaves this computer."""
+
+    def setUp(self) -> None:
+        self._post, self._hop = ask._post, ask.net.next_hop
+        self.hops = {}
+        ask.net.next_hop = lambda url, timeout=8.0: self.hops.get(url)
+
+    def tearDown(self) -> None:
+        ask._post, ask.net.next_hop = self._post, self._hop
+
+    def answer(self, engine: str, message: dict, usage: dict) -> dict:
+        ask._post = lambda *_: {"status": 200, "body": {"model": "m", "choices": [{"message": message}], "usage": usage}}
+        return ask.ask_one({"id": "p1", "text": "best invoicing tool", "cohort": "category"}, engine, ask.ENGINES[engine]["model"], "sk-test")
+
+    def test_an_answer_with_no_sources_and_no_search_reported_did_not_search(self) -> None:
+        # Gemini, 9 December 2026: web search was on, the model answered from memory, and `usage` carried no search count.
+        row = self.answer("gemini", {"content": "Canva and HubSpot are the usual picks."}, {"cost": 0.0063525, "is_byok": False})
+        self.assertIs(row["searched"], False)
+        self.assertEqual((row["citations"], row["costUsd"]), ([], 0.0063525))
+        self.assertIs(self.answer("gemini", {"content": "Canva."}, {"cost": 0.02, "server_tool_use_details": {"web_search_requests": 2}})["searched"], True, "a search that led to no cited page is still a search")
+        self.assertIs(self.answer("perplexity", {"content": "Canva."}, {"cost": 0.005})["searched"], True, "Sonar searches for every answer")
+
+    def test_a_google_redirect_link_becomes_the_page_it_leads_to(self) -> None:
+        link = "https://vertexaisearch.cloud.google.com/grounding-api-redirect/"
+        self.hops = {link + "AAA": "https://www.g2.com/categories/invoicing", link + "CCC": link + "loop"}
+        notes = [{"type": "url_citation", "url_citation": {"url": link + name, "title": title}} for name, title in (("AAA", "g2.com"), ("BBB", "acme.test"), ("CCC", "Some page"))]
+        row = self.answer("gemini", {"content": "Billy and Acme.", "annotations": notes}, {"cost": 0.02})
+        self.assertEqual(row["citations"], [
+            {"url": "https://www.g2.com/categories/invoicing"},  # followed: the page itself, and the title that only named its site is dropped
+            {"url": link + "BBB", "title": "acme.test", "site": "acme.test"},  # not followed: counted for the site its title names
+            {"url": link + "CCC", "title": "Some page"},  # leads nowhere usable and names no site: kept as it came
+        ])
+        self.assertIs(row["searched"], True)
 
     def test_prompts_may_be_a_bare_list(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -174,6 +226,10 @@ class Reading(unittest.TestCase):
             path.write_text("[]", encoding="utf-8")
             with self.assertRaises(ask.AskError):
                 ask.load_prompts(path)
+
+    def test_the_plan_counts_one_as_one(self) -> None:
+        plan = ask.describe_plan([{"id": "p1", "text": "best crm", "cohort": "category"}], ["chatgpt"])
+        self.assertTrue(plan.startswith("1 question x 1 engine = 1 answer."), plan)
 
 
 if __name__ == "__main__":

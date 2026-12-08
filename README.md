@@ -20,6 +20,12 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-eafa73?labelColor=121216" alt="MIT license"></a>
 </p>
 
+<p align="center">
+  <a href="https://marsell-official.github.io/marsell-aeo/getmarsell/"><b>Open a real report</b></a> ·
+  <a href="https://marsell-official.github.io/marsell-aeo/demo/">Open a failing site's report</a> ·
+  <a href="https://marsell-official.github.io/marsell-aeo/">Website</a>
+</p>
+
 ## Try it
 
 ```bash
@@ -76,7 +82,7 @@ Keeping **training** crawlers out (GPTBot, ClaudeBot, CCBot and the rest) is you
   <img src="assets/report-answers.png" alt="The answer report: recommended, named and cited counted separately, then every question against every engine" width="860">
 </p>
 
-This is our own audit, run on 5 December 2026: recommended in 0 of 48 buyer answers, with 3 wrong facts said about us. We published it as it is. The whole thing is in [`examples/getmarsell.com`](examples/getmarsell.com), and the story is on [our blog](https://getmarsell.com/blog/marsell-aeo-baseline-audit-2026).
+This is our own audit, run on 5 December 2026: recommended in 0 of 48 buyer answers, with 3 wrong facts said about us. We published it as it is. [Open the report](https://marsell-official.github.io/marsell-aeo/getmarsell/) to see all of it. The data behind it is in [`examples/getmarsell.com`](examples/getmarsell.com), and the story is on [our blog](https://getmarsell.com/blog/marsell-aeo-baseline-audit-2026).
 
 The steps:
 
@@ -98,7 +104,7 @@ The steps:
 
 **Collect the answers**, whichever way suits you:
 
-- With an [OpenRouter](https://openrouter.ai) key, `marsell-aeo ask prompts.json` asks ChatGPT, Claude, Gemini and Perplexity with web search on and saves each answer with its citations. It prints the plan and the number of paid calls first, sends nothing until you say yes, keeps what it has if you stop it, and reports what OpenRouter billed.
+- With an [OpenRouter](https://openrouter.ai) key, `marsell-aeo ask prompts.json` asks ChatGPT, Claude, Gemini and Perplexity with web search on and saves each answer with its citations. It prints the plan and the number of paid calls first, sends nothing until you say yes, keeps what it has if you stop it, and reports what the calls cost. Each engine decides whether a question needs a search, as it does in its own app, and the report says how many answers came without one.
 - In a coding agent, the skill has the agent ask with its own web search and record which engine really answered.
 - By hand, paste answers from the apps into the same file. That is the only way to include Google AI Overviews, which have no API.
 
@@ -213,7 +219,7 @@ python skills/marsell-aeo/scripts/tests/demo_site.py
 python skills/marsell-aeo/scripts/aeo.py check http://127.0.0.1:8765 --archetype dtc --html report.html
 ```
 
-Its report is in [`examples/demo-site`](examples/demo-site).
+Its report is [live here](https://marsell-official.github.io/marsell-aeo/demo/), and the files behind it are in [`examples/demo-site`](examples/demo-site).
 
 ## When you want the work done too
 
@@ -231,7 +237,10 @@ See [`AGENTS.md`](AGENTS.md) for how an agent works with it.
 
 ```bash
 python -m unittest discover -s skills/marsell-aeo/scripts/tests
+python site/build.py _site
 ```
+
+The first line runs the tests, with no network. The second builds the [project's website](https://marsell-official.github.io/marsell-aeo/) into a folder: the front page in `site/`, and the two example reports made by the tool from `examples/`.
 
 Standard library only, Python 3.9 or newer, and it stays that way. Changes are listed in [`CHANGELOG.md`](CHANGELOG.md). Issues and pull requests are welcome, most of all a crawler we do not know yet, with a link to its maker's page.
 

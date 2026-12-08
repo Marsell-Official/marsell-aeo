@@ -14,7 +14,7 @@ What is wrong with it:
 
 It also blocks GPTBot, ClaudeBot and CCBot. The report shows that as the owner's choice and does not count it as a problem.
 
-Download [`report.html`](report.html) and open it in a browser, or read [`site.md`](site.md) here.
+**[Open the report](https://marsell-official.github.io/marsell-aeo/demo/)**, or read [`site.md`](site.md) here. The same report is in this folder as [`report.html`](report.html).
 
 ## Make it again
 

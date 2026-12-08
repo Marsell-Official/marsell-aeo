@@ -87,6 +87,7 @@
       "recommended": 0
     }
   ],
+  "unsearched": [],
   "board": [
     {
       "promptId": "p2",
@@ -539,12 +540,12 @@
       "you": false
     },
     {
-      "brand": "Jasper",
+      "brand": "Copy.ai",
       "answers": 11,
       "you": false
     },
     {
-      "brand": "Copy.ai",
+      "brand": "Jasper",
       "answers": 11,
       "you": false
     },
@@ -554,22 +555,22 @@
       "you": false
     },
     {
-      "brand": "Ocoya",
-      "answers": 9,
-      "you": false
-    },
-    {
       "brand": "ChatGPT",
       "answers": 9,
       "you": false
     },
     {
-      "brand": "HubSpot",
-      "answers": 8,
+      "brand": "Ocoya",
+      "answers": 9,
       "you": false
     },
     {
       "brand": "AdCreative.ai",
+      "answers": 8,
+      "you": false
+    },
+    {
+      "brand": "HubSpot",
       "answers": 8,
       "you": false
     },
@@ -579,18 +580,13 @@
       "you": false
     },
     {
-      "brand": "Writesonic",
-      "answers": 7,
-      "you": false
-    },
-    {
       "brand": "Surfer SEO",
       "answers": 7,
       "you": false
     },
     {
-      "brand": "Metricool",
-      "answers": 6,
+      "brand": "Writesonic",
+      "answers": 7,
       "you": false
     },
     {
@@ -604,8 +600,8 @@
       "you": false
     },
     {
-      "brand": "SocialBee",
-      "answers": 5,
+      "brand": "Metricool",
+      "answers": 6,
       "you": false
     },
     {
@@ -624,12 +620,12 @@
       "you": false
     },
     {
-      "brand": "FeedHive",
-      "answers": 4,
+      "brand": "SocialBee",
+      "answers": 5,
       "you": false
     },
     {
-      "brand": "Simplified",
+      "brand": "beehiiv",
       "answers": 4,
       "you": false
     },
@@ -639,17 +635,12 @@
       "you": false
     },
     {
-      "brand": "beehiiv",
-      "answers": 4,
-      "you": false
-    },
-    {
       "brand": "Descript",
       "answers": 4,
       "you": false
     },
     {
-      "brand": "WRITER",
+      "brand": "FeedHive",
       "answers": 4,
       "you": false
     },
@@ -669,27 +660,27 @@
       "you": false
     },
     {
+      "brand": "Simplified",
+      "answers": 4,
+      "you": false
+    },
+    {
       "brand": "Tidio",
       "answers": 4,
       "you": false
     },
     {
-      "brand": "Later",
+      "brand": "WRITER",
+      "answers": 4,
+      "you": false
+    },
+    {
+      "brand": "ActiveCampaign",
       "answers": 3,
       "you": false
     },
     {
-      "brand": "Taplio",
-      "answers": 3,
-      "you": false
-    },
-    {
-      "brand": "OpusClip",
-      "answers": 3,
-      "you": false
-    },
-    {
-      "brand": "Frase",
+      "brand": "AgencyAnalytics",
       "answers": 3,
       "you": false
     },
@@ -709,7 +700,7 @@
       "you": false
     },
     {
-      "brand": "AgencyAnalytics",
+      "brand": "Frase",
       "answers": 3,
       "you": false
     },
@@ -719,57 +710,32 @@
       "you": false
     },
     {
-      "brand": "Zapier",
-      "answers": 3,
-      "you": false
-    },
-    {
       "brand": "Jasper AI",
       "answers": 3,
       "you": false
     },
     {
-      "brand": "ActiveCampaign",
+      "brand": "Later",
       "answers": 3,
       "you": false
     },
     {
-      "brand": "Lately.ai",
-      "answers": 2,
+      "brand": "OpusClip",
+      "answers": 3,
+      "you": false
+    },
+    {
+      "brand": "Taplio",
+      "answers": 3,
+      "you": false
+    },
+    {
+      "brand": "Zapier",
+      "answers": 3,
       "you": false
     },
     {
       "brand": "CapCut",
-      "answers": 2,
-      "you": false
-    },
-    {
-      "brand": "Publer",
-      "answers": 2,
-      "you": false
-    },
-    {
-      "brand": "Hootsuite",
-      "answers": 2,
-      "you": false
-    },
-    {
-      "brand": "Claude 3.5 Sonnet",
-      "answers": 2,
-      "you": false
-    },
-    {
-      "brand": "Kit",
-      "answers": 2,
-      "you": false
-    },
-    {
-      "brand": "TweetHunter",
-      "answers": 2,
-      "you": false
-    },
-    {
-      "brand": "Opus Clip",
       "answers": 2,
       "you": false
     },
@@ -784,7 +750,17 @@
       "you": false
     },
     {
-      "brand": "Planable",
+      "brand": "Claude 3.5 Sonnet",
+      "answers": 2,
+      "you": false
+    },
+    {
+      "brand": "Hootsuite",
+      "answers": 2,
+      "you": false
+    },
+    {
+      "brand": "HubSpot AI",
       "answers": 2,
       "you": false
     },
@@ -799,7 +775,27 @@
       "you": false
     },
     {
-      "brand": "HubSpot AI",
+      "brand": "Kit",
+      "answers": 2,
+      "you": false
+    },
+    {
+      "brand": "Lately.ai",
+      "answers": 2,
+      "you": false
+    },
+    {
+      "brand": "Opus Clip",
+      "answers": 2,
+      "you": false
+    },
+    {
+      "brand": "Planable",
+      "answers": 2,
+      "you": false
+    },
+    {
+      "brand": "Publer",
       "answers": 2,
       "you": false
     },
@@ -819,102 +815,12 @@
       "you": false
     },
     {
-      "brand": "InVideo",
-      "answers": 1,
+      "brand": "TweetHunter",
+      "answers": 2,
       "you": false
     },
     {
-      "brand": "Flick",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "ContentStudio",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Hootsuite / OwlyWriter AI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Pictory AI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Hudo",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Topview AI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Tenably AI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "InVideo AI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Photoroom",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Munch",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "TubeBuddy",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "VidIQ",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Magnific Creative Suite",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "CreatorIQ",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Graphy",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Albert.ai",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "LangGraph",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Microsoft AutoGen",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "CrewAI",
+      "brand": "Adext AI",
       "answers": 1,
       "you": false
     },
@@ -924,152 +830,12 @@
       "you": false
     },
     {
-      "brand": "Salesforce Agentforce",
+      "brand": "Adobe GenStudio for Performance Marketing",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Rytr",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Mirra",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Surfer AI / Surfer SEO",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "ChatGPT Plus / Team",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Grammarly",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "ChatGPT Business",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Surfer",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "GMass",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Lemlist",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Lavender.ai",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Smartlead.ai",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Claude 3.5 / ChatGPT",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Nureply",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Woodpecker",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Hostinger Reach",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Saleshandy",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "HighLevel",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Whatagraph",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "FeedHive / Ocoya",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Opus Clip / Munch",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Bardeen",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Ahrefs",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Sendible",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Smartly",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "StackAI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Revealbot",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Supermetrics",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Reporting Ninja",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Optmyzr",
+      "brand": "AgentCeres",
       "answers": 1,
       "you": false
     },
@@ -1079,37 +845,117 @@
       "you": false
     },
     {
-      "brand": "Systeme.io",
+      "brand": "Ahrefs",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "KAIROS",
+      "brand": "AICMOHQ",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "SurferSEO",
+      "brand": "Albert.ai",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "HeyGen",
+      "brand": "Algonit",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Relume",
+      "brand": "Apaya Spark",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Typefully",
+      "brand": "Bardeen",
       "answers": 1,
       "you": false
     },
     {
       "brand": "Byword.ai",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Canva AI",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Canva Magic Studio",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Chatbase",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "ChatGPT Business",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "ChatGPT or Claude",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "ChatGPT Plus / Team",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Claude / ChatGPT Plus",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Claude 3.5 / ChatGPT",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "ContentStudio",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Conversica",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "CreatorIQ",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "CrewAI",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Customer.io",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Drift",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "FeedHive / Ocoya",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Flick",
       "answers": 1,
       "you": false
     },
@@ -1124,22 +970,22 @@
       "you": false
     },
     {
-      "brand": "AICMOHQ",
+      "brand": "GetHookd",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Holo",
+      "brand": "GMass",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Ploy",
+      "brand": "Grammarly",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Algonit",
+      "brand": "Graphy",
       "answers": 1,
       "you": false
     },
@@ -1149,52 +995,27 @@
       "you": false
     },
     {
-      "brand": "Canva Magic Studio",
+      "brand": "HeyGen",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "HubSpot Campaign Assistant",
+      "brand": "HighLevel",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Canva AI",
+      "brand": "Holo",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "quso.ai",
+      "brand": "Hootsuite / OwlyWriter AI",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "GetHookd",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Zeely AI",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Needle",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Synthesia",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Customer.io",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Adobe GenStudio for Performance Marketing",
+      "brand": "Hostinger Reach",
       "answers": 1,
       "you": false
     },
@@ -1204,57 +1025,47 @@
       "you": false
     },
     {
-      "brand": "ChatGPT or Claude",
+      "brand": "HubSpot Campaign Assistant",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Chatbase",
+      "brand": "Hudo",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Unbounce",
+      "brand": "InVideo",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Adext AI",
+      "brand": "InVideo AI",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Conversica",
+      "brand": "KAIROS",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Microsoft Copilot",
+      "brand": "LangGraph",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Shopify Sidekick",
+      "brand": "Lavender.ai",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Drift",
+      "brand": "Lemlist",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Apaya Spark",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "AgentCeres",
-      "answers": 1,
-      "you": false
-    },
-    {
-      "brand": "Velocity",
+      "brand": "Magnific Creative Suite",
       "answers": 1,
       "you": false
     },
@@ -1264,7 +1075,22 @@
       "you": false
     },
     {
-      "brand": "Warble",
+      "brand": "Microsoft AutoGen",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Microsoft Copilot",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Mirra",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Munch",
       "answers": 1,
       "you": false
     },
@@ -1274,12 +1100,97 @@
       "you": false
     },
     {
-      "brand": "SocialBee Copilot",
+      "brand": "Needle",
       "answers": 1,
       "you": false
     },
     {
-      "brand": "Vendasta Social AI",
+      "brand": "Nureply",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Optmyzr",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Opus Clip / Munch",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Photoroom",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Pictory AI",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Ploy",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "quso.ai",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Relume",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Reporting Ninja",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Revealbot",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Rytr",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Salesforce Agentforce",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Saleshandy",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Sendible",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Shopify Sidekick",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Smartlead.ai",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Smartly",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "SocialBee Copilot",
       "answers": 1,
       "you": false
     },
@@ -1289,12 +1200,102 @@
       "you": false
     },
     {
-      "brand": "Claude / ChatGPT Plus",
+      "brand": "StackAI",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Supermetrics",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Surfer",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Surfer AI / Surfer SEO",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "SurferSEO",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Synthesia",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Systeme.io",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Tenably AI",
       "answers": 1,
       "you": false
     },
     {
       "brand": "Thryv",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Topview AI",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "TubeBuddy",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Typefully",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Unbounce",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Velocity",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Vendasta Social AI",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "VidIQ",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Warble",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Whatagraph",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Woodpecker",
+      "answers": 1,
+      "you": false
+    },
+    {
+      "brand": "Zeely AI",
       "answers": 1,
       "you": false
     },
