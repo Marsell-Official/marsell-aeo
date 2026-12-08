@@ -1,0 +1,17 @@
+{
+  "name": "marsell",
+  "description": "Free AEO & GEO audit skills from Marsell (getmarsell.com)",
+  "owner": {
+    "name": "Marsell",
+    "url": "https://getmarsell.com"
+  },
+  "plugins": [
+    {
+      "name": "marsell-aeo",
+      "source": "./",
+      "description": "Free MIT-licensed AEO & GEO audit skill covering 8 business archetypes, RFC 9309 crawler checks, decoupled citation scoring, and optional Marsell MCP handoff.",
+      "license": "MIT",
+      "homepage": "https://github.com/Marsell-Official/marsell-aeo"
+    }
+  ]
+}

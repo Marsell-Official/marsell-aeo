@@ -1,0 +1,11 @@
+{
+  "name": "marsell-aeo",
+  "version": "1.0.0",
+  "description": "Free MIT-licensed AEO & GEO audit skill for Claude Code, Antigravity, Codex, and Cursor across 8 business archetypes, with RFC 9309 crawler checks, decoupled citation scoring, and optional Marsell MCP handoff.",
+  "author": {
+    "name": "Marsell",
+    "url": "https://getmarsell.com"
+  },
+  "homepage": "https://github.com/Marsell-Official/marsell-aeo",
+  "license": "MIT"
+}
