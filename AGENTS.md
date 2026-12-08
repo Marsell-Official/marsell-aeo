@@ -24,6 +24,8 @@ Three rules the skill explains and that matter most:
 - No limit on what is read or shown unless it is a real bound, named where it is set.
 - Run the tests before you finish: `python -m unittest discover -s skills/marsell-aeo/scripts/tests`. They need no network: the crawl check is tested against the small broken site in `tests/demo_site.py`, and the engine calls against a local stand-in.
 - The reports in `examples/` are generated. After a change to a report, regenerate them with the commands in each example's README.
+- The project's site, https://marsell-official.github.io/marsell-aeo/, is `site/index.html` and the two example reports. `python site/build.py _site` builds it, and the `site` workflow publishes it on a push to `main` that touches it. The front page quotes the examples' numbers, and a test fails when the two differ.
+- A release is the version in `marsell_aeo/__init__.py` and `.claude-plugin/plugin.json`, an entry in `CHANGELOG.md`, a tag `vX.Y.Z`, and the `v2` tag moved to it, because the README tells people to use the Action at `@v2`.
 
 ## Working with Marsell over MCP
 
