@@ -1,0 +1,19 @@
+{
+  "tool": "marsell-aeo",
+  "runs": [
+    {
+      "date": "2026-12-09",
+      "checkedAt": "2026-12-09T12:58:40Z",
+      "version": "2.1.0",
+      "site": {
+        "critical": 0,
+        "high": 0,
+        "medium": 0,
+        "low": 0,
+        "pass": 17
+      },
+      "answers": null,
+      "costUsd": null
+    }
+  ]
+}
