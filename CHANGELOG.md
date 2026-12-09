@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.0.3 (9 December 2026)
+
+What timing the crawl check on 24 real sites showed.
+
+- The check stopped with an error on a site whose robots.txt names its sitemap by a path (`Sitemap: /sitemap.xml`).
+  The sitemap is now read from the robots file's own host, and the check says the line is not a full address,
+  which is the only form Google reads there. `llms` reads the same sitemap.
+- An address the checked site gives (a Sitemap line, a sitemap index, a link) is opened only when it is a web
+  address. Anything else, a file path included, is answered "not a web address" and never opened.
+- A site with very large sitemap files took over a gigabyte of memory. Sitemaps are still downloaded together, but
+  now unpacked and read one at a time, entry by entry. The same site takes less than a fifth of that.
+- A compressed body is unpacked up to 50 MB, the sitemap protocol's limit for one file, and no further. Before, a
+  small download was unpacked whole, whatever size it claimed.
+- The first requests of a check each loaded the certificate store. It is loaded once. On Windows a check of a
+  small site now uses about a third of the processor time.
+- A sitemap that starts with a byte-order mark is read. Before, it was called invalid.
+- `llms` no longer slows to a crawl on a site that lists hundreds of thousands of pages.
+
 ## 2.0.2 (9 December 2026)
 
 - On a phone, the report's headline broke a long address in the middle of a word. Its size now follows the

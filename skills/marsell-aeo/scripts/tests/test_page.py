@@ -85,6 +85,27 @@ class Sitemaps(unittest.TestCase):
         self.assertEqual(sitecheck.parse_sitemap(bomb)[0], "invalid")
         self.assertEqual(sitecheck.parse_sitemap("<urlset><url><loc>broken")[0], "invalid")
 
+    def test_a_sitemap_is_read_entry_by_entry_whatever_its_size_and_however_it_starts(self) -> None:
+        # Larger than one piece handed to the parser, with a byte-order mark, a comment, and addresses nested deeper than an entry.
+        urls = "".join(
+            f'<url><loc> https://example.com/p{i} </loc><xhtml:link rel="alternate" hreflang="de" href="https://example.com/de/p{i}"/>'
+            f"<image:image><image:loc>https://example.com/p{i}.jpg</image:loc></image:image></url>"
+            for i in range(9000)
+        )
+        text = (
+            sitecheck._BOM + '<?xml version="1.0" encoding="UTF-8"?><!-- made nightly -->'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" '
+            f'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">{urls}</urlset>'
+        )
+        self.assertGreater(len(text), sitecheck._XML_FEED)
+        kind, locs, lastmods, children = sitecheck.parse_sitemap(text)
+        self.assertEqual((kind, len(locs), children), ("urlset", 9000, []))
+        self.assertEqual((locs[0], locs[-1]), ("https://example.com/p0", "https://example.com/p8999"))
+        self.assertEqual(set(lastmods), {None})
+        self.assertEqual(sitecheck.parse_sitemap(sitecheck._BOM + "https://example.com/\nhttps://example.com/about\n")[0], "text")
+        self.assertEqual(sitecheck.parse_sitemap("<feed><url><loc>https://example.com/</loc></url></feed>")[0], "invalid", "not a sitemap's root")
+        self.assertEqual(sitecheck.parse_sitemap("")[0], "invalid")
+
     def test_one_date_on_most_pages_is_noticed_only_on_a_site_big_enough_to_tell(self) -> None:
         self.assertTrue(sitecheck.lastmod_pattern(["2026-11-26"] * 25)["sameDay"])
         self.assertFalse(sitecheck.lastmod_pattern([f"2026-11-{day:02d}" for day in range(1, 26)])["sameDay"])

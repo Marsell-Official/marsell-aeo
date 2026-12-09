@@ -6,7 +6,7 @@ import urllib.parse
 from typing import Dict, List, Tuple
 
 from . import net, page as pages
-from .sitecheck import _bare, _site_name, read_sitemaps
+from .sitecheck import _bare, _site_name, named_sitemaps, read_sitemaps
 from . import robots as robotstxt
 
 SECTION_NAMES = {
@@ -26,15 +26,21 @@ def generate(target: str, max_pages: int = 60, timeout: float = 15.0) -> Tuple[s
     home, robots_file = first[home_url], first[f"{origin}/robots.txt"]
     home_page = pages.read(home.body) if home.status == 200 else pages.Page()
     robots = robotstxt.parse(robots_file.body) if robots_file.status == 200 and not robots_file.looks_like_html() else robotstxt.Robots()
-    sitemaps = read_sitemaps(robots.sitemaps or [f"{origin}/sitemap.xml"], timeout=timeout, max_files=10)
+    named, _ = named_sitemaps(robots, robots_file.final_url or f"{origin}/robots.txt")
+    sitemaps = read_sitemaps(named or [f"{origin}/sitemap.xml"], timeout=timeout, max_files=10)
 
     host = urllib.parse.urlparse(home.final_url or home_url).hostname or parsed.hostname or ""
     urls: List[str] = []
+    listed = set()  # a large site lists hundreds of thousands of pages, so "seen before" is asked of a set
     for loc in sitemaps["locs"] or [urllib.parse.urljoin(home_url, href) for href, _ in home_page.anchors]:
-        url = urllib.parse.urlparse(loc)
+        try:
+            url = urllib.parse.urlparse(loc)
+        except ValueError:
+            continue  # not an address
         if url.scheme in ("http", "https") and _bare(url.hostname or "") == _bare(host):
             clean = urllib.parse.urlunparse((url.scheme, url.netloc, url.path, "", "", ""))
-            if clean not in urls and clean.rstrip("/") != (home.final_url or home_url).rstrip("/"):
+            if clean not in listed and clean.rstrip("/") != (home.final_url or home_url).rstrip("/"):
+                listed.add(clean)
                 urls.append(clean)
     urls.sort(key=lambda u: (len([s for s in urllib.parse.urlparse(u).path.split("/") if s]), u))
     chosen = urls[:max_pages]

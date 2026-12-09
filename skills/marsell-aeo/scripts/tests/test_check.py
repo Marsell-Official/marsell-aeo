@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import demo_site  # noqa: E402
-from marsell_aeo import cli, llms, report_html, report_text, sitecheck  # noqa: E402
+from marsell_aeo import cli, llms, net, report_html, report_text, sitecheck  # noqa: E402
 
 
 class DemoSite(unittest.TestCase):
@@ -162,6 +162,81 @@ class ProjectPage(unittest.TestCase):
         check = {c["id"]: c for c in report["checks"]}["sitemap"]
         self.assertEqual(check["status"], "pass", check["summary"])
         self.assertIn("2 pages", check["summary"])
+
+
+class AddressesTheSiteGives(unittest.TestCase):
+    """robots.txt and the sitemaps are written by the site being checked, so what they name is not always a web address."""
+
+    def test_a_sitemap_named_by_its_path_is_read_and_the_check_says_the_line_is_not_a_full_address(self) -> None:
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        import threading
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:
+                del format, args
+
+            def do_GET(self) -> None:
+                base = f"http://127.0.0.1:{self.server.server_address[1]}"
+                pages = {
+                    "/": ("text/html", "<!doctype html><html><head><title>Essays</title></head><body><h1>Essays</h1><p>A small page.</p></body></html>"),
+                    # The second line names a file on the computer running the check, the third is not an address at all.
+                    "/robots.txt": ("text/plain", "User-agent: *\nDisallow: /cgi-bin/\n\nSitemap: /sitemap.xml\nSitemap: file:///etc/passwd\nSitemap: http://[broken\n"),
+                    "/sitemap.xml": ("application/xml", f'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{base}/</loc></url><url><loc>{base}/about</loc></url></urlset>'),
+                }
+                kind, body = pages.get(self.path, ("text/plain", ""))
+                data = body.encode("utf-8")
+                self.send_response(200 if self.path in pages else 404)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        origin = f"http://127.0.0.1:{server.server_address[1]}"
+        try:
+            report = sitecheck.audit_site(origin, timeout=5, probe=False)
+            _, made_from = llms.generate(origin, timeout=5)
+        finally:
+            server.shutdown()
+            server.server_close()
+        check = {c["id"]: c for c in report["checks"]}["sitemap"]
+        self.assertEqual(check["status"], "pass", check["summary"])
+        self.assertIn("2 pages in 1 sitemap file", check["summary"])
+        self.assertIn("robots.txt names it as /sitemap.xml, which is not a full address", check["summary"])
+        self.assertIn(f"write it as {origin}/sitemap.xml", check["summary"])
+        self.assertEqual(check["source"], sitecheck.GOOGLE_ROBOTS_TXT)
+        files = {f["url"]: f for f in report["sitemaps"]["files"]}
+        self.assertEqual(files["file:///etc/passwd"]["error"], "not a web address")
+        self.assertEqual(report["robots"]["sitemaps"], ["/sitemap.xml", "file:///etc/passwd", "http://[broken"], "the report keeps the lines as the file has them")
+        self.assertEqual(made_from["pagesInSitemap"], 1, "llms reads the same sitemap: the one page that is not the homepage")
+
+    def test_only_web_addresses_are_ever_opened(self) -> None:
+        for address in ("file:///etc/passwd", "/sitemap.xml", "ftp://example.com/sitemap.xml", "http://[broken", ""):
+            got = net.fetch(address, timeout=2)
+            self.assertEqual((got.status, got.error, got.body), (0, "not a web address", ""), address)
+
+    def test_a_compressed_body_is_unpacked_up_to_a_limit_and_no_further(self) -> None:
+        import gzip
+        import zlib
+
+        packed = gzip.compress(b"a" * 100_000)
+        self.assertLess(len(packed), 1000, "a hundred thousand bytes travel as a few hundred")
+        self.assertEqual(net._decode(packed, {"content-encoding": "gzip"}, limit=4096), ("a" * 4096, True))
+        self.assertEqual(net._decode(packed, {"content-encoding": "gzip"}), ("a" * 100_000, False))
+        self.assertEqual(net._decode(gzip.compress(b"one ") + gzip.compress(b"two"), {}), ("one two", False), "two members, one after another")
+        self.assertEqual(net._decode(gzip.compress(b"whole") + b"\x00\x00not gzip", {}), ("whole", False), "bytes after the last member")
+        self.assertEqual(net._decode(packed[: len(packed) // 2], {"content-encoding": "gzip"})[0][:10], "a" * 10, "cut short on the wire: what came is read")
+        self.assertEqual(net._decode(zlib.compress(b"deflated"), {"content-encoding": "deflate"}), ("deflated", False))
+        self.assertEqual(net._decode(b"plain text", {"content-encoding": "gzip"}), ("plain text", False), "labelled gzip, sent plain")
+
+    def test_a_body_left_packed_is_unpacked_when_asked(self) -> None:
+        import gzip
+
+        got = net.Fetched(url="https://example.com/sitemap.xml", status=200, headers={"content-encoding": "gzip"}, packed=gzip.compress(b"<urlset/>"))
+        self.assertEqual(got.body, "")
+        got.unpack()
+        self.assertEqual((got.body, got.packed, got.truncated), ("<urlset/>", b"", False))
 
 
 class Unreachable(unittest.TestCase):

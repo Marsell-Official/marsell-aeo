@@ -88,4 +88,4 @@ These pages were cited in answers that left you out. Work down from the ones cit
 - https://snov.io/blog/cold-email-ai/ (list article, 2 answers, Claude, Perplexity)
 - and 196 more in the JSON report
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.0.2.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.0.3.

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import gzip
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -11,7 +11,7 @@ import urllib.request
 import zlib
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from typing import Callable, Iterable, Optional, Sequence, TypeVar
+from typing import Callable, Iterable, Optional, Sequence, Tuple, TypeVar, Union
 
 # What a person's browser sends. Pages are read with it so the audit sees what a visitor sees;
 # the AI crawlers' own user agents are sent separately, by the probes in bots.py.
@@ -24,6 +24,8 @@ BROWSER_UA = (
 PAGE_BYTES = 3 * 1024 * 1024
 # The sitemap protocol's own limit for one file, uncompressed (sitemaps.org).
 SITEMAP_BYTES = 50 * 1024 * 1024
+# No compressed body is unpacked past the largest file the check reads on purpose, a sitemap at its protocol limit.
+UNPACKED_BYTES = SITEMAP_BYTES
 
 T = TypeVar("T")
 R = TypeVar("R")
@@ -39,10 +41,19 @@ class Fetched:
     truncated: bool = False
     seconds: float = 0.0
     error: Optional[str] = None
+    packed: bytes = b""  # the body as it came off the wire, while its unpacking is left to the caller (fetch's `unpack`)
 
     @property
     def ok(self) -> bool:
         return self.status == 200
+
+    def unpack(self) -> None:
+        """Turn the bytes that came off the wire into `body`. A caller with many large files in flight asks fetch to
+        leave this to it, so that it holds one of them unpacked at a time and the rest as they were sent."""
+        if self.packed:
+            self.body, cut = _decode(self.packed, self.headers)
+            self.truncated = self.truncated or cut
+            self.packed = b""
 
     @property
     def content_type(self) -> str:
@@ -68,12 +79,15 @@ def _ssl_context() -> ssl.SSLContext:
 
 
 _CONTEXT: Optional[ssl.SSLContext] = None
+_CONTEXT_LOCK = threading.Lock()
 
 
 def _context() -> ssl.SSLContext:
+    """Built once. The first requests of a check leave together, and without the lock each of them loaded the certificate store."""
     global _CONTEXT
-    if _CONTEXT is None:
-        _CONTEXT = _ssl_context()
+    with _CONTEXT_LOCK:
+        if _CONTEXT is None:
+            _CONTEXT = _ssl_context()
     return _CONTEXT
 
 
@@ -86,18 +100,45 @@ def _headers(message) -> dict:
     return headers
 
 
-def _decode(raw: bytes, headers: dict) -> str:
+def _unpack(raw: bytes, wbits: int, limit: int) -> Tuple[bytearray, bool]:
+    """Decompressed bytes, at most `limit` of them, and whether more were left. A few kilobytes on the wire can
+    unpack to gigabytes, so the output is bounded while it is produced, never after."""
+    out = bytearray()
+    while raw and len(out) <= limit:
+        unpacker = zlib.decompressobj(wbits)
+        try:
+            out += unpacker.decompress(raw, limit + 1 - len(out))
+        except zlib.error:
+            if not out:
+                raise
+            break  # bytes after the last member that are not another one
+        if not unpacker.eof:
+            break  # the limit was reached, or the body was cut short on the wire: what was unpacked is kept
+        raw = unpacker.unused_data  # a gzip body may be several members, one after another
+    cut = len(out) > limit
+    del out[limit:]
+    return out, cut
+
+
+def _decode(raw: bytes, headers: dict, limit: int = UNPACKED_BYTES) -> Tuple[str, bool]:
+    """The body as text, and whether unpacking stopped at the limit."""
     encoding = headers.get("content-encoding", "").lower()
+    unpacked: Union[bytes, bytearray] = raw
+    cut = False
     try:
         if "gzip" in encoding or raw[:2] == b"\x1f\x8b":
-            raw = gzip.decompress(raw)
+            unpacked, cut = _unpack(raw, 16 + zlib.MAX_WBITS, limit)
         elif "deflate" in encoding:
             try:
-                raw = zlib.decompress(raw)
+                unpacked, cut = _unpack(raw, zlib.MAX_WBITS, limit)
             except zlib.error:
-                raw = zlib.decompress(raw, -zlib.MAX_WBITS)
-    except (OSError, EOFError, zlib.error):
-        pass  # A cut-short or mislabelled body is read as it came.
+                unpacked, cut = _unpack(raw, -zlib.MAX_WBITS, limit)
+    except zlib.error:
+        pass  # A mislabelled body is read as it came.
+    return _text(unpacked, headers), cut
+
+
+def _text(raw: Union[bytes, bytearray], headers: dict) -> str:
     charset = "utf-8"
     content_type = headers.get("content-type", "")
     if "charset=" in content_type.lower():
@@ -114,36 +155,48 @@ def fetch(
     timeout: float = 15.0,
     max_bytes: int = PAGE_BYTES,
     accept: str = "text/html,application/xhtml+xml,application/xml;q=0.9,text/plain;q=0.8,*/*;q=0.5",
+    unpack: bool = True,
 ) -> Fetched:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": user_agent,
-            "Accept": accept,
-            "Accept-Encoding": "gzip",
-            "Accept-Language": "en-US,en;q=0.8",
-        },
-    )
+    """One request. With `unpack` off, a 200's body stays in `packed` as it was sent, until the caller calls unpack()."""
+    # Addresses also come from the site being checked (a Sitemap line, a sitemap index, a link), so one that is not a
+    # web address is answered here and never opened: no file on this computer, no other protocol.
+    try:
+        web = urllib.parse.urlsplit(url).scheme.lower() in ("http", "https")
+    except ValueError:
+        web = False
+    if not web:
+        return Fetched(url=url, final_url=url, error="not a web address")
     started = time.monotonic()
     try:
+        request = urllib.request.Request(
+            url,
+            headers={
+                "User-Agent": user_agent,
+                "Accept": accept,
+                "Accept-Encoding": "gzip",
+                "Accept-Language": "en-US,en;q=0.8",
+            },
+        )
         with urllib.request.urlopen(request, timeout=timeout, context=_context()) as response:
             headers = _headers(response.headers)
             raw = response.read(max_bytes + 1)
-            truncated = len(raw) > max_bytes
-            return Fetched(
+            got = Fetched(
                 url=url,
                 final_url=response.geturl(),
                 status=response.status,
                 headers=headers,
-                body=_decode(raw[:max_bytes], headers),
-                truncated=truncated,
-                seconds=round(time.monotonic() - started, 2),
+                truncated=len(raw) > max_bytes,
+                packed=raw[:max_bytes],
             )
+            if unpack:
+                got.unpack()
+            got.seconds = round(time.monotonic() - started, 2)
+            return got
     except urllib.error.HTTPError as err:
         headers = _headers(err.headers)
         body = ""
         try:
-            body = _decode(err.read(256 * 1024), headers)
+            body = _decode(err.read(256 * 1024), headers)[0]
         except Exception:
             pass
         return Fetched(

@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import json
 import re
+import threading
 import urllib.parse
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from . import __version__, bots as botlist, net, page as pages, robots as robotstxt
 
@@ -21,6 +22,8 @@ SEVERITIES = ("critical", "high", "medium", "low")
 GOOGLE_AI_GUIDE = "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide"
 GOOGLE_SITEMAPS = "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap"
 GOOGLE_ROBOTS_META = "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag"
+# "The sitemap URL must be a fully-qualified URL; Google doesn't assume or check http/https/www.non-www alternates."
+GOOGLE_ROBOTS_TXT = "https://developers.google.com/crawling/docs/robots-txt/create-robots-txt"
 RFC_9309 = "https://www.rfc-editor.org/rfc/rfc9309"
 LLMS_TXT = "https://llmstxt.org"
 
@@ -165,45 +168,126 @@ def find_key_pages(home_url: str, links: List[str]) -> Dict[str, str]:
 # --------------------------------------------------------------------------- sitemaps
 
 
+_BOM = chr(0xFEFF)  # the byte-order mark some programs write first in a file
+_FIRST_MARK = re.compile(r"[^\s" + _BOM + "]")  # the first character that is neither space nor that mark
+_XML_FEED = 1024 * 1024  # characters handed to the XML parser at a time
+
+
+def _declares_entities(text: str) -> bool:
+    """A DOCTYPE in the file's head, or an ENTITY anywhere. Looked for in place: a sitemap can be 50 MB, and a
+    second copy of it in capitals was a real share of the memory a large site cost."""
+    at = text.find("<!")
+    while at != -1:
+        word = text[at + 2:at + 9].upper()
+        if word.startswith("ENTITY") or (word == "DOCTYPE" and at < 4096):
+            return True
+        at = text.find("<!", at + 2)
+    return False
+
+
+def _xml_events(text: str, begin: int) -> Iterator[Tuple[str, Any]]:
+    """The parser's start and end events for the file, fed a piece at a time."""
+    parser: Any = ET.XMLPullParser(events=("start", "end"))  # asked for these two events only, so each is (name, element)
+    for at in range(begin, len(text), _XML_FEED):
+        parser.feed(text[at:at + _XML_FEED])
+        yield from parser.read_events()
+    parser.close()
+    yield from parser.read_events()
+
+
 def parse_sitemap(text: str) -> Tuple[str, List[str], List[Optional[str]], List[str]]:
     """(kind, page addresses, their lastmod dates, child sitemaps). kind: urlset | index | text | invalid."""
-    stripped = text.lstrip()
     # A sitemap needs no DTD. One that declares a DOCTYPE or an ENTITY is not parsed at all, which closes the
     # door on entity-expansion and external-entity tricks from a site being audited.
-    if "<!DOCTYPE" in text[:4096].upper() or "<!ENTITY" in text.upper():
+    if _declares_entities(text):
         return "invalid", [], [], []
-    if not stripped.startswith("<"):
-        lines = [line.strip() for line in text.splitlines() if line.strip()]
+    first = _FIRST_MARK.search(text)
+    if not first or text[first.start()] != "<":
+        lines = [line.strip() for line in text.lstrip(_BOM).splitlines() if line.strip()]
         if lines and all(line.startswith(("http://", "https://")) for line in lines):
             return "text", lines, [None] * len(lines), []
         return "invalid", [], [], []
-    try:
-        root = ET.fromstring(text.encode("utf-8"))
-    except ET.ParseError:
-        return "invalid", [], [], []
-    name = root.tag.rsplit("}", 1)[-1].lower()
+    name = ""
+    root = None
+    depth = 0
     locs: List[str] = []
     lastmods: List[Optional[str]] = []
     children: List[str] = []
-    for element in root:
-        tag = element.tag.rsplit("}", 1)[-1].lower()
-        loc, lastmod = None, None
-        for child in element:
-            child_tag = child.tag.rsplit("}", 1)[-1].lower()
-            if child_tag == "loc" and child.text:
-                loc = child.text.strip()
-            elif child_tag == "lastmod" and child.text:
-                lastmod = child.text.strip()[:10]
-        if tag == "sitemap" and loc:
-            children.append(loc)
-        elif tag == "url" and loc:
-            locs.append(loc)
-            lastmods.append(lastmod)
+    try:
+        for event, element in _xml_events(text, first.start()):
+            if event == "start":
+                depth += 1
+                if depth == 1:
+                    root, name = element, element.tag.rsplit("}", 1)[-1].lower()
+                continue
+            if depth == 2 and root is not None:
+                tag = element.tag.rsplit("}", 1)[-1].lower()
+                loc, lastmod = None, None
+                for child in element:
+                    child_tag = child.tag.rsplit("}", 1)[-1].lower()
+                    if child_tag == "loc" and child.text:
+                        loc = child.text.strip()
+                    elif child_tag == "lastmod" and child.text:
+                        lastmod = child.text.strip()[:10]
+                if tag == "sitemap" and loc:
+                    children.append(loc)
+                elif tag == "url" and loc:
+                    locs.append(loc)
+                    lastmods.append(lastmod)
+                root.clear()  # the entry is read, so it is let go: the whole tree of a large sitemap is never held
+            depth -= 1
+    except ET.ParseError:
+        return "invalid", [], [], []
     if name == "sitemapindex":
         return "index", locs, lastmods, children
     if name == "urlset":
         return "urlset", locs, lastmods, children
     return "invalid", [], [], []
+
+
+def named_sitemaps(robots: robotstxt.Robots, robots_url: str) -> Tuple[List[str], List[str]]:
+    """(the sitemap addresses robots.txt names, the lines among them that are not full addresses).
+
+    Google reads a Sitemap line only as a full address. One written as a path is still read here, from the robots
+    file's own host, so the check sees the site's pages, and the lines are handed back so the check can say so."""
+    addresses: List[str] = []
+    partial: List[str] = []
+    for line in robots.sitemaps:
+        try:
+            full = bool(urllib.parse.urlsplit(line).scheme)
+            address = urllib.parse.urljoin(robots_url, line)
+        except ValueError:
+            continue  # not an address at all
+        if not full:
+            partial.append(line)
+        if address not in addresses:
+            addresses.append(address)
+    return addresses, partial
+
+
+def _read_sitemap(url: str, timeout: float, turn: threading.Lock) -> dict:
+    """One sitemap file: what it is, the pages it lists, their dates and the sitemap files it names.
+
+    A sitemap file may be 50 MB of text once unpacked, and a large site names many. A check downloads them together,
+    as they were sent (a few megabytes each), and takes `turn` to unpack and read each, so it holds one file's text
+    at a time and never all of them."""
+    got = net.fetch(url, timeout=timeout, max_bytes=net.SITEMAP_BYTES, accept="application/xml,text/xml,text/plain,*/*;q=0.5", unpack=False)
+    entry = {"url": url, "status": got.status, "kind": "missing", "urls": 0}
+    locs: List[str] = []
+    lastmods: List[Optional[str]] = []
+    children: List[str] = []
+    with turn:
+        got.unpack()
+        if got.status == 200 and not got.looks_like_html():
+            entry["kind"], locs, lastmods, children = parse_sitemap(got.body)
+            entry["urls"] = len(locs)
+        elif got.status == 200:
+            entry["kind"] = "html"
+        elif got.error and got.status == 0:
+            entry["kind"] = "unreachable"
+            entry["error"] = got.error
+        got.body = ""
+    return {"entry": entry, "locs": locs, "lastmods": lastmods, "children": children}
 
 
 def read_sitemaps(start: List[str], timeout: float, max_files: int) -> dict:
@@ -213,28 +297,17 @@ def read_sitemaps(start: List[str], timeout: float, max_files: int) -> dict:
     queue = list(dict.fromkeys(start))
     seen = set(queue)
     waiting = 0
+    turn = threading.Lock()  # this check's own: two checks in one process do not wait on each other
     while queue and len(files) < max_files:
         batch, queue = queue[: max_files - len(files)], queue[max_files - len(files):]
-        fetched = net.fetch_all(batch, timeout=timeout, max_bytes=net.SITEMAP_BYTES, accept="application/xml,text/xml,text/plain,*/*;q=0.5")
-        for url in batch:
-            got = fetched[url]
-            entry = {"url": url, "status": got.status, "kind": "missing", "urls": 0}
-            if got.status == 200 and not got.looks_like_html():
-                kind, file_locs, file_lastmods, children = parse_sitemap(got.body)
-                entry["kind"] = kind
-                entry["urls"] = len(file_locs)
-                locs += file_locs
-                lastmods += file_lastmods
-                for child in children:
-                    if child not in seen:
-                        seen.add(child)
-                        queue.append(child)
-            elif got.status == 200:
-                entry["kind"] = "html"
-            elif got.error and got.status == 0:
-                entry["kind"] = "unreachable"
-                entry["error"] = got.error
-            files.append(entry)
+        for read in net.together(batch, lambda url: _read_sitemap(url, timeout, turn)):
+            files.append(read["entry"])
+            locs += read["locs"]
+            lastmods += read["lastmods"]
+            for child in read["children"]:
+                if child not in seen:
+                    seen.add(child)
+                    queue.append(child)
         waiting = len(queue)
     return {"files": files, "locs": locs, "lastmods": lastmods, "notRead": waiting}
 
@@ -287,7 +360,8 @@ def audit_site(
 
     # 2. Sitemaps: the ones robots.txt names, else the usual address. A site that lives in a folder of its host
     # (a project page such as name.github.io/project/) cannot publish at the host's root, so its own folder is tried too.
-    sitemap_start = robots.sitemaps or [f"{origin}/sitemap.xml"]
+    robots_sitemaps, partial_sitemap_lines = named_sitemaps(robots, robots_file.final_url or f"{origin}/robots.txt")
+    sitemap_start = robots_sitemaps or [f"{origin}/sitemap.xml"]
     sitemaps = read_sitemaps(sitemap_start, timeout=timeout, max_files=max_sitemaps)
     if not robots.sitemaps and not sitemaps["locs"]:
         folder = home_path if home_path.endswith("/") else home_path.rsplit("/", 1)[0] + "/"
@@ -729,7 +803,16 @@ def audit_site(
     if sitemaps["locs"]:
         left = f" {_plural(sitemaps['notRead'], 'more sitemap file')} not read (raise --max-sitemaps)." if sitemaps["notRead"] else ""
         named = "" if robots.sitemaps else " robots.txt does not name it; add a Sitemap line so every crawler finds it."
-        checks.append(_check("sitemap", "discovery", "The sitemap lists the site's pages", "pass", summary=f"{_plural(len(sitemaps['locs']), 'page')} in {_plural(len(real_files), 'sitemap file')}.{left}{named}", source=GOOGLE_SITEMAPS))
+        if partial_sitemap_lines:
+            named = (
+                f" robots.txt names it as {_join(partial_sitemap_lines)}, which is not a full address. Google reads a Sitemap line"
+                f" only as a full one, so write it as {_join([urllib.parse.urljoin(robots_file.final_url or origin + '/robots.txt', line) for line in partial_sitemap_lines])}."
+            )
+        checks.append(_check(
+            "sitemap", "discovery", "The sitemap lists the site's pages", "pass",
+            summary=f"{_plural(len(sitemaps['locs']), 'page')} in {_plural(len(real_files), 'sitemap file')}.{left}{named}",
+            source=GOOGLE_ROBOTS_TXT if partial_sitemap_lines else GOOGLE_SITEMAPS,
+        ))
     else:
         tried = _join([f"{f['url']} ({'a web page, not a sitemap' if f['kind'] == 'html' else f['status'] or f.get('error', 'no answer')})" for f in sitemaps["files"]])
         checks.append(_check(
