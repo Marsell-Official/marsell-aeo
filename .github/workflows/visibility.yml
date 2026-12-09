@@ -1,0 +1,26 @@
+name: AI visibility
+
+# The tool's own weekly run, on Marsell's site. It is the workflow the README gives, used as it is written there:
+# each Monday it checks getmarsell.com, compares it with the run before, and commits the result to aeo/ in this
+# repository. No key is used, so nothing is paid for.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: visibility
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./track
+        with:
+          url: https://getmarsell.com
