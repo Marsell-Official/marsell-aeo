@@ -18,7 +18,7 @@ jobs:
       - name: Start the "live site" and the "preview"
         run: |
           python3 skills/marsell-aeo/scripts/tests/demo_site.py 8766 harbor &
-          python3 skills/marsell-aeo/scripts/tests/demo_site.py 8765 northside &
+          python3 skills/marsell-aeo/scripts/tests/demo_site.py 8765 harbor &
           sleep 2
       - uses: ./
         with:
