@@ -32,6 +32,14 @@ docs: {REPO_URL}
 # Sites checked at the same moment by `compare`. Each check already holds up to eight connections of its own.
 SITES_AT_ONCE = 4
 
+# The exit status when --public-only refuses the site it was given. 1 is --fail-on's and 2 is a mistyped command's.
+REFUSED = 3
+PUBLIC_ONLY_HELP = (
+    "for a server that checks sites strangers name: open only addresses on the public internet, on ports 80 and 443, "
+    "each hop of a redirect included; read no saved check from a file; use no proxy. A site that is refused exits 3. "
+    "MARSELL_AEO_PUBLIC_ONLY=1 in the environment does the same"
+)
+
 
 def _out(text: str) -> None:
     sys.stdout.write(text if text.endswith("\n") else text + "\n")
@@ -81,10 +89,14 @@ def _add_output(parser: argparse.ArgumentParser) -> None:
 
 
 def _site(source: str, args=None) -> dict:
-    """A crawl check: read from a file saved by `check --json`, or made now of an address."""
-    if Path(source).is_file():
+    """A crawl check: read from a file saved by `check --json`, or made now of an address. With --public-only the
+    source came from a stranger, so it is only ever an address: no file on this computer is read for it."""
+    if not net.is_public_only() and Path(source).is_file():
         site = read_json(source)
     else:
+        refused = net.refusal(source) if net.is_public_only() else None
+        if refused:
+            raise net.Refused(refused)
         site = sitecheck.audit_site(
             source, extra_pages=getattr(args, "page", None), archetype=getattr(args, "archetype", None), timeout=getattr(args, "timeout", 15.0),
             max_sitemaps=getattr(args, "max_sitemaps", 10), probe=not getattr(args, "no_probe", False),
@@ -362,6 +374,9 @@ def cmd_report(args) -> int:
 
 
 def cmd_llms(args) -> int:
+    refused = net.refusal(args.url) if net.is_public_only() else None
+    if refused:
+        raise net.Refused(refused)
     text, made_from = llmstxt.generate(args.url, max_pages=args.max_pages, timeout=args.timeout)
     if args.output:
         _write(args.output, text)
@@ -469,6 +484,8 @@ def cmd_compare(args) -> int:
 
     try:
         sites = net.together(sources, one, workers=SITES_AT_ONCE)
+    except net.Refused:
+        raise  # --public-only turned a site away: the run says which, and exits as a refusal
     except (OSError, ValueError) as err:
         _err(f"Could not read a saved check: {err}")
         return 2
@@ -576,6 +593,7 @@ def _add_check_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--ignore", action="append", metavar="CHECK", help="leave a check out of the count, by its id (e.g. indexable on a preview host that marks every page noindex); it is still shown, as a note (repeatable)")
     parser.add_argument("--max-sitemaps", type=int, default=10, help="how many sitemap files to read (default 10; the rest are counted, not read)")
     parser.add_argument("--timeout", type=float, default=15.0, help="seconds to wait for each request (default 15)")
+    parser.add_argument("--public-only", action="store_true", help=PUBLIC_ONLY_HELP)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -715,6 +733,7 @@ def build_parser() -> argparse.ArgumentParser:
     llms.add_argument("-o", "--output")
     llms.add_argument("--max-pages", type=int, default=60, help="how many pages to read for titles and descriptions (default 60)")
     llms.add_argument("--timeout", type=float, default=15.0)
+    llms.add_argument("--public-only", action="store_true", help=PUBLIC_ONLY_HELP)
     llms.set_defaults(run=cmd_llms)
 
     bots = sub.add_parser("bots", help="the AI crawlers this tool knows, with each maker's own page")
@@ -739,8 +758,14 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not getattr(args, "run", None):
         parser.print_help()
         return 0
+    # Set for the whole run and never switched back off by it: a host turns it on, and no argument a stranger supplies undoes it.
+    if getattr(args, "public_only", False) or os.environ.get("MARSELL_AEO_PUBLIC_ONLY", "").strip() == "1":
+        net.public_only()
     try:
         return int(args.run(args) or 0)
+    except net.Refused as err:
+        _err(f"marsell-aeo: {err}")
+        return REFUSED
     except KeyboardInterrupt:
         _err("\nStopped.")
         return 130

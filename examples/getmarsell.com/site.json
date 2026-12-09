@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.0.0"
+    "version": "2.2.0"
   },
-  "checkedAt": "2026-12-08T17:44:06Z",
+  "checkedAt": "2026-12-09T13:13:03Z",
   "origin": "https://getmarsell.com",
   "home": "https://getmarsell.com/",
   "archetype": null,
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://getmarsell.com/ answered 200 in 1.48 s.",
+      "summary": "https://getmarsell.com/ answered 200 in 0.62 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -211,7 +211,7 @@
       "title": "Pages carry their words in the HTML",
       "status": "pass",
       "severity": null,
-      "summary": "/: 3,796 words; /services: 1,903 words; /blog: 878 words; /about: 806 words; /compare: 1,043 words; /pricing: 1,300 words, read without running scripts.",
+      "summary": "/: 3,796 words; /services: 1,903 words; /blog: 933 words; /about: 806 words; /compare: 1,043 words; /pricing: 1,300 words, read without running scripts.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -302,7 +302,7 @@
       "title": "The sitemap lists the site's pages",
       "status": "pass",
       "severity": null,
-      "summary": "117 pages in 3 sitemap files.",
+      "summary": "119 pages in 3 sitemap files.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -315,7 +315,7 @@
       "title": "Sitemap dates vary page by page",
       "status": "pass",
       "severity": null,
-      "summary": "117 of 117 pages are dated; the most common date covers 22.",
+      "summary": "119 of 119 pages are dated; the most common date covers 22.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -1597,7 +1597,7 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 1.48,
+      "seconds": 0.62,
       "words": 3796,
       "scriptShell": false,
       "title": "Marsell — AI Marketing & Sales Agent on Autopilot",
@@ -1629,7 +1629,7 @@
       "path": "/services",
       "status": 200,
       "error": null,
-      "seconds": 0.2,
+      "seconds": 0.14,
       "words": 1903,
       "scriptShell": false,
       "title": "Services: marketing and sales, done for you | Marsell",
@@ -1658,8 +1658,8 @@
       "path": "/blog",
       "status": 200,
       "error": null,
-      "seconds": 0.19,
-      "words": 878,
+      "seconds": 0.12,
+      "words": 933,
       "scriptShell": false,
       "title": "The Marsell blog: guides and research on marketing with AI",
       "description": "Guides, comparisons and research on marketing with AI, from the making of Marsell.",
@@ -1686,7 +1686,7 @@
       "path": "/about",
       "status": 200,
       "error": null,
-      "seconds": 0.19,
+      "seconds": 0.12,
       "words": 806,
       "scriptShell": false,
       "title": "About Marsell",
@@ -1715,7 +1715,7 @@
       "path": "/compare",
       "status": 200,
       "error": null,
-      "seconds": 0.19,
+      "seconds": 0.12,
       "words": 1043,
       "scriptShell": false,
       "title": "Compare Marsell vs AI Marketing Tools & Agencies | Marsell",
@@ -1744,7 +1744,7 @@
       "path": "/pricing",
       "status": 200,
       "error": null,
-      "seconds": 0.19,
+      "seconds": 0.12,
       "words": 1300,
       "scriptShell": false,
       "title": "Marsell Pricing: AI Marketing Agent Plans From $49/mo",
@@ -1789,13 +1789,13 @@
         "url": "https://getmarsell.com/sitemap.xml",
         "status": 200,
         "kind": "urlset",
-        "urls": 69
+        "urls": 70
       },
       {
         "url": "https://getmarsell.com/blog/sitemap.xml",
         "status": 200,
         "kind": "urlset",
-        "urls": 21
+        "urls": 22
       },
       {
         "url": "https://getmarsell.com/compare/sitemap.xml",
@@ -1804,11 +1804,11 @@
         "urls": 27
       }
     ],
-    "pages": 117,
+    "pages": 119,
     "notRead": 0,
     "lastmod": {
-      "urls": 117,
-      "dated": 117,
+      "urls": 119,
+      "dated": 119,
       "topDate": "2026-11-13",
       "topCount": 22,
       "sameDay": false

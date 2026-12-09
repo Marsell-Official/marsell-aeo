@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.1.0"
+    "version": "2.2.0"
   },
-  "checkedAt": "2026-12-09T12:36:58Z",
+  "checkedAt": "2026-12-09T13:12:59Z",
   "origin": "https://northsidecoffee.example",
   "home": "https://northsidecoffee.example/",
   "archetype": "dtc",
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://northsidecoffee.example/ answered 200 in 0.7 s.",
+      "summary": "https://northsidecoffee.example/ answered 200 in 0.42 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -1532,7 +1532,7 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 0.7,
+      "seconds": 0.42,
       "words": 368,
       "scriptShell": false,
       "title": "Northside Coffee Roasters",
@@ -1574,7 +1574,7 @@
       "path": "/about",
       "status": 200,
       "error": null,
-      "seconds": 0.0,
+      "seconds": 0.02,
       "words": 366,
       "scriptShell": false,
       "title": "About us",
@@ -1596,7 +1596,7 @@
       "path": "/blog",
       "status": 200,
       "error": null,
-      "seconds": 0.0,
+      "seconds": 0.02,
       "words": 367,
       "scriptShell": false,
       "title": "Blog",

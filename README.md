@@ -296,6 +296,21 @@ jobs:
 
 The findings are written to the job summary, and the HTML report is there to upload. `fail-on` takes `critical`, `high`, `medium`, `low` or `none`. If your firewall challenges requests from GitHub's runners, the check will say the site did not answer; allow the runner or set `probe: false`. The weekly run and the pull-request comment are [above](#keep-watching-it).
 
+### On a server, for other people's sites
+
+A check opens the address it is given, and the addresses that site names: a redirect, a sitemap, a subdomain. On your own computer that is yours to decide. On a server that checks whatever a visitor types, an address could name the server itself or a machine on its private network. `--public-only` closes that:
+
+```
+marsell-aeo check "$SITE" --public-only --json report.json
+```
+
+- Only addresses on the public internet are opened, on ports 80 and 443. Each hop of a redirect is checked the same way.
+- The connection goes to the very address that was checked, so a name cannot answer one address for the check and another for the connection.
+- No saved check is read from a file, and no proxy from the environment is used.
+- A site that is refused exits with status 3 and says why. Nothing is sent to it.
+
+`MARSELL_AEO_PUBLIC_ONLY=1` in the environment does the same. Run each check as its own process with a time limit: a very large site can take minutes.
+
 ## Why you can trust what it says
 
 - **Sources, not folklore.** Each check names the documentation it rests on: OpenAI's, Anthropic's, Perplexity's and Google's pages on their own crawlers, Google's guide to AI features in Search, and RFC 9309. `marsell-aeo bots` prints all 24 crawlers with their links.

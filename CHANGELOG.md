@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.2.0 (9 December 2026)
+
+The check can run on a server, for sites other people name.
+
+- **`--public-only`.** A check opens the address it is given and the addresses that site names itself: a redirect,
+  a sitemap, a subdomain. With this flag every request goes only to an address on the public internet, on port 80
+  or 443, each hop of a redirect included, and the connection is made to the very address that was checked. No saved
+  check is read from a file and no proxy from the environment is used. A site that is refused exits with status 3
+  and says why, and nothing is sent to it. On `check`, `compare`, `track`, `diff`, `badge` and `llms`.
+  `MARSELL_AEO_PUBLIC_ONLY=1` in the environment turns it on for every command.
+- **The tool's own weekly run.** [`aeo/`](https://github.com/Marsell-Official/marsell-aeo/tree/main/aeo) in this
+  repository is kept by the `track` action, as the README gives it: getmarsell.com, checked each Monday.
+
 ## 2.1.0 (9 December 2026)
 
 The check keeps running after the first report, and the tool is on PyPI.
