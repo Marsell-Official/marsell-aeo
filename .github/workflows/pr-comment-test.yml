@@ -1,0 +1,29 @@
+name: pr-comment-test
+
+# A one-time proof of the pull-request comment on a real pull request. The made-up roaster that gets it right
+# stands in for the live site, and the one that shuts crawlers out stands in for this pull request's preview.
+# This file lives only on the test branch and is never merged.
+
+on: pull_request
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  aeo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the "live site" and the "preview"
+        run: |
+          python3 skills/marsell-aeo/scripts/tests/demo_site.py 8766 harbor &
+          python3 skills/marsell-aeo/scripts/tests/demo_site.py 8765 northside &
+          sleep 2
+      - uses: ./
+        with:
+          url: http://127.0.0.1:8765
+          base-url: http://127.0.0.1:8766
+          archetype: dtc
+          fail-on: none
+          comment: true
