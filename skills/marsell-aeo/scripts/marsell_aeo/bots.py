@@ -127,6 +127,9 @@ BOTS: Tuple[Bot, ...] = (
 
 ROLE_LABEL = {"search": "Search index", "live": "Live answers", "training": "Training"}
 ROLE_ORDER = ("search", "live", "training")
+# Said in place of the crawler table when robots.txt was not read (refused, in error, or the site did not answer):
+# a table of "allowed" drawn from no rules would say every crawler is let in, which nobody checked.
+ROBOTS_NOT_READ = "robots.txt was not read, so what it says to each crawler is not known."
 
 
 def by_role(role: str) -> Tuple[Bot, ...]:

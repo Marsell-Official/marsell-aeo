@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-__version__ = "2.2.0"
+__version__ = "2.2.1"
 REPO_URL = "https://github.com/Marsell-Official/marsell-aeo"
 
 

@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.2.0"
+    "version": "2.2.1"
   },
-  "checkedAt": "2026-12-09T13:13:00Z",
+  "checkedAt": "2026-12-09T14:19:16Z",
   "origin": "https://harborroasters.example",
   "home": "https://harborroasters.example/",
   "archetype": "dtc",
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://harborroasters.example/ answered 200 in 0.01 s.",
+      "summary": "https://harborroasters.example/ answered 200 in 0.02 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -1302,7 +1302,7 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 0.01,
+      "seconds": 0.02,
       "words": 307,
       "scriptShell": false,
       "title": "Harbor Roasters: coffee roasted to order in Portland",
@@ -1393,6 +1393,7 @@
     "url": "https://harborroasters.example/robots.txt",
     "status": 200,
     "real": true,
+    "known": true,
     "sitemaps": [
       "https://harborroasters.example/sitemap.xml"
     ]

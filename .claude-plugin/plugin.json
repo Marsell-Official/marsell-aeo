@@ -1,6 +1,6 @@
 {
   "name": "marsell-aeo",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Audit how ChatGPT, Claude, Gemini and Perplexity reach, read, cite and recommend a business. A crawl check of the site with fixes to paste, answers to your buyers' questions scored as cited, named and recommended, and one HTML report to share. Free, MIT, Python standard library only.",
   "author": {
     "name": "Marsell",

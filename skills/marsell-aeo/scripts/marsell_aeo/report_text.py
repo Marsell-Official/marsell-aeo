@@ -7,7 +7,7 @@ import sys
 from typing import List, Optional
 
 from . import REPO_URL, __version__
-from .bots import ROLE_LABEL, ROLE_ORDER
+from .bots import ROBOTS_NOT_READ, ROLE_LABEL, ROLE_ORDER
 from .score import COHORT_LABEL, engine_label, readers_sentence, unsearched_sentence
 from .sitecheck import GROUPS, SEVERITIES
 
@@ -55,8 +55,10 @@ def site_markdown(site: dict) -> str:
                 out += ["```", c["snippet"], "```", ""]
             if c["source"]:
                 out += [f"Source: {c['source']}", ""]
-    out += ["## Crawler by crawler", "", "| Crawler | Used for | " + " | ".join(site["sections"]) + " | Live request |", "|---|---|" + "---|" * (len(site["sections"]) + 1)]
-    for role in ROLE_ORDER:
+    known = site.get("robots", {}).get("known", True)  # a report saved before 2.2.1 does not say
+    out += ["## Crawler by crawler", ""]
+    out += ["| Crawler | Used for | " + " | ".join(site["sections"]) + " | Live request |", "|---|---|" + "---|" * (len(site["sections"]) + 1)] if known else [ROBOTS_NOT_READ]
+    for role in ROLE_ORDER if known else ():
         for bot in (b for b in site["bots"] if b["role"] == role):
             cells = ["allowed" if (bot["paths"].get(s) or {"allowed": True})["allowed"] else "**blocked**" for s in site["sections"]]
             p = bot.get("probe")
@@ -224,9 +226,12 @@ def site_terminal(site: dict, paint: Optional[Paint] = None, verbose: bool = Fal
         return bool(bot["blocked"]) or (bot.get("probe") or {}).get("result") in ("blocked", "challenged")
 
     # A crawler that is let in everywhere has nothing to show: the table lists the ones that are stopped somewhere.
-    listed = [b for b in site["bots"] if verbose or stopped(b)]
-    quiet = len(site["bots"]) - len(listed)
+    known = site.get("robots", {}).get("known", True)  # a report saved before 2.2.1 does not say
+    listed = [b for b in site["bots"] if known and (verbose or stopped(b))]
+    quiet = len(site["bots"]) - len(listed) if known else 0
     out.append("  " + p.bold("CRAWLER BY CRAWLER") + p.dim("  what robots.txt tells each one"))
+    if not known:
+        out.append("  " + p.dim(ROBOTS_NOT_READ))
     if listed:
         out.append("  " + " " * name_w + "".join(s.ljust(w) for s, w in zip(sections, col_w)) + ("asked as that crawler" if probed else ""))
     for role in ROLE_ORDER:

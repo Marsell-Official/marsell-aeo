@@ -8,7 +8,7 @@ from datetime import datetime
 from typing import Any, List, Optional
 
 from . import REPO_URL, __version__
-from .bots import ROLE_LABEL, ROLE_ORDER
+from .bots import ROBOTS_NOT_READ, ROLE_LABEL, ROLE_ORDER
 from .score import COHORT_LABEL, engine_label, readers_sentence, unsearched_sentence
 from .sitecheck import GROUPS
 
@@ -326,10 +326,14 @@ def _site_section(site: dict) -> str:
     # Crawler by crawler.
     sections = site["sections"]
     probed = any(b.get("probe") for b in site["bots"])
-    out.append('<div class="card"><h3>Crawler by crawler</h3><p class="muted small">What robots.txt says to each AI crawler, section by section' + (", and what happened when the homepage was asked for under that crawler's name" if probed else "") + ".</p>")
-    out.append('<div class="scroll"><table class="crawlers"><tr><th>Crawler</th><th>Used for</th>' + "".join(f'<th class="c">{e(s)}</th>' for s in sections) + ('<th class="c">Asked as it</th>' if probed else "") + "</tr>")
+    known = site.get("robots", {}).get("known", True)  # a report saved before 2.2.1 does not say
+    if known:
+        out.append('<div class="card"><h3>Crawler by crawler</h3><p class="muted small">What robots.txt says to each AI crawler, section by section' + (", and what happened when the homepage was asked for under that crawler's name" if probed else "") + ".</p>")
+        out.append('<div class="scroll"><table class="crawlers"><tr><th>Crawler</th><th>Used for</th>' + "".join(f'<th class="c">{e(s)}</th>' for s in sections) + ('<th class="c">Asked as it</th>' if probed else "") + "</tr>")
+    else:
+        out.append(f'<div class="card"><h3>Crawler by crawler</h3><p class="muted small">{e(ROBOTS_NOT_READ)}</p>')
     span = 2 + len(sections) + (1 if probed else 0)
-    for role in ROLE_ORDER:
+    for role in ROLE_ORDER if known else ():
         out.append(f'<tr class="role"><td colspan="{span}">{e(ROLE_LABEL[role])}</td></tr>')
         # Keeping a training crawler out is the owner's choice, so it is shown calmly, never as a fault.
         stop = "blocked choice" if role == "training" else "blocked"
@@ -352,7 +356,7 @@ def _site_section(site: dict) -> str:
                     live = f'<td class="c"><span class="{stop}">{"Challenge" if p["result"] == "challenged" else "Refused"} {p["status"]}</span></td>'
             name = f'<a href="{e(bot["docs"])}" rel="noopener">{e(bot["token"])}</a>' if bot["docs"] else e(bot["token"])
             out.append(f'<tr><td><b>{name}</b></td><td class="muted">{e(bot["powers"])}</td>{cells}{live}</tr>')
-    out.append("</table></div></div>")
+    out.append("</table></div></div>" if known else "</div>")
 
     for group, title in GROUPS:
         group_checks = [c for c in site["checks"] if c["group"] == group]

@@ -61,7 +61,7 @@ Source: https://developers.google.com/search/docs/crawling-indexing/javascript/j
 
 ### MEDIUM: Requests in the name of 2 AI crawlers were turned away
 
-A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.
+A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything.
 
 **Why it matters.** robots.txt can say yes while the firewall says no, and the crawler only meets the firewall. A firewall that checks crawler IP addresses may turn away a request that only carries the crawler's name and still let the real crawler in.
 
@@ -153,12 +153,12 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 
 ## Can AI engines get in?
 
-- ✅ **The site answers**. https://northsidecoffee.example/ answered 200 in 0.45 s.
+- ✅ **The site answers**. https://northsidecoffee.example/ answered 200 in 0.56 s.
 - ✅ **robots.txt is readable**. https://northsidecoffee.example/robots.txt holds 2 groups of rules and names 1 sitemap.
 - ❌ **robots.txt blocks 2 AI search crawlers** (critical). OAI-SearchBot (ChatGPT search) on /, /about, /blog and /pricing: `Disallow: /` in its own group; PerplexityBot (Perplexity) on /, /about, /blog and /pricing: `Disallow: /` in its own group.
 - ❌ **robots.txt blocks 1 AI live-answer crawler** (high). Google-Extended (Gemini grounding and training) on /, /about, /blog and /pricing: `Disallow: /` in its own group.
 - ℹ️ **3 training crawlers blocked, by your choice**. robots.txt blocks GPTBot, ClaudeBot and CCBot.
-- ❌ **Requests in the name of 2 AI crawlers were turned away** (medium). A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.
+- ❌ **Requests in the name of 2 AI crawlers were turned away** (medium). A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything.
 
 ## Can they read the pages?
 
@@ -190,4 +190,4 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 | /about | 200 | 366 | none |
 | /blog | 200 | 367 | Blog |
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.0.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.1.

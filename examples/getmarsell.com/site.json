@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.2.0"
+    "version": "2.2.1"
   },
-  "checkedAt": "2026-12-09T13:13:03Z",
+  "checkedAt": "2026-12-09T14:19:20Z",
   "origin": "https://getmarsell.com",
   "home": "https://getmarsell.com/",
   "archetype": null,
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://getmarsell.com/ answered 200 in 0.62 s.",
+      "summary": "https://getmarsell.com/ answered 200 in 0.67 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -117,7 +117,7 @@
             "role": "search",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -125,7 +125,7 @@
             "role": "search",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -133,7 +133,7 @@
             "role": "search",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -141,7 +141,7 @@
             "role": "live",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -149,7 +149,7 @@
             "role": "live",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -157,7 +157,7 @@
             "role": "live",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -165,7 +165,7 @@
             "role": "training",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           },
           {
@@ -173,7 +173,7 @@
             "role": "training",
             "status": 200,
             "result": "ok",
-            "words": 3796,
+            "words": 3820,
             "error": null
           }
         ]
@@ -211,7 +211,7 @@
       "title": "Pages carry their words in the HTML",
       "status": "pass",
       "severity": null,
-      "summary": "/: 3,796 words; /services: 1,903 words; /blog: 933 words; /about: 806 words; /compare: 1,043 words; /pricing: 1,300 words, read without running scripts.",
+      "summary": "/: 3,820 words; /services: 1,906 words; /blog: 933 words; /about: 809 words; /compare: 1,043 words; /pricing: 1,309 words, read without running scripts.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -302,7 +302,7 @@
       "title": "The sitemap lists the site's pages",
       "status": "pass",
       "severity": null,
-      "summary": "119 pages in 3 sitemap files.",
+      "summary": "120 pages in 3 sitemap files.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -315,7 +315,7 @@
       "title": "Sitemap dates vary page by page",
       "status": "pass",
       "severity": null,
-      "summary": "119 of 119 pages are dated; the most common date covers 22.",
+      "summary": "120 of 120 pages are dated; the most common date covers 22.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -328,7 +328,7 @@
       "title": "llms.txt is present",
       "status": "info",
       "severity": null,
-      "summary": "4 sections and 26 links. llms-full.txt is there too.",
+      "summary": "4 sections and 27 links. llms-full.txt is there too.",
       "why": "Google says its Search, AI Overviews included, does not use llms.txt, and no answer engine has said it ranks by it. Coding agents and some AI tools do read it to find a site's main pages. It costs little and decides nothing.",
       "fix": "",
       "snippet": "",
@@ -397,7 +397,7 @@
         "role": "search",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -453,7 +453,7 @@
         "role": "search",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -509,7 +509,7 @@
         "role": "search",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -810,7 +810,7 @@
         "role": "live",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -866,7 +866,7 @@
         "role": "live",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -922,7 +922,7 @@
         "role": "live",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -1223,7 +1223,7 @@
         "role": "training",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -1279,7 +1279,7 @@
         "role": "training",
         "status": 200,
         "result": "ok",
-        "words": 3796,
+        "words": 3820,
         "error": null
       }
     },
@@ -1597,8 +1597,8 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 0.62,
-      "words": 3796,
+      "seconds": 0.67,
+      "words": 3820,
       "scriptShell": false,
       "title": "Marsell — AI Marketing & Sales Agent on Autopilot",
       "description": "Marsell is an AI marketing agent that runs your marketing and sales on autopilot: plans, content, video editor, ads, email outreach, and AI search.",
@@ -1630,7 +1630,7 @@
       "status": 200,
       "error": null,
       "seconds": 0.14,
-      "words": 1903,
+      "words": 1906,
       "scriptShell": false,
       "title": "Services: marketing and sales, done for you | Marsell",
       "description": "We build the brand, the website and the films, then run the marketing and sales for you, with Marsell doing the daily work. Book a 30-minute call.",
@@ -1687,7 +1687,7 @@
       "status": 200,
       "error": null,
       "seconds": 0.12,
-      "words": 806,
+      "words": 809,
       "scriptShell": false,
       "title": "About Marsell",
       "description": "Marsell is an AI for marketing, sales and content, made by someone who needed one. Why it exists, how we work as a fully remote, AI-native company, what we believe and where we’re headed.",
@@ -1744,8 +1744,8 @@
       "path": "/pricing",
       "status": 200,
       "error": null,
-      "seconds": 0.12,
-      "words": 1300,
+      "seconds": 0.3,
+      "words": 1309,
       "scriptShell": false,
       "title": "Marsell Pricing: AI Marketing Agent Plans From $49/mo",
       "description": "Simple monthly or yearly plans for Marsell: Solo $49, Core $169, Growth $399, and Network $799 a month. Includes planning, content, video editor, ads, SEO, and outreach.",
@@ -1777,6 +1777,7 @@
     "url": "https://getmarsell.com/robots.txt",
     "status": 200,
     "real": true,
+    "known": true,
     "sitemaps": [
       "https://getmarsell.com/sitemap.xml",
       "https://getmarsell.com/blog/sitemap.xml",
@@ -1789,7 +1790,7 @@
         "url": "https://getmarsell.com/sitemap.xml",
         "status": 200,
         "kind": "urlset",
-        "urls": 70
+        "urls": 71
       },
       {
         "url": "https://getmarsell.com/blog/sitemap.xml",
@@ -1804,11 +1805,11 @@
         "urls": 27
       }
     ],
-    "pages": 119,
+    "pages": 120,
     "notRead": 0,
     "lastmod": {
-      "urls": 119,
-      "dated": 119,
+      "urls": 120,
+      "dated": 120,
       "topDate": "2026-11-13",
       "topCount": 22,
       "sameDay": false
@@ -1821,7 +1822,7 @@
     "title": true,
     "summary": true,
     "sections": 4,
-    "links": 26
+    "links": 27
   },
   "findings": []
 }

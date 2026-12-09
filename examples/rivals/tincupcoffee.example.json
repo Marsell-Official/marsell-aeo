@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.2.0"
+    "version": "2.2.1"
   },
-  "checkedAt": "2026-12-09T13:13:00Z",
+  "checkedAt": "2026-12-09T14:19:17Z",
   "origin": "https://tincupcoffee.example",
   "home": "https://tincupcoffee.example/",
   "archetype": "dtc",
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://tincupcoffee.example/ answered 200 in 0.0 s.",
+      "summary": "https://tincupcoffee.example/ answered 200 in 0.02 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -92,7 +92,7 @@
       "title": "Requests in the name of 1 AI crawler were turned away",
       "status": "fail",
       "severity": "medium",
-      "summary": "A browser got the homepage. The same request naming PerplexityBot (answered 403) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.",
+      "summary": "A browser got the homepage. The same request naming PerplexityBot (answered 403) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything.",
       "why": "robots.txt can say yes while the firewall says no, and the crawler only meets the firewall. A firewall that checks crawler IP addresses may turn away a request that only carries the crawler's name and still let the real crawler in.",
       "fix": "In your CDN or firewall, allow each AI crawler by its user agent together with its maker's published IP ranges. On Cloudflare, check the AI bot settings under Security, and note that Bot Fight Mode cannot be skipped by a custom rule.",
       "snippet": "",
@@ -1307,7 +1307,7 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 0.0,
+      "seconds": 0.02,
       "words": 219,
       "scriptShell": false,
       "title": "Tin Cup Coffee",
@@ -1394,6 +1394,7 @@
     "url": "https://tincupcoffee.example/robots.txt",
     "status": 200,
     "real": true,
+    "known": true,
     "sitemaps": []
   },
   "sitemaps": {
@@ -1424,7 +1425,7 @@
     {
       "severity": "medium",
       "code": "firewall",
-      "message": "Requests in the name of 1 AI crawler were turned away. A browser got the homepage. The same request naming PerplexityBot (answered 403) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything."
+      "message": "Requests in the name of 1 AI crawler were turned away. A browser got the homepage. The same request naming PerplexityBot (answered 403) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything."
     },
     {
       "severity": "medium",

@@ -352,7 +352,11 @@ def audit_site(
         landed = urllib.parse.urlparse(home.final_url)
         if landed.hostname and landed.hostname != host and _same_site(landed.hostname, host):
             host = landed.hostname
-    home_page = pages.read(home.body) if home.status == 200 else pages.Page()
+    # A site that does not answer this check may answer everyone else: a firewall that turns away a server's address
+    # refuses the homepage and every file beside it. So when the homepage did not answer, a file that was refused is
+    # reported as not read, never as missing, and nothing is said about what could not be looked at.
+    answered = home.status == 200
+    home_page = pages.read(home.body) if answered else pages.Page()
     home_path = urllib.parse.urlparse(home.final_url or home_url).path or "/"
 
     robots_real = robots_file.status == 200 and not robots_file.looks_like_html()
@@ -431,7 +435,10 @@ def audit_site(
             sections.append((path, tests))
 
     # Known: the file was read (a web page in its place holds no rules), or it is absent, which allows everything.
-    robots_known = robots_file.status == 200 or (400 <= robots_file.status < 500 and robots_file.status != 429)
+    # Absent is any 4xx but 429 (RFC 9309, section 2.3.1.3). When the homepage did not answer either, only a plain
+    # "not here" (404, 410) is taken as absent: a 403 there is the refusal this whole check met, not the file's answer.
+    robots_absent = 400 <= robots_file.status < 500 and robots_file.status != 429 and (answered or robots_file.status in (404, 410))
+    robots_known = robots_file.status == 200 or robots_absent
     bot_rows: List[dict] = []
     for bot in botlist.BOTS:
         row = {
@@ -513,15 +520,15 @@ def audit_site(
     section_labels = [s[0] for s in sections]
 
     # -- access: is the site up
-    if home.status == 200:
+    if answered:
         checks.append(_check("site_reachable", "access", "The site answers", "pass", summary=f"{home.final_url or home_url} answered 200 in {home.seconds} s."))
     else:
         said = home.error or f"HTTP {home.status}"
         checks.append(_check(
             "site_reachable", "access", "The site does not answer", "fail", "critical",
             summary=f"{home_url} answered: {said}.",
-            why="A page that does not load for a browser does not load for a crawler either. Nothing else can be checked until it does.",
-            fix="Open the address in a browser from another network. If it loads there, a firewall is refusing this computer; run the check again from elsewhere.",
+            why="A page that does not load for a browser does not load for a crawler either, and nothing on it can be checked until it does.",
+            fix="Open the address in a browser from another network. If it loads there, a firewall is refusing the computer that ran this check; run the check again from elsewhere.",
         ))
 
     # -- access: robots.txt itself
@@ -537,15 +544,21 @@ def audit_site(
             snippet=f"User-agent: *\nAllow: /\n\nSitemap: {origin}/sitemap.xml",
             source=RFC_9309,
         ))
-    elif robots_file.status in (404, 410) or (400 <= robots_file.status < 500 and robots_file.status != 429):
+    elif robots_absent:
         checks.append(_check("robots_txt", "access", "No robots.txt, so every crawler is allowed", "pass", summary=f"{origin}/robots.txt answered {robots_file.status}. A missing file means no restrictions.", source=RFC_9309))
-    elif robots_file.status >= 500 or robots_file.status == 429:
+    elif answered and (robots_file.status >= 500 or robots_file.status == 429):
         checks.append(_check(
             "robots_txt", "access", "robots.txt answers with an error", "fail", "critical",
             summary=f"{origin}/robots.txt answered {robots_file.status}.",
             why="When robots.txt cannot be reached, a crawler must assume the whole site is off limits until it can read the file again (RFC 9309, section 2.3.1.4).",
             fix="Make /robots.txt answer 200 with your rules, or 404 if you have none. A server error is the one answer that closes the site.",
             source=RFC_9309,
+        ))
+    elif not answered and robots_file.status:
+        checks.append(_check(
+            "robots_txt", "access", "robots.txt could not be read", "unknown",
+            summary=f"{origin}/robots.txt answered {robots_file.status}, and the homepage did not answer either. That is this check being turned away, and it says nothing about the file.",
+            fix="Run the check from a network the site answers. Which crawlers are allowed is not known until the file is read.",
         ))
     else:
         checks.append(_check(
@@ -631,7 +644,7 @@ def audit_site(
         if stopped:
             checks.append(_check(
                 "firewall", "access", f"Requests in the name of {_plural(len(stopped), 'AI crawler')} were turned away", "fail", "medium",
-                summary="A browser got the homepage. The same request naming " + _join([f"{p['token']} (answered {p['status']}{', a challenge page' if p['result'] == 'challenged' else ''})" for p in stopped]) + " did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.",
+                summary="A browser got the homepage. The same request naming " + _join([f"{p['token']} (answered {p['status']}{', a challenge page' if p['result'] == 'challenged' else ''})" for p in stopped]) + " did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything.",
                 why="robots.txt can say yes while the firewall says no, and the crawler only meets the firewall. A firewall that checks crawler IP addresses may turn away a request that only carries the crawler's name and still let the real crawler in.",
                 fix="In your CDN or firewall, allow each AI crawler by its user agent together with its maker's published IP ranges. On Cloudflare, check the AI bot settings under Security, and note that Bot Fight Mode cannot be skipped by a custom rule.",
                 source=botlist.PERPLEXITY_DOCS, evidence={"probes": probes},
@@ -695,7 +708,7 @@ def audit_site(
                 why="An assistant asked what you cost answers from what it can read. With no price in the HTML it guesses from other sites or from habit, which is how invented prices and invented free trials get said.",
                 fix="Write the prices, the billing period and whether there is a free plan or trial as plain text in the page's HTML.",
             ))
-    else:
+    elif answered:  # with no homepage to read, no link was looked at
         checks.append(_check(
             "pricing_readable", "read", "No pricing page found", "info",
             summary="Neither the homepage's links nor the sitemap name a pricing or plans page.",
@@ -813,6 +826,13 @@ def audit_site(
             summary=f"{_plural(len(sitemaps['locs']), 'page')} in {_plural(len(real_files), 'sitemap file')}.{left}{named}",
             source=GOOGLE_ROBOTS_TXT if partial_sitemap_lines else GOOGLE_SITEMAPS,
         ))
+    elif not answered:
+        tried = _join([f"{f['url']} ({'a web page, not a sitemap' if f['kind'] == 'html' else f['status'] or f.get('error', 'no answer')})" for f in sitemaps["files"]])
+        checks.append(_check(
+            "sitemap", "discovery", "The sitemap could not be read", "unknown",
+            summary=f"Tried {tried}. The homepage did not answer either, so this says nothing about whether the site has one.",
+            fix="Run the check from a network the site answers.",
+        ))
     else:
         tried = _join([f"{f['url']} ({'a web page, not a sitemap' if f['kind'] == 'html' else f['status'] or f.get('error', 'no answer')})" for f in sitemaps["files"]])
         checks.append(_check(
@@ -865,7 +885,7 @@ def audit_site(
                 summary="It has " + ("a title" if shape["title"] else "no # title") + f" and {_plural(shape['links'], 'link')}.",
                 why=LLMS_WHY, fix="The form is a # title, a > one-line summary, then ## sections of markdown links. `marsell-aeo llms` writes one from your sitemap.", source=LLMS_TXT,
             ))
-    else:
+    elif answered:  # a file refused along with the homepage is not a file that is missing
         checks.append(_check(
             "llms_txt", "discovery", "No llms.txt", "info",
             summary=f"{origin}/llms.txt answered {llms.status or llms.error}" + (" with a web page." if llms.status == 200 else "."),
@@ -885,7 +905,8 @@ def audit_site(
         "bots": bot_rows,
         "subdomains": subdomains,
         "pages": page_rows,
-        "robots": {"url": f"{origin}/robots.txt", "status": robots_file.status, "real": robots_real, "sitemaps": robots.sitemaps},
+        # known: the file was read, or is plainly absent. When false, the rows in "bots" carry no rule and mean nothing.
+        "robots": {"url": f"{origin}/robots.txt", "status": robots_file.status, "real": robots_real, "known": robots_known, "sitemaps": robots.sitemaps},
         "sitemaps": {"files": sitemaps["files"], "pages": len(sitemaps["locs"]), "notRead": sitemaps["notRead"], "lastmod": pattern},
         "llmsTxt": llms_info,
         "findings": _findings(checks),
@@ -897,7 +918,9 @@ def _summary(checks: List[dict]) -> dict:
     for c in checks:
         counts[c["severity"] if c["status"] == "fail" else c["status"]] += 1
     reachable = not any(c["id"] == "site_reachable" and c["status"] == "fail" for c in checks)
-    return {"verdict": _verdict(counts, reachable), "counts": counts, "checks": len(checks)}
+    # What a site that did not answer still let the check read: its robots.txt, a sitemap, a subdomain's rules.
+    read = any(c["id"] != "site_reachable" and c["status"] != "unknown" for c in checks)
+    return {"verdict": _verdict(counts, reachable, read), "counts": counts, "checks": len(checks)}
 
 
 def _findings(checks: List[dict]) -> List[dict]:
@@ -930,9 +953,9 @@ LLMS_WHY = (
 )
 
 
-def _verdict(counts: dict, reachable: bool) -> str:
+def _verdict(counts: dict, reachable: bool, read: bool = False) -> str:
     if not reachable:
-        return "The site did not answer, so nothing could be checked."
+        return "The homepage did not answer, so only part of the site could be checked." if read else "The site did not answer, so nothing could be checked."
     to_fix = sum(counts[s] for s in SEVERITIES)
     if counts["critical"]:
         return f"AI engines are shut out of part of this site. {_plural(counts['critical'], 'critical problem')}, {to_fix} to fix in all."

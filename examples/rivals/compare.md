@@ -57,7 +57,7 @@ harborroasters.example and tincupcoffee.example pass this check.
 
 ### MEDIUM: Requests in the name of 2 AI crawlers were turned away
 
-A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.
+A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything.
 
 harborroasters.example passes this check.
 
@@ -177,4 +177,4 @@ harborroasters.example passes this check.
 | Structured data on the homepage | none | Offer, Organization, Product | none |
 | llms.txt | no | yes | no |
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.0. Each site was sent the same ordinary web requests; nothing else was read.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.1. Each site was sent the same ordinary web requests; nothing else was read.

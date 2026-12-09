@@ -21,7 +21,7 @@ The questions, the engines, the labels and the cited pages are the record of Mar
 - **The answer text is a one-line summary of each answer, not the answer word for word.** The record this was built from holds a summary of each answer. In your own audit, keep the whole text.
 - **The labels are Marsell's reading**, made by a model when the check ran: who each answer recommended, and where an answer contradicted a confirmed fact.
 - **Citations are attached to an answer only where the record says exactly which answer cited the page.** One page whose record was ambiguous is left out. So the list of cited pages is a floor, not a full count.
-- The crawl check is of the live site and will change as the site does. It was last run on 8 December 2026.
+- The crawl check is of the live site and will change as the site does. It was last run on 9 December 2026.
 
 Two numbers differ from the blog post, and both differences are in how things are counted:
 

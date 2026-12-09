@@ -53,7 +53,7 @@ class DemoSite(unittest.TestCase):
         check = self.failing("firewall", "medium")
         self.assertIn("Claude-SearchBot", check["summary"])
         self.assertIn("challenge page", check["summary"])
-        self.assertIn("from your network", check["summary"], "the caveat is said wherever the finding is")
+        self.assertIn("from the computer that ran this check", check["summary"], "the caveat is said wherever the finding is")
         probes = {bot["token"]: bot["probe"] for bot in self.report["bots"] if bot["probe"]}
         self.assertEqual(probes["Claude-User"]["result"], "challenged")
         self.assertEqual(probes["OAI-SearchBot"]["result"], "ok")
@@ -244,9 +244,98 @@ class Unreachable(unittest.TestCase):
         report = sitecheck.audit_site("http://127.0.0.1:9", timeout=2)  # the discard port: nothing listens there
         self.assertEqual(report["checks"][0]["id"], "site_reachable")
         self.assertEqual(report["checks"][0]["severity"], "critical")
-        self.assertIn("did not", report["summary"]["verdict"])
+        self.assertEqual(report["summary"]["verdict"], "The site did not answer, so nothing could be checked.")
+        self.assertEqual({c["status"] for c in report["checks"][1:]}, {"unknown"}, "nothing is said to pass, to fail or to be missing")
         report_html.render(site=report)
         report_text.site_markdown(report)
+
+
+class TurnedAway(unittest.TestCase):
+    """A site whose firewall refuses the computer running the check, as many refuse a server's address (a hosted check,
+    a CI runner). The site may be fine for everyone else, so a refusal is never read as a missing file."""
+
+    @staticmethod
+    def check_of(files: dict) -> dict:
+        """The check of a site that answers 403 for every address but the ones in `files`."""
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        import threading
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:
+                del format, args
+
+            def do_GET(self) -> None:
+                status, kind, body = files.get(self.path, (403, "text/html", "<!doctype html><title>Access denied</title><h1>Access denied</h1>"))
+                data = body.encode("utf-8")
+                self.send_response(status)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            return sitecheck.audit_site(f"http://127.0.0.1:{server.server_address[1]}", timeout=5)
+        finally:
+            server.shutdown()
+            server.server_close()
+
+    def test_a_site_that_refuses_every_address_is_not_said_to_have_no_robots_txt_and_no_sitemap(self) -> None:
+        report = self.check_of({})
+        checks = {c["id"]: c for c in report["checks"]}
+        self.assertEqual(report["summary"]["verdict"], "The site did not answer, so nothing could be checked.")
+        self.assertEqual((checks["site_reachable"]["status"], checks["site_reachable"]["severity"]), ("fail", "critical"))
+        self.assertEqual(checks["robots_txt"]["status"], "unknown")
+        self.assertIn("answered 403, and the homepage did not answer either", checks["robots_txt"]["summary"])
+        self.assertEqual(checks["sitemap"]["status"], "unknown")
+        self.assertIn("says nothing about whether the site has one", checks["sitemap"]["summary"])
+        # Nothing was read, so nothing passes, nothing else fails, and no crawler is said to be let in.
+        self.assertEqual(set(checks), {"site_reachable", "robots_txt", "sitemap"})
+        counts = report["summary"]["counts"]
+        self.assertEqual((counts["critical"], counts["pass"], counts["info"], counts["unknown"]), (1, 0, 0, 2))
+        self.assertIs(report["robots"]["known"], False)
+        not_read = "robots.txt was not read, so what it says to each crawler is not known."
+        markdown = report_text.site_markdown(report)
+        self.assertNotIn("every crawler is allowed", markdown)
+        self.assertNotIn("No sitemap found", markdown)
+        self.assertIn(not_read, markdown)
+        self.assertNotIn("| OAI-SearchBot |", markdown, "no table of crawlers drawn from rules nobody read")
+        terminal = report_text.site_terminal(report, paint=report_text.Paint(force=False), verbose=True)
+        self.assertIn(not_read, terminal)
+        self.assertNotIn("allowed", terminal)
+        page = report_html.render(site=report)
+        self.assertIn(not_read, page)
+        self.assertNotIn('<table class="crawlers">', page)
+
+    def test_what_the_site_still_gave_is_checked_and_the_verdict_says_only_part_was(self) -> None:
+        rules = "User-agent: *\nDisallow: /\n"
+        report = self.check_of({"/robots.txt": (200, "text/plain", rules)})
+        checks = {c["id"]: c for c in report["checks"]}
+        self.assertEqual(report["summary"]["verdict"], "The homepage did not answer, so only part of the site could be checked.")
+        self.assertEqual(checks["robots_txt"]["status"], "pass")
+        self.assertEqual((checks["ai_search_access"]["status"], checks["ai_search_access"]["severity"]), ("fail", "high"))
+        self.assertIn("OAI-SearchBot", checks["ai_search_access"]["summary"])
+        self.assertEqual(checks["sitemap"]["status"], "unknown")
+        self.assertNotIn("pricing_readable", checks, "no link was looked at, so no page is said to be missing")
+        self.assertNotIn("llms_txt", checks)
+        # The rules were read, so the crawler table is drawn from them.
+        self.assertIs(report["robots"]["known"], True)
+        self.assertIn("| OAI-SearchBot | Search index: ChatGPT search | **blocked** |", report_text.site_markdown(report))
+        self.assertIn('<table class="crawlers">', report_html.render(site=report))
+
+    def test_a_file_that_is_plainly_not_there_is_still_absent(self) -> None:
+        report = self.check_of({"/robots.txt": (404, "text/plain", "")})
+        checks = {c["id"]: c for c in report["checks"]}
+        self.assertEqual((checks["robots_txt"]["status"], checks["robots_txt"]["title"]), ("pass", "No robots.txt, so every crawler is allowed"))
+
+    def test_a_site_that_answers_keeps_the_rule_that_a_refused_robots_txt_allows_everything(self) -> None:
+        home = "<!doctype html><html><head><title>Shop</title></head><body><h1>Shop</h1><p>A small page.</p></body></html>"
+        report = self.check_of({"/": (200, "text/html", home)})
+        checks = {c["id"]: c for c in report["checks"]}
+        self.assertEqual(checks["site_reachable"]["status"], "pass")
+        self.assertEqual((checks["robots_txt"]["status"], checks["robots_txt"]["title"]), ("pass", "No robots.txt, so every crawler is allowed"))
+        self.assertEqual(checks["sitemap"]["title"], "No sitemap found")
 
 
 if __name__ == "__main__":

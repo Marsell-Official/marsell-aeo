@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.1 (9 December 2026)
+
+A site that turns the check away is no longer said to have no robots.txt.
+
+- **Refused is not missing.** Many sites refuse a server's address: a hosted check, a CI runner. When the homepage
+  did not answer and robots.txt or the sitemap was refused with it, the check used to read the refusal as "no
+  robots.txt, so every crawler is allowed" and "no sitemap found". It now says each could not be read, and says
+  nothing about a pricing page or an llms.txt it never got to look for. What the site still gave is checked as
+  before: a robots.txt that was read is judged crawler by crawler. A site that answers keeps the rule from RFC 9309
+  that a robots.txt answering 403 allows everything.
+- **The verdict says how much was checked.** "The homepage did not answer, so only part of the site could be
+  checked" when something was read, and "nothing could be checked" only when nothing was.
+- **No table of crawlers from rules nobody read.** When robots.txt was not read, the reports say so in place of the
+  crawler table, which used to show every crawler as allowed. The JSON report says it as `robots.known`.
+- The firewall finding says its requests came from the computer that ran the check, which is not always your own.
+
 ## 2.2.0 (9 December 2026)
 
 The check can run on a server, for sites other people name.

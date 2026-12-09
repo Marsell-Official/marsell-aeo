@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.2.0"
+    "version": "2.2.1"
   },
-  "checkedAt": "2026-12-09T13:12:58Z",
+  "checkedAt": "2026-12-09T14:19:14Z",
   "origin": "https://northsidecoffee.example",
   "home": "https://northsidecoffee.example/",
   "archetype": "dtc",
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://northsidecoffee.example/ answered 200 in 0.45 s.",
+      "summary": "https://northsidecoffee.example/ answered 200 in 0.56 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -185,7 +185,7 @@
       "title": "Requests in the name of 2 AI crawlers were turned away",
       "status": "fail",
       "severity": "medium",
-      "summary": "A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.",
+      "summary": "A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything.",
       "why": "robots.txt can say yes while the firewall says no, and the crawler only meets the firewall. A firewall that checks crawler IP addresses may turn away a request that only carries the crawler's name and still let the real crawler in.",
       "fix": "In your CDN or firewall, allow each AI crawler by its user agent together with its maker's published IP ranges. On Cloudflare, check the AI bot settings under Security, and note that Bot Fight Mode cannot be skipped by a custom rule.",
       "snippet": "",
@@ -1532,7 +1532,7 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 0.45,
+      "seconds": 0.56,
       "words": 368,
       "scriptShell": false,
       "title": "Northside Coffee Roasters",
@@ -1554,7 +1554,7 @@
       "path": "/pricing",
       "status": 200,
       "error": null,
-      "seconds": 0.01,
+      "seconds": 0.02,
       "words": 4,
       "scriptShell": true,
       "title": "Plans",
@@ -1574,7 +1574,7 @@
       "path": "/about",
       "status": 200,
       "error": null,
-      "seconds": 0.01,
+      "seconds": 0.02,
       "words": 366,
       "scriptShell": false,
       "title": "About us",
@@ -1596,7 +1596,7 @@
       "path": "/blog",
       "status": 200,
       "error": null,
-      "seconds": 0.0,
+      "seconds": 0.02,
       "words": 367,
       "scriptShell": false,
       "title": "Blog",
@@ -1619,6 +1619,7 @@
     "url": "https://northsidecoffee.example/robots.txt",
     "status": 200,
     "real": true,
+    "known": true,
     "sitemaps": [
       "https://northsidecoffee.example/sitemap.xml"
     ]
@@ -1671,7 +1672,7 @@
     {
       "severity": "medium",
       "code": "firewall",
-      "message": "Requests in the name of 2 AI crawlers were turned away. A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything."
+      "message": "Requests in the name of 2 AI crawlers were turned away. A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from the computer that ran this check, not from the crawler's own network, so confirm in the firewall's bot log before changing anything."
     },
     {
       "severity": "medium",
