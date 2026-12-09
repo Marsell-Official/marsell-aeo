@@ -814,7 +814,8 @@ def audit_site(
     # -- discovery: sitemap
     real_files = [f for f in sitemaps["files"] if f["kind"] in ("urlset", "index", "text")]
     if sitemaps["locs"]:
-        left = f" {_plural(sitemaps['notRead'], 'more sitemap file')} not read (raise --max-sitemaps)." if sitemaps["notRead"] else ""
+        # Said in words that are true wherever the report is read: a hosted page has no flag to raise.
+        left = f" {_plural(sitemaps['notRead'], 'more sitemap file')} not read: this check reads {max_sitemaps} at most." if sitemaps["notRead"] else ""
         named = "" if robots.sitemaps else " robots.txt does not name it; add a Sitemap line so every crawler finds it."
         if partial_sitemap_lines:
             named = (

@@ -153,7 +153,7 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 
 ## Can AI engines get in?
 
-- ✅ **The site answers**. https://northsidecoffee.example/ answered 200 in 0.56 s.
+- ✅ **The site answers**. https://northsidecoffee.example/ answered 200 in 0.69 s.
 - ✅ **robots.txt is readable**. https://northsidecoffee.example/robots.txt holds 2 groups of rules and names 1 sitemap.
 - ❌ **robots.txt blocks 2 AI search crawlers** (critical). OAI-SearchBot (ChatGPT search) on /, /about, /blog and /pricing: `Disallow: /` in its own group; PerplexityBot (Perplexity) on /, /about, /blog and /pricing: `Disallow: /` in its own group.
 - ❌ **robots.txt blocks 1 AI live-answer crawler** (high). Google-Extended (Gemini grounding and training) on /, /about, /blog and /pricing: `Disallow: /` in its own group.
@@ -190,4 +190,4 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 | /about | 200 | 366 | none |
 | /blog | 200 | 367 | Blog |
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.1.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.2.

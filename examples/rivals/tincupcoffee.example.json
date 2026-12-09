@@ -1,9 +1,9 @@
 {
   "tool": {
     "name": "marsell-aeo",
-    "version": "2.2.1"
+    "version": "2.2.2"
   },
-  "checkedAt": "2026-12-09T14:19:17Z",
+  "checkedAt": "2026-12-09T14:55:12Z",
   "origin": "https://tincupcoffee.example",
   "home": "https://tincupcoffee.example/",
   "archetype": "dtc",
@@ -27,7 +27,7 @@
       "title": "The site answers",
       "status": "pass",
       "severity": null,
-      "summary": "https://tincupcoffee.example/ answered 200 in 0.02 s.",
+      "summary": "https://tincupcoffee.example/ answered 200 in 0.0 s.",
       "why": "",
       "fix": "",
       "snippet": "",
@@ -1307,7 +1307,7 @@
       "path": "/",
       "status": 200,
       "error": null,
-      "seconds": 0.02,
+      "seconds": 0.0,
       "words": 219,
       "scriptShell": false,
       "title": "Tin Cup Coffee",

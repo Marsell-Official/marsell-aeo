@@ -239,6 +239,50 @@ class AddressesTheSiteGives(unittest.TestCase):
         self.assertEqual((got.body, got.packed, got.truncated), ("<urlset/>", b"", False))
 
 
+class MoreSitemapsThanRead(unittest.TestCase):
+    def test_the_files_left_unread_are_counted_in_words_that_fit_a_page_as_well_as_a_terminal(self) -> None:
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        import threading
+
+        ns = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, format: str, *args) -> None:
+                del format, args
+
+            def do_GET(self) -> None:
+                base = f"http://127.0.0.1:{self.server.server_address[1]}"
+                parts = "".join(f"<sitemap><loc>{base}/part-{n}.xml</loc></sitemap>" for n in range(1, 6))
+                pages = {
+                    "/": ("text/html", "<!doctype html><html><head><title>Shop</title></head><body><h1>Shop</h1><p>A small page.</p></body></html>"),
+                    "/robots.txt": ("text/plain", f"User-agent: *\nAllow: /\n\nSitemap: {base}/sitemap.xml\n"),
+                    "/sitemap.xml": ("application/xml", f'<?xml version="1.0"?><sitemapindex {ns}>{parts}</sitemapindex>'),
+                    **{f"/part-{n}.xml": ("application/xml", f'<?xml version="1.0"?><urlset {ns}><url><loc>{base}/page-{n}</loc></url></urlset>') for n in range(1, 6)},
+                }
+                kind, body = pages.get(self.path, ("text/plain", ""))
+                data = body.encode("utf-8")
+                self.send_response(200 if self.path in pages else 404)
+                self.send_header("Content-Type", kind)
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            report = sitecheck.audit_site(f"http://127.0.0.1:{server.server_address[1]}", timeout=5, probe=False, max_sitemaps=3)
+        finally:
+            server.shutdown()
+            server.server_close()
+        check = {c["id"]: c for c in report["checks"]}["sitemap"]
+        left = report["sitemaps"]["notRead"]
+        self.assertGreater(left, 0)
+        self.assertEqual(check["status"], "pass", check["summary"])
+        self.assertIn(f"{left} more sitemap file{'s' if left != 1 else ''} not read: this check reads 3 at most.", check["summary"])
+        # The same report is shown on a web page, where there is no flag to raise.
+        self.assertNotIn("--", check["summary"])
+
+
 class Unreachable(unittest.TestCase):
     def test_a_site_that_does_not_answer_says_so_and_stops(self) -> None:
         report = sitecheck.audit_site("http://127.0.0.1:9", timeout=2)  # the discard port: nothing listens there

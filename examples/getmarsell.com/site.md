@@ -35,7 +35,7 @@
 
 ## Can AI engines get in?
 
-- ✅ **The site answers**. https://getmarsell.com/ answered 200 in 0.67 s.
+- ✅ **The site answers**. https://getmarsell.com/ answered 200 in 1.44 s.
 - ✅ **robots.txt is readable**. https://getmarsell.com/robots.txt holds 1 group of rules and names 3 sitemaps.
 - ✅ **robots.txt lets every AI search crawler in**. OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot, Bingbot, Applebot, MistralAI-Index and Amzn-SearchBot may read /, /services, /blog, /about, /compare and /pricing.
 - ✅ **robots.txt lets every AI live-answer crawler in**. ChatGPT-User, Perplexity-User, Claude-User, Google-Extended, MistralAI-User, DuckAssistBot, Amzn-User and Meta-ExternalFetcher may read /, /services, /blog, /about, /compare and /pricing.
@@ -75,4 +75,4 @@
 | /compare | 200 | 1,043 | BreadcrumbList, CollectionPage, ListItem, Organization, Person, WebSite |
 | /pricing | 200 | 1,309 | Answer, BreadcrumbList, FAQPage, ListItem, Offer, Organization, Person, Question |
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.1.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.2.

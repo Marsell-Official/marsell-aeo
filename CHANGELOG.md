@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2 (9 December 2026)
+
+- On a site with more sitemap files than the check reads, the sitemap line says "this check reads 10 at most" in
+  place of a hint to raise `--max-sitemaps`. The report is also shown on hosted pages, where there is no flag to raise.
+  The flag itself is unchanged.
+
 ## 2.2.1 (9 December 2026)
 
 A site that turns the check away is no longer said to have no robots.txt.

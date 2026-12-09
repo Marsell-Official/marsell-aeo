@@ -177,4 +177,4 @@ harborroasters.example passes this check.
 | Structured data on the homepage | none | Offer, Organization, Product | none |
 | llms.txt | no | yes | no |
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.1. Each site was sent the same ordinary web requests; nothing else was read.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.2.2. Each site was sent the same ordinary web requests; nothing else was read.
