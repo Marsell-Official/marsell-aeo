@@ -19,12 +19,14 @@ It also blocks GPTBot, ClaudeBot and CCBot. The report shows that as the owner's
 ## Make it again
 
 ```bash
-python skills/marsell-aeo/scripts/tests/demo_site.py
+python examples/demo-site/make.py
 ```
 
-and, in another terminal:
+It starts the site on your computer, checks it, and writes `site.json`, `site.md` and `report.html` here. The check reaches the site at a local address such as `http://127.0.0.1:52114`. Because this report is published, that address is written as `northsidecoffee.example`, a name nobody can register. Every finding is the check's own.
+
+To run the check on it yourself, by hand:
 
 ```bash
-cd examples/demo-site
-python ../../skills/marsell-aeo/scripts/aeo.py check http://127.0.0.1:8765 --archetype dtc --json site.json --md site.md --html report.html -q
+python skills/marsell-aeo/scripts/tests/demo_site.py
+python skills/marsell-aeo/scripts/aeo.py check http://127.0.0.1:8765 --archetype dtc --html report.html
 ```

@@ -102,6 +102,13 @@ class DemoSite(unittest.TestCase):
         self.assertIn("BLOCKED", plain)
         json.dumps(self.report)  # the report is plain data
 
+    def test_a_long_address_in_the_headline_is_sized_by_its_length_and_breaks_at_a_dot(self) -> None:
+        page = report_html.render(site=self.report, title="northsidecoffee.example")
+        self.assertIn('<h1 style="--chars:23">northsidecoffee<wbr>.example</h1>', page)
+        self.assertIn("<title>AI crawl check: northsidecoffee.example</title>", page)
+        words = report_html.render(site=self.report, title="Northside Coffee Roasters")
+        self.assertIn('<h1 style="--chars:9">Northside Coffee Roasters</h1>', words, "a title of several words is sized by its longest word")
+
     def test_the_command_line_exit_code_is_for_ci(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder) / "site.json"

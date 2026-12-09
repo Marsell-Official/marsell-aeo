@@ -1,4 +1,4 @@
-# AI crawl check: http://127.0.0.1:8765/
+# AI crawl check: https://northsidecoffee.example/
 
 **AI engines are shut out of part of this site. 2 critical problems, 10 to fix in all.**
 
@@ -107,7 +107,7 @@ None of the JSON-LD blocks is an Organization, LocalBusiness, Person or Software
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Northside Coffee Roasters",
-  "url": "http://127.0.0.1:8765/"
+  "url": "https://northsidecoffee.example/"
 }
 </script>
 ```
@@ -153,8 +153,8 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 
 ## Can AI engines get in?
 
-- ✅ **The site answers**. http://127.0.0.1:8765/ answered 200 in 1.19 s.
-- ✅ **robots.txt is readable**. http://127.0.0.1:8765/robots.txt holds 2 groups of rules and names 1 sitemap.
+- ✅ **The site answers**. https://northsidecoffee.example/ answered 200 in 1.06 s.
+- ✅ **robots.txt is readable**. https://northsidecoffee.example/robots.txt holds 2 groups of rules and names 1 sitemap.
 - ❌ **robots.txt blocks 2 AI search crawlers** (critical). OAI-SearchBot (ChatGPT search) on /, /about, /blog and /pricing: `Disallow: /` in its own group; PerplexityBot (Perplexity) on /, /about, /blog and /pricing: `Disallow: /` in its own group.
 - ❌ **robots.txt blocks 1 AI live-answer crawler** (high). Google-Extended (Gemini grounding and training) on /, /about, /blog and /pricing: `Disallow: /` in its own group.
 - ℹ️ **3 training crawlers blocked, by your choice**. robots.txt blocks GPTBot, ClaudeBot and CCBot.
@@ -179,7 +179,7 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 
 - ✅ **The sitemap lists the site's pages**. 24 pages in 1 sitemap file.
 - ❌ **Most sitemap dates are the same day** (low). 24 of 24 dated pages say 2026-11-26.
-- ℹ️ **No llms.txt**. http://127.0.0.1:8765/llms.txt answered 404.
+- ℹ️ **No llms.txt**. https://northsidecoffee.example/llms.txt answered 404.
 
 ## Pages read
 
@@ -190,4 +190,4 @@ Source: https://developers.google.com/search/docs/crawling-indexing/sitemaps/bui
 | /about | 200 | 366 | none |
 | /blog | 200 | 367 | Blog |
 
-Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.0.0.
+Made with [marsell-aeo](https://github.com/Marsell-Official/marsell-aeo) 2.0.2.

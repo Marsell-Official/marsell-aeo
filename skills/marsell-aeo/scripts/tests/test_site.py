@@ -48,6 +48,12 @@ class Site(unittest.TestCase):
         self.assertIn("What AI says when your buyers ask", self.page("getmarsell/index.html"))
         self.assertIn("Northside Coffee Roasters", self.page("demo/index.html"))
 
+    def test_no_page_shows_an_address_on_the_makers_computer(self) -> None:
+        for name in ("index.html", "getmarsell/index.html", "demo/index.html"):
+            for local in ("127.0.0.1", "localhost"):
+                self.assertNotIn(local, self.page(name), name)
+        self.assertIn("<title>AI crawl check: northsidecoffee.example</title>", self.page("demo/index.html"))
+
     def test_the_front_page_quotes_the_examples_as_they_are(self) -> None:
         front = self.page("index.html")
         score = json.loads((ROOT / "examples" / "getmarsell.com" / "score.json").read_text(encoding="utf-8"))["counts"]
@@ -57,6 +63,30 @@ class Site(unittest.TestCase):
         demo = json.loads((ROOT / "examples" / "demo-site" / "site.json").read_text(encoding="utf-8"))["summary"]["counts"]
         to_fix = demo["critical"] + demo["high"] + demo["medium"] + demo["low"]
         self.assertIn(f"{demo['critical']} critical problems and {to_fix} to fix in all", front)
+
+
+MAKE = ROOT / "examples" / "demo-site" / "make.py"
+
+
+@unittest.skipUnless(MAKE.exists(), "the skill was installed without the repository around it")
+class DemoExample(unittest.TestCase):
+    """The failing example in the repository is what today's code finds on the demo site."""
+
+    def test_the_stored_report_matches_a_fresh_check(self) -> None:
+        spec = importlib.util.spec_from_file_location("demo_make", MAKE)
+        assert spec is not None and spec.loader is not None
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        fresh = module.check()
+        stored = json.loads((MAKE.parent / "site.json").read_text(encoding="utf-8"))
+
+        def findings(site: dict) -> list:
+            return [(check["id"], check["status"], check.get("severity")) for check in site["checks"]]
+
+        self.assertEqual(findings(fresh), findings(stored), "run python examples/demo-site/make.py")
+        self.assertEqual(fresh["summary"]["verdict"], stored["summary"]["verdict"])
+        self.assertEqual(stored["origin"], "https://northsidecoffee.example")
+        self.assertNotIn("127.0.0.1", json.dumps(fresh))
 
 
 if __name__ == "__main__":

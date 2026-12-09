@@ -42,6 +42,8 @@ code{font:13px/1.4 var(--mono);background:var(--soft);padding:2px 6px;border-rad
 .eyebrow{display:flex;gap:10px;align-items:center;font:600 13px/1 var(--body);letter-spacing:.09em;text-transform:uppercase;color:#c9cad0;flex-wrap:wrap}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--lime);display:inline-block}
 .top h1{font-size:clamp(34px,7vw,68px);font-weight:800;word-break:break-word}
+.top{container-type:inline-size}
+.top h1{font-size:max(22px,min(clamp(34px,7vw,68px),calc(100cqw / (var(--chars,10) * .56))))}
 .verdict{font-size:clamp(18px,2.4vw,23px);line-height:1.4;max-width:60ch;color:#e6e5df}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:12px}
 .tile{background:rgba(243,242,236,.07);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
@@ -155,6 +157,13 @@ def _date(stamp: Optional[str]) -> str:
         return f"{when.day} {when.strftime('%B %Y')}"
     except ValueError:
         return datetime.now().strftime("%d %B %Y").lstrip("0")
+
+
+def _headline(name: str) -> str:
+    """The headline, most often an address. Its size follows its longest word (--chars, read by the stylesheet), so an
+    address of ordinary length stays on one line on a phone. One too long for that breaks before a dot, not inside a word."""
+    longest = max((len(word) for word in name.split()), default=1)
+    return f'<h1 style="--chars:{longest}">{e(name).replace(".", "<wbr>.")}</h1>'
 
 
 def _tile(number: Any, label: str, of: Optional[int] = None, tone: str = "") -> str:
@@ -402,7 +411,7 @@ def render(
     when = _date(date or (site or {}).get("checkedAt"))
     body = [
         '<main class="wrap">',
-        f'<header class="top"><div class="eyebrow"><span class="dot"></span>{kind}<span>{e(when)}</span></div><h1>{e(domain)}</h1>'
+        f'<header class="top"><div class="eyebrow"><span class="dot"></span>{kind}<span>{e(when)}</span></div>{_headline(domain)}'
         f'<p class="verdict">{"<br>".join(e(v) for v in verdicts)}</p><div class="tiles">{"".join(tiles)}</div></header>',
     ]
     if score:

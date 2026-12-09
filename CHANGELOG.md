@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2 (9 December 2026)
+
+- On a phone, the report's headline broke a long address in the middle of a word. Its size now follows the
+  address's length, so an address of ordinary length stays on one line, and a longer one breaks before a dot.
+- The failing example's report named the local address the demo site was served from (`127.0.0.1:8765`). It now
+  names a made-up one, `northsidecoffee.example`, and `python examples/demo-site/make.py` makes the example in one step.
+
 ## 2.0.1 (9 December 2026)
 
 What the first run of `ask` against the real OpenRouter showed. All four engines answered; these are the things
