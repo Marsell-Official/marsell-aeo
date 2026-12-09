@@ -1,5 +1,33 @@
 # Changelog
 
+## 2.1.0 (9 December 2026)
+
+The check keeps running after the first report, and the tool is on PyPI.
+
+- **`uvx marsell-aeo check yoursite.com`.** The tool is published on PyPI, so it also installs with
+  `pip install marsell-aeo`. Each GitHub release publishes itself, with no key stored anywhere.
+- **`compare`: your site beside the rivals you name.** The same crawl check of every site, on one page: where
+  the others are ahead of you, with the fix for each, where you are ahead, what no site there gets right, then every
+  check and every AI crawler, site by site. A site that did not answer is shown as not read, never as clean.
+- **`track`: what moved, week by week.** Each run is kept in a folder under its date, beside a page that says what
+  changed since the run before, the latest report and a badge. With `--ask` it also asks the engines your questions
+  and says how recommended, named and cited moved. The `Marsell-Official/marsell-aeo/track@v2` action runs it on a
+  schedule and commits the folder to your repository.
+- **A comment on the pull request.** With `comment: true`, the Action says on the pull request which AI crawlers
+  the change shuts out and which problems it adds, each with the fix. With `base-url` it checks the live site in the
+  same run and reports only what the change did. One comment, rewritten on each push, and nothing is posted while
+  there is nothing to report.
+- **`badge`.** A small SVG that says whether AI engines can read the site, for a README or a footer, and the same
+  as JSON for a shields.io endpoint badge.
+- **`label`: a model reads the answers.** For a run with nobody in it. Each answer is read by a model on your
+  OpenRouter key, one paid call an answer, after the plan is shown and you say yes. Every label names the model
+  that wrote it, and the report says how many answers a model read. A reply that is not the labels asked for leaves
+  the answer unread.
+- **`diff`.** What changed between two saved checks: new problems, fixed ones, and each crawler shut out or let
+  back in. `--fail-on` fails a build on what the change added, not on what was already there.
+- **`--ignore <check>`** on every command that checks, and `ignore:` in the Action, for a problem that is there on
+  purpose, such as a preview host that marks every page `noindex`. The check is still shown, as a note.
+
 ## 2.0.3 (9 December 2026)
 
 What timing the crawl check on 24 real sites showed.

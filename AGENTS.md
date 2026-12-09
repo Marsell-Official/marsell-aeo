@@ -23,9 +23,13 @@ Three rules the skill explains and that matter most:
 - The scorer counts. It does not classify text. A new judgment is a new label for the reader, not a keyword list.
 - No limit on what is read or shown unless it is a real bound, named where it is set.
 - Run the tests before you finish: `python -m unittest discover -s skills/marsell-aeo/scripts/tests`. They need no network: the crawl check is tested against the small broken site in `tests/demo_site.py`, and the engine calls against a local stand-in.
-- The reports in `examples/` are generated. After a change to a report, regenerate them with the commands in each example's README.
-- The project's site, https://marsell-official.github.io/marsell-aeo/, is `site/index.html` and the two example reports. `python site/build.py _site` builds it, and the `site` workflow publishes it on a push to `main` that touches it. The front page quotes the examples' numbers, and a test fails when the two differ.
-- A release is the version in `marsell_aeo/__init__.py` and `.claude-plugin/plugin.json`, an entry in `CHANGELOG.md`, a tag `vX.Y.Z`, and the `v2` tag moved to it, because the README tells people to use the Action at `@v2`.
+- What a sentence means is read by a person or a model, never matched by a pattern. A label a model wrote names the model (`readBy`), and every report that counts such labels says how many there are.
+- Nothing paid is sent without a yes: `--yes` or the person at the keyboard for `ask` and `label`, `--ask` for `track`, `ask: true` in the track action. The plan is printed first.
+- The reports in `examples/` are generated. After a change to a report, regenerate them with the commands in each example's README (`python examples/demo-site/make.py`, `python examples/rivals/make.py`).
+- The project's site, https://marsell-official.github.io/marsell-aeo/, is `site/index.html` and the three example pages. `python site/build.py _site` builds it, and the `site` workflow publishes it on a push to `main` that touches it. The front page quotes the examples' numbers, and a test fails when the two differ.
+- The README is also the page on PyPI, where a relative link leads nowhere. Every picture and link in it is a full address.
+- There are two Actions: `action.yml` (the check, and the pull-request comment) and `track/action.yml` (the weekly run). Both run the script in this repository at the tag they were called with. The `tests` workflow runs each on the demo site.
+- A release is the version in `marsell_aeo/__init__.py` and `.claude-plugin/plugin.json`, an entry in `CHANGELOG.md`, a tag `vX.Y.Z`, the `v2` tag moved to it (the README tells people to use the Actions at `@v2`), and a GitHub release. Publishing the GitHub release starts the `publish` workflow, which puts the version on PyPI. No key is stored: PyPI trusts that workflow in this repository, in its `pypi` environment.
 
 ## Working with Marsell over MCP
 

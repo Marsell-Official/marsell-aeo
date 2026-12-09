@@ -13,7 +13,7 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 from collections import Counter
 from datetime import datetime, timezone
-from typing import Any, Dict, Iterator, List, Optional, Tuple
+from typing import Any, Dict, Iterable, Iterator, List, Optional, Tuple
 
 from . import __version__, bots as botlist, net, page as pages, robots as robotstxt
 
@@ -873,19 +873,13 @@ def audit_site(
         ))
 
     # ----------------------------------------------------------------------- the report
-    counts = {name: 0 for name in SEVERITIES + ("pass", "info", "unknown")}
-    for c in checks:
-        counts[c["severity"] if c["status"] == "fail" else c["status"]] += 1
-    order = {"critical": 0, "high": 1, "medium": 2, "low": 3}
-    failing = sorted((c for c in checks if c["status"] == "fail"), key=lambda c: order[c["severity"]])
-
     return {
         "tool": {"name": "marsell-aeo", "version": __version__},
         "checkedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "origin": origin,
         "home": home.final_url or home_url,
         "archetype": archetype,
-        "summary": {"verdict": _verdict(counts, home.status == 200), "counts": counts, "checks": len(checks)},
+        "summary": _summary(checks),
         "checks": checks,
         "sections": section_labels,
         "bots": bot_rows,
@@ -894,9 +888,38 @@ def audit_site(
         "robots": {"url": f"{origin}/robots.txt", "status": robots_file.status, "real": robots_real, "sitemaps": robots.sitemaps},
         "sitemaps": {"files": sitemaps["files"], "pages": len(sitemaps["locs"]), "notRead": sitemaps["notRead"], "lastmod": pattern},
         "llmsTxt": llms_info,
-        # The same failing checks in the shape version 1 printed, for scripts written against it.
-        "findings": [{"severity": c["severity"], "code": c["id"], "message": f"{c['title']}. {c['summary']}".strip()} for c in failing],
+        "findings": _findings(checks),
     }
+
+
+def _summary(checks: List[dict]) -> dict:
+    counts = {name: 0 for name in SEVERITIES + ("pass", "info", "unknown")}
+    for c in checks:
+        counts[c["severity"] if c["status"] == "fail" else c["status"]] += 1
+    reachable = not any(c["id"] == "site_reachable" and c["status"] == "fail" for c in checks)
+    return {"verdict": _verdict(counts, reachable), "counts": counts, "checks": len(checks)}
+
+
+def _findings(checks: List[dict]) -> List[dict]:
+    """The failing checks, worst first, in the shape version 1 printed, for scripts written against it."""
+    failing = sorted((c for c in checks if c["status"] == "fail"), key=lambda c: SEVERITIES.index(c["severity"]))
+    return [{"severity": c["severity"], "code": c["id"], "message": f"{c['title']}. {c['summary']}".strip()} for c in failing]
+
+
+def leave_out(report: dict, ids: Iterable[str]) -> dict:
+    """Turn the named failing checks into notes, in place, and count again.
+
+    For a problem that is there on purpose: a preview host that marks every page noindex, a price that lives in
+    an app. The check is still shown, with what it found and that it was left out, and is counted nowhere.
+    """
+    wanted = {str(i).strip() for i in ids if str(i).strip()}
+    left = [c for c in report["checks"] if c["id"] in wanted and c["status"] == "fail"]
+    for c in left:
+        c.update(status="info", leftOut=c["severity"], severity=None, summary=f"Left out of this run on request. What was found: {c['summary']}")
+    if left:
+        report["summary"] = _summary(report["checks"])
+        report["findings"] = _findings(report["checks"])
+    return report
 
 
 ANTHROPIC_NOTE = botlist.ANTHROPIC_DOCS  # "Please do this for every subdomain that you wish to opt out from."

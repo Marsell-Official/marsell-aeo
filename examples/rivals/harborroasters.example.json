@@ -1,0 +1,1435 @@
+{
+  "tool": {
+    "name": "marsell-aeo",
+    "version": "2.1.0"
+  },
+  "checkedAt": "2026-12-09T12:36:58Z",
+  "origin": "https://harborroasters.example",
+  "home": "https://harborroasters.example/",
+  "archetype": "dtc",
+  "summary": {
+    "verdict": "AI engines can reach and read this site. 1 smaller thing to fix.",
+    "counts": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 1,
+      "pass": 16,
+      "info": 2,
+      "unknown": 0
+    },
+    "checks": 19
+  },
+  "checks": [
+    {
+      "id": "site_reachable",
+      "group": "access",
+      "title": "The site answers",
+      "status": "pass",
+      "severity": null,
+      "summary": "https://harborroasters.example/ answered 200 in 0.0 s.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "robots_txt",
+      "group": "access",
+      "title": "robots.txt is readable",
+      "status": "pass",
+      "severity": null,
+      "summary": "https://harborroasters.example/robots.txt holds 1 group of rules and names 1 sitemap.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://www.rfc-editor.org/rfc/rfc9309",
+      "evidence": {}
+    },
+    {
+      "id": "ai_search_access",
+      "group": "access",
+      "title": "robots.txt lets every AI search crawler in",
+      "status": "pass",
+      "severity": null,
+      "summary": "OAI-SearchBot, PerplexityBot, Claude-SearchBot, Googlebot, Bingbot, Applebot, MistralAI-Index and Amzn-SearchBot may read /, /pricing, /about and /blog.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "ai_live_access",
+      "group": "access",
+      "title": "robots.txt lets every AI live-answer crawler in",
+      "status": "pass",
+      "severity": null,
+      "summary": "ChatGPT-User, Perplexity-User, Claude-User, Google-Extended, MistralAI-User, DuckAssistBot, Amzn-User and Meta-ExternalFetcher may read /, /pricing, /about and /blog.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "ai_training_choice",
+      "group": "access",
+      "title": "No training crawler is blocked",
+      "status": "info",
+      "severity": null,
+      "summary": "GPTBot, ClaudeBot, CCBot and the other training crawlers may read the site.",
+      "why": "That is a choice, not a fault. To keep your pages out of model training without leaving AI answers, disallow the training crawlers only.",
+      "fix": "",
+      "snippet": "User-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nUser-agent: CCBot\nDisallow: /",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "firewall",
+      "group": "access",
+      "title": "The firewall lets AI crawlers through",
+      "status": "pass",
+      "severity": null,
+      "summary": "Asked for the homepage as OAI-SearchBot, PerplexityBot, Claude-SearchBot, ChatGPT-User, Perplexity-User and Claude-User: each got the page.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {
+        "probes": [
+          {
+            "token": "OAI-SearchBot",
+            "role": "search",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "PerplexityBot",
+            "role": "search",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "Claude-SearchBot",
+            "role": "search",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "ChatGPT-User",
+            "role": "live",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "Perplexity-User",
+            "role": "live",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "Claude-User",
+            "role": "live",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "GPTBot",
+            "role": "training",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          },
+          {
+            "token": "ClaudeBot",
+            "role": "training",
+            "status": 200,
+            "result": "ok",
+            "words": 307,
+            "error": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "indexable",
+      "group": "read",
+      "title": "No page checked is marked noindex",
+      "status": "pass",
+      "severity": null,
+      "summary": "Checked /, /pricing, /about and /blog.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "evidence": {}
+    },
+    {
+      "id": "quotable",
+      "group": "read",
+      "title": "Pages may be quoted",
+      "status": "pass",
+      "severity": null,
+      "summary": "No nosnippet or max-snippet:0 on the pages checked.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "evidence": {}
+    },
+    {
+      "id": "raw_html",
+      "group": "read",
+      "title": "Pages carry their words in the HTML",
+      "status": "pass",
+      "severity": null,
+      "summary": "/: 307 words; /pricing: 272 words; /about: 259 words; /blog: 259 words, read without running scripts.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "pricing_readable",
+      "group": "read",
+      "title": "Prices are in the pricing page's HTML",
+      "status": "pass",
+      "severity": null,
+      "summary": "/pricing shows prices without running scripts.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "title_description",
+      "group": "identity",
+      "title": "The homepage has a title and a description",
+      "status": "pass",
+      "severity": null,
+      "summary": "“Harbor Roasters: coffee roasted to order in Portland”",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "canonical",
+      "group": "identity",
+      "title": "The canonical points to this site",
+      "status": "pass",
+      "severity": null,
+      "summary": "https://harborroasters.example/",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "structured_data",
+      "group": "identity",
+      "title": "Structured data is present and valid",
+      "status": "pass",
+      "severity": null,
+      "summary": "JSON-LD types found: Offer, Organization and Product.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "entity",
+      "group": "identity",
+      "title": "Structured data names the business and its profiles",
+      "status": "pass",
+      "severity": null,
+      "summary": "Organization “Harbor Roasters”, with 2 sameAs links.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "product_facts",
+      "group": "identity",
+      "title": "Products state price and stock as data",
+      "status": "pass",
+      "severity": null,
+      "summary": "1 Product block with an offer, a price and availability.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "questions",
+      "group": "identity",
+      "title": "The site answers questions in the open",
+      "status": "pass",
+      "severity": null,
+      "summary": "Found 3 headings written as questions.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "sitemap",
+      "group": "discovery",
+      "title": "The sitemap lists the site's pages",
+      "status": "pass",
+      "severity": null,
+      "summary": "24 pages in 1 sitemap file.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "evidence": {}
+    },
+    {
+      "id": "sitemap_dates",
+      "group": "discovery",
+      "title": "Most sitemap dates are the same day",
+      "status": "fail",
+      "severity": "low",
+      "summary": "24 of 24 dated pages say 2026-11-26.",
+      "why": "Google uses lastmod only when it is consistently and verifiably accurate. One date stamped on every page at build time teaches a crawler to ignore the field, so a real update goes unnoticed.",
+      "fix": "If those pages did not all change that day, write each page's own last change instead of the build date.",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "evidence": {
+        "urls": 24,
+        "dated": 24,
+        "topDate": "2026-11-26",
+        "topCount": 24,
+        "sameDay": true
+      }
+    },
+    {
+      "id": "llms_txt",
+      "group": "discovery",
+      "title": "llms.txt is present",
+      "status": "info",
+      "severity": null,
+      "summary": "1 section and 2 links.",
+      "why": "Google says its Search, AI Overviews included, does not use llms.txt, and no answer engine has said it ranks by it. Coding agents and some AI tools do read it to find a site's main pages. It costs little and decides nothing.",
+      "fix": "",
+      "snippet": "",
+      "source": "https://llmstxt.org",
+      "evidence": {}
+    }
+  ],
+  "sections": [
+    "/",
+    "/pricing",
+    "/about",
+    "/blog"
+  ],
+  "bots": [
+    {
+      "token": "OAI-SearchBot",
+      "maker": "OpenAI",
+      "role": "search",
+      "powers": "ChatGPT search",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "note": "OpenAI: a site opted out of OAI-SearchBot is not shown in ChatGPT search answers. A robots.txt change takes about a day to apply.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "OAI-SearchBot",
+        "role": "search",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "PerplexityBot",
+      "maker": "Perplexity",
+      "role": "search",
+      "powers": "Perplexity",
+      "docs": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "note": "Perplexity: PerplexityBot surfaces and links sites in its search results. It is not used for model training.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "PerplexityBot",
+        "role": "search",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "Claude-SearchBot",
+      "maker": "Anthropic",
+      "role": "search",
+      "powers": "Claude search",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "note": "Anthropic: blocking Claude-SearchBot stops Claude from indexing the site for search and may reduce its visibility in answers.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "Claude-SearchBot",
+        "role": "search",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "Googlebot",
+      "maker": "Google",
+      "role": "search",
+      "powers": "Google Search, AI Overviews and AI Mode",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "note": "Google: AI Overviews and AI Mode show pages from the Search index, so they read what Googlebot may crawl.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Bingbot",
+      "maker": "Microsoft",
+      "role": "search",
+      "powers": "Bing and Copilot",
+      "docs": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Applebot",
+      "maker": "Apple",
+      "role": "search",
+      "powers": "Siri, Spotlight and Safari",
+      "docs": "https://support.apple.com/en-us/119829",
+      "note": "Apple: with no Applebot group in robots.txt, Applebot follows the Googlebot group.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "MistralAI-Index",
+      "maker": "Mistral",
+      "role": "search",
+      "powers": "Mistral's search index",
+      "docs": "https://docs.mistral.ai/robots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Amzn-SearchBot",
+      "maker": "Amazon",
+      "role": "search",
+      "powers": "Alexa and Amazon search",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "ChatGPT-User",
+      "maker": "OpenAI",
+      "role": "live",
+      "powers": "ChatGPT opening a page for a user",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "note": "OpenAI: ChatGPT-User acts for a person who asked, so robots.txt rules may not apply to it.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "ChatGPT-User",
+        "role": "live",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "Perplexity-User",
+      "maker": "Perplexity",
+      "role": "live",
+      "powers": "Perplexity opening a page for a user",
+      "docs": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "note": "Perplexity: a person asked for the fetch, so Perplexity-User generally ignores robots.txt.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "Perplexity-User",
+        "role": "live",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "Claude-User",
+      "maker": "Anthropic",
+      "role": "live",
+      "powers": "Claude opening a page for a user",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "note": "Anthropic: blocking Claude-User stops Claude from retrieving the site's pages when a person asks about them.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "Claude-User",
+        "role": "live",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "Google-Extended",
+      "maker": "Google",
+      "role": "live",
+      "powers": "Gemini grounding and training",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "note": "Google: a control token with no request of its own. Blocking it keeps the site out of Gemini's grounding and training. Google Search is unaffected.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "MistralAI-User",
+      "maker": "Mistral",
+      "role": "live",
+      "powers": "Mistral's assistant opening a page for a user",
+      "docs": "https://docs.mistral.ai/robots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "DuckAssistBot",
+      "maker": "DuckDuckGo",
+      "role": "live",
+      "powers": "DuckDuckGo's AI-assisted answers",
+      "docs": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Amzn-User",
+      "maker": "Amazon",
+      "role": "live",
+      "powers": "Alexa fetching a page for a user",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Meta-ExternalFetcher",
+      "maker": "Meta",
+      "role": "live",
+      "powers": "Meta AI opening a page for a user",
+      "docs": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+      "note": "Meta: the fetch was requested by a user, so this crawler may bypass robots.txt.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "GPTBot",
+      "maker": "OpenAI",
+      "role": "training",
+      "powers": "OpenAI model training",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "GPTBot",
+        "role": "training",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "ClaudeBot",
+      "maker": "Anthropic",
+      "role": "training",
+      "powers": "Anthropic model training",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "ClaudeBot",
+        "role": "training",
+        "status": 200,
+        "result": "ok",
+        "words": 307,
+        "error": null
+      }
+    },
+    {
+      "token": "Applebot-Extended",
+      "maker": "Apple",
+      "role": "training",
+      "powers": "Apple model training",
+      "docs": "https://support.apple.com/en-us/119829",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "MistralAI-Training",
+      "maker": "Mistral",
+      "role": "training",
+      "powers": "Mistral model training",
+      "docs": "https://docs.mistral.ai/robots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Meta-ExternalAgent",
+      "maker": "Meta",
+      "role": "training",
+      "powers": "Meta model training",
+      "docs": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Amazonbot",
+      "maker": "Amazon",
+      "role": "training",
+      "powers": "Amazon's products and model training",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "CCBot",
+      "maker": "Common Crawl",
+      "role": "training",
+      "powers": "Common Crawl, the open archive many models train on",
+      "docs": "https://commoncrawl.org/ccbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Bytespider",
+      "maker": "ByteDance",
+      "role": "training",
+      "powers": "ByteDance model training",
+      "docs": "",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    }
+  ],
+  "subdomains": [],
+  "pages": [
+    {
+      "kind": "home",
+      "url": "https://harborroasters.example/",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 307,
+      "scriptShell": false,
+      "title": "Harbor Roasters: coffee roasted to order in Portland",
+      "description": "Whole-bean coffee roasted to order in Portland, by the bag or by subscription.",
+      "canonical": "https://harborroasters.example/",
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [
+        "Offer",
+        "Organization",
+        "Product"
+      ],
+      "schemaErrors": [],
+      "h1": [
+        "Coffee, roasted the day you order it"
+      ],
+      "hasPrice": true,
+      "truncated": false
+    },
+    {
+      "kind": "pricing",
+      "url": "https://harborroasters.example/pricing",
+      "path": "/pricing",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 272,
+      "scriptShell": false,
+      "title": "Prices",
+      "description": "What a bag and a subscription cost.",
+      "canonical": null,
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [],
+      "schemaErrors": [],
+      "h1": [
+        "Prices"
+      ],
+      "hasPrice": true,
+      "truncated": false
+    },
+    {
+      "kind": "about",
+      "url": "https://harborroasters.example/about",
+      "path": "/about",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 259,
+      "scriptShell": false,
+      "title": "About Harbor Roasters",
+      "description": "Who roasts the coffee, and where.",
+      "canonical": null,
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [],
+      "schemaErrors": [],
+      "h1": [
+        "About Harbor Roasters"
+      ],
+      "hasPrice": false,
+      "truncated": false
+    },
+    {
+      "kind": "blog",
+      "url": "https://harborroasters.example/blog",
+      "path": "/blog",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 259,
+      "scriptShell": false,
+      "title": "The harbor log",
+      "description": "Notes on roasting and brewing.",
+      "canonical": null,
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [],
+      "schemaErrors": [],
+      "h1": [
+        "The harbor log"
+      ],
+      "hasPrice": false,
+      "truncated": false
+    }
+  ],
+  "robots": {
+    "url": "https://harborroasters.example/robots.txt",
+    "status": 200,
+    "real": true,
+    "sitemaps": [
+      "https://harborroasters.example/sitemap.xml"
+    ]
+  },
+  "sitemaps": {
+    "files": [
+      {
+        "url": "https://harborroasters.example/sitemap.xml",
+        "status": 200,
+        "kind": "urlset",
+        "urls": 24
+      }
+    ],
+    "pages": 24,
+    "notRead": 0,
+    "lastmod": {
+      "urls": 24,
+      "dated": 24,
+      "topDate": "2026-11-26",
+      "topCount": 24,
+      "sameDay": true
+    }
+  },
+  "llmsTxt": {
+    "present": true,
+    "status": 200,
+    "full": false,
+    "title": true,
+    "summary": true,
+    "sections": 1,
+    "links": 2
+  },
+  "findings": [
+    {
+      "severity": "low",
+      "code": "sitemap_dates",
+      "message": "Most sitemap dates are the same day. 24 of 24 dated pages say 2026-11-26."
+    }
+  ]
+}

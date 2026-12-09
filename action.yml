@@ -1,5 +1,5 @@
 name: "AI crawl check"
-description: "Check that AI answer engines (ChatGPT, Claude, Perplexity, Gemini) can reach and read your site. Fails the job when a blocking problem appears."
+description: "Check that AI answer engines (ChatGPT, Claude, Perplexity, Gemini) can reach and read your site. Fails the job when a blocking problem appears, and can say on the pull request what a change broke."
 author: "Marsell"
 branding:
   icon: "search"
@@ -7,7 +7,7 @@ branding:
 
 inputs:
   url:
-    description: "The site to check, e.g. https://example.com"
+    description: "The site to check, e.g. https://example.com. On a pull request, the address of what the pull request builds: a preview deployment, or a server started earlier in the job."
     required: true
   fail-on:
     description: "Fail the job when a problem at this severity or above is found: critical, high, medium, low, or none."
@@ -25,6 +25,22 @@ inputs:
     description: "Also ask for the homepage under each AI crawler's name, to catch a firewall that turns them away. Set to false to send only ordinary requests."
     required: false
     default: "true"
+  ignore:
+    description: "Checks to leave out of the count, by id, space separated. For a problem that is there on purpose: `indexable` on a preview host that marks every page noindex. A check left out is still shown, as a note."
+    required: false
+    default: ""
+  comment:
+    description: "On a pull request, post one comment that says what the change broke, and keep it up to date. Needs `permissions: pull-requests: write`. Nothing is posted while there is nothing to report."
+    required: false
+    default: "false"
+  base-url:
+    description: "The live site, checked in the same run, so the comment and the summary report only what the change did. Without it the comment lists the problems found and cannot say which are new."
+    required: false
+    default: ""
+  github-token:
+    description: "The token the comment is posted with."
+    required: false
+    default: ${{ github.token }}
 
 outputs:
   report-html:
@@ -36,6 +52,9 @@ outputs:
   report-md:
     description: "Path of the report as markdown (also written to the job summary)."
     value: ${{ steps.check.outputs.report-md }}
+  badge:
+    description: "Path of the badge (an SVG that says whether AI engines can read the site)."
+    value: ${{ steps.check.outputs.badge }}
 
 runs:
   using: "composite"
@@ -49,22 +68,46 @@ runs:
         AEO_ARCHETYPE: ${{ inputs.archetype }}
         AEO_PAGES: ${{ inputs.pages }}
         AEO_PROBE: ${{ inputs.probe }}
+        AEO_IGNORE: ${{ inputs.ignore }}
+        AEO_COMMENT: ${{ inputs.comment }}
+        AEO_BASE_URL: ${{ inputs.base-url }}
+        GITHUB_TOKEN: ${{ inputs.github-token }}
       run: |
         set -euo pipefail
         PY="$(command -v python3 || command -v python)"
+        AEO="$GITHUB_ACTION_PATH/skills/marsell-aeo/scripts/aeo.py"
         OUT="${RUNNER_TEMP:-/tmp}/marsell-aeo"
         mkdir -p "$OUT"
-        ARGS=(check "$AEO_URL" --quiet --html "$OUT/report.html" --json "$OUT/report.json" --md "$OUT/report.md")
-        if [ -n "$AEO_ARCHETYPE" ]; then ARGS+=(--archetype "$AEO_ARCHETYPE"); fi
-        if [ "$AEO_PROBE" != "true" ]; then ARGS+=(--no-probe); fi
-        for page in $AEO_PAGES; do ARGS+=(--page "$page"); done
+        # ${X[@]+"${X[@]}"}: a list that may be empty, written so that the old bash on macOS runners takes it.
+        HOW=()
+        if [ -n "$AEO_ARCHETYPE" ]; then HOW+=(--archetype "$AEO_ARCHETYPE"); fi
+        if [ "$AEO_PROBE" != "true" ]; then HOW+=(--no-probe); fi
+        for page in $AEO_PAGES; do HOW+=(--page "$page"); done
+        for check in $AEO_IGNORE; do HOW+=(--ignore "$check"); done
+        ARGS=(check "$AEO_URL" --quiet --html "$OUT/report.html" --json "$OUT/report.json" --md "$OUT/report.md" ${HOW[@]+"${HOW[@]}"})
         if [ "$AEO_FAIL_ON" != "none" ]; then ARGS+=(--fail-on "$AEO_FAIL_ON"); fi
         status=0
-        "$PY" "$GITHUB_ACTION_PATH/skills/marsell-aeo/scripts/aeo.py" "${ARGS[@]}" || status=$?
+        "$PY" "$AEO" "${ARGS[@]}" || status=$?
+        # The live site, when it was named: what this change did is the difference between the two.
+        BASE=()
+        if [ -n "$AEO_BASE_URL" ] && [ -f "$OUT/report.json" ]; then
+          if "$PY" "$AEO" check "$AEO_BASE_URL" --quiet --json "$OUT/base.json" ${HOW[@]+"${HOW[@]}"}; then
+            BASE=(--base "$OUT/base.json")
+            "$PY" "$AEO" diff "$OUT/base.json" "$OUT/report.json" -o "$OUT/changes.md" || true
+          fi
+        fi
+        if [ -f "$OUT/changes.md" ]; then { cat "$OUT/changes.md"; echo; } >> "$GITHUB_STEP_SUMMARY"; fi
         if [ -f "$OUT/report.md" ]; then cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"; fi
+        if [ -f "$OUT/report.json" ]; then "$PY" "$AEO" badge "$OUT/report.json" -o "$OUT/badge.svg" 2>/dev/null || true; fi
+        if [ "$AEO_COMMENT" = "true" ] && [ -f "$OUT/report.json" ]; then
+          AT="$AEO_FAIL_ON"
+          if [ "$AT" = "none" ]; then AT="high"; fi
+          "$PY" "$AEO" comment --report "$OUT/report.json" ${BASE[@]+"${BASE[@]}"} --at "$AT" || true
+        fi
         {
           echo "report-html=$OUT/report.html"
           echo "report-json=$OUT/report.json"
           echo "report-md=$OUT/report.md"
+          echo "badge=$OUT/badge.svg"
         } >> "$GITHUB_OUTPUT"
         exit "$status"

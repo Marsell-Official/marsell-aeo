@@ -1,0 +1,109 @@
+name: "AI visibility, tracked"
+description: "Each run checks that AI answer engines can read your site, can ask them your buyers' questions on your own key, and keeps what moved in a folder of your repository."
+author: "Marsell"
+branding:
+  icon: "trending-up"
+  color: "yellow"
+
+inputs:
+  url:
+    description: "The site to track, e.g. https://example.com"
+    required: true
+  dir:
+    description: "The folder of your repository the runs are kept in."
+    required: false
+    default: "aeo"
+  ask:
+    description: "Set to true to also ask ChatGPT, Claude, Gemini and Perplexity the questions in <dir>/prompts.json. Every answer is a paid call on your OpenRouter key, and each answer is then read by a model, which is one more paid call."
+    required: false
+    default: "false"
+  openrouter-api-key:
+    description: "Your OpenRouter key, from a repository secret. Needed only with ask: true."
+    required: false
+    default: ""
+  engines:
+    description: "Which engines to ask, comma separated, from chatgpt, claude, gemini, perplexity. Default: all four."
+    required: false
+    default: ""
+  read:
+    description: "With ask: true, have a model read each answer and record whether it names or recommends you. Set to false to leave the answers unread, for you or your agent to read."
+    required: false
+    default: "true"
+  reader:
+    description: "The model that reads the answers, as OpenRouter names it. Default: the tool's own choice."
+    required: false
+    default: ""
+  fail-on:
+    description: "Fail the job when the crawl check finds a problem at this severity or above: critical, high, medium, low, or none. The run is kept either way."
+    required: false
+    default: "none"
+  archetype:
+    description: "The kind of business: saas, dtc, local, law, creator, individual, creative or enterprise."
+    required: false
+    default: ""
+  pages:
+    description: "Extra pages to read, space separated, e.g. /plans /products/widget"
+    required: false
+    default: ""
+  probe:
+    description: "Also ask for the homepage under each AI crawler's name. Set to false to send only ordinary requests."
+    required: false
+    default: "true"
+  ignore:
+    description: "Checks to leave out of the count, by id, space separated."
+    required: false
+    default: ""
+  commit:
+    description: "Commit the folder and push it. Needs `permissions: contents: write` and a checkout of the branch. Set to false to keep the files in the job only."
+    required: false
+    default: "true"
+
+outputs:
+  folder:
+    description: "The folder the run was kept in."
+    value: ${{ inputs.dir }}
+
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      # Inputs arrive as environment variables, never pasted into the script.
+      env:
+        AEO_URL: ${{ inputs.url }}
+        AEO_DIR: ${{ inputs.dir }}
+        AEO_ASK: ${{ inputs.ask }}
+        AEO_ENGINES: ${{ inputs.engines }}
+        AEO_READ: ${{ inputs.read }}
+        AEO_READER: ${{ inputs.reader }}
+        AEO_FAIL_ON: ${{ inputs.fail-on }}
+        AEO_ARCHETYPE: ${{ inputs.archetype }}
+        AEO_PAGES: ${{ inputs.pages }}
+        AEO_PROBE: ${{ inputs.probe }}
+        AEO_IGNORE: ${{ inputs.ignore }}
+        AEO_COMMIT: ${{ inputs.commit }}
+        OPENROUTER_API_KEY: ${{ inputs.openrouter-api-key }}
+      run: |
+        set -euo pipefail
+        PY="$(command -v python3 || command -v python)"
+        AEO="$GITHUB_ACTION_PATH/../skills/marsell-aeo/scripts/aeo.py"
+        ARGS=(track "$AEO_URL" --dir "$AEO_DIR")
+        if [ "$AEO_ASK" = "true" ]; then ARGS+=(--ask); fi
+        if [ "$AEO_READ" != "true" ]; then ARGS+=(--no-read); fi
+        if [ -n "$AEO_ENGINES" ]; then ARGS+=(--engines "$AEO_ENGINES"); fi
+        if [ -n "$AEO_READER" ]; then ARGS+=(--reader "$AEO_READER"); fi
+        if [ -n "$AEO_ARCHETYPE" ]; then ARGS+=(--archetype "$AEO_ARCHETYPE"); fi
+        if [ "$AEO_PROBE" != "true" ]; then ARGS+=(--no-probe); fi
+        for page in $AEO_PAGES; do ARGS+=(--page "$page"); done
+        for check in $AEO_IGNORE; do ARGS+=(--ignore "$check"); done
+        if [ "$AEO_FAIL_ON" != "none" ]; then ARGS+=(--fail-on "$AEO_FAIL_ON"); fi
+        status=0
+        "$PY" "$AEO" "${ARGS[@]}" >> "$GITHUB_STEP_SUMMARY" || status=$?
+        # The run is kept before the job is failed, so a bad week is in the history too.
+        if [ "$AEO_COMMIT" = "true" ] && [ -d "$AEO_DIR" ]; then
+          git add "$AEO_DIR"
+          if ! git diff --cached --quiet; then
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "AI visibility: the run of $(date -u +%F)"
+            git push
+          fi
+        fi
+        exit "$status"

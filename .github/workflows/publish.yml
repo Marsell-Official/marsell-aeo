@@ -1,0 +1,61 @@
+name: publish
+
+# Puts each release on PyPI, so `uvx marsell-aeo` and `pip install marsell-aeo` get it. No key is stored
+# anywhere: PyPI trusts this workflow in this repository (its "trusted publisher"), and GitHub vouches for the run.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Run the tests on what is about to be published
+        run: python -m unittest discover -s skills/marsell-aeo/scripts/tests
+      - name: Build
+        run: |
+          python -m pip install --upgrade build
+          python -m build
+      - name: The package is the release it was built for
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(python -c "import sys; sys.path.insert(0, 'skills/marsell-aeo/scripts'); import marsell_aeo; print(marsell_aeo.__version__)")"
+          test "v$version" = "$TAG"
+          ls dist/marsell_aeo-"$version"-py3-none-any.whl dist/marsell_aeo-"$version".tar.gz
+      - name: The built package runs by itself
+        run: |
+          python -m venv /tmp/try
+          /tmp/try/bin/pip install dist/*.whl
+          cd /tmp && /tmp/try/bin/marsell-aeo --version && /tmp/try/bin/marsell-aeo bots --format json > /dev/null
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+
+  pypi:
+    name: Publish to PyPI
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/marsell-aeo/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

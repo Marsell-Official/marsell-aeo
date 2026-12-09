@@ -1,0 +1,1702 @@
+{
+  "tool": {
+    "name": "marsell-aeo",
+    "version": "2.1.0"
+  },
+  "checkedAt": "2026-12-09T12:36:58Z",
+  "origin": "https://northsidecoffee.example",
+  "home": "https://northsidecoffee.example/",
+  "archetype": "dtc",
+  "summary": {
+    "verdict": "AI engines are shut out of part of this site. 2 critical problems, 10 to fix in all.",
+    "counts": {
+      "critical": 2,
+      "high": 2,
+      "medium": 3,
+      "low": 3,
+      "pass": 5,
+      "info": 3,
+      "unknown": 0
+    },
+    "checks": 18
+  },
+  "checks": [
+    {
+      "id": "site_reachable",
+      "group": "access",
+      "title": "The site answers",
+      "status": "pass",
+      "severity": null,
+      "summary": "https://northsidecoffee.example/ answered 200 in 0.7 s.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "robots_txt",
+      "group": "access",
+      "title": "robots.txt is readable",
+      "status": "pass",
+      "severity": null,
+      "summary": "https://northsidecoffee.example/robots.txt holds 2 groups of rules and names 1 sitemap.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://www.rfc-editor.org/rfc/rfc9309",
+      "evidence": {}
+    },
+    {
+      "id": "ai_search_access",
+      "group": "access",
+      "title": "robots.txt blocks 2 AI search crawlers",
+      "status": "fail",
+      "severity": "critical",
+      "summary": "OAI-SearchBot (ChatGPT search) on /, /about, /blog and /pricing: `Disallow: /` in its own group; PerplexityBot (Perplexity) on /, /about, /blog and /pricing: `Disallow: /` in its own group.",
+      "why": "These crawlers build the index an assistant searches before it answers. A page they may not fetch cannot be cited or recommended by that assistant. OpenAI: a site opted out of OAI-SearchBot is not shown in ChatGPT search answers. A robots.txt change takes about a day to apply. Perplexity: PerplexityBot surfaces and links sites in its search results. It is not used for model training.",
+      "fix": "Remove the Disallow that catches them, or add a group for each crawler above your wildcard group. A crawler with its own group ignores the * group.",
+      "snippet": "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /",
+      "source": "https://developers.openai.com/api/docs/bots",
+      "evidence": {
+        "blocked": [
+          {
+            "token": "OAI-SearchBot",
+            "blocked": [
+              {
+                "path": "/",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "OAI-SearchBot"
+              },
+              {
+                "path": "/pricing",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "OAI-SearchBot"
+              },
+              {
+                "path": "/about",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "OAI-SearchBot"
+              },
+              {
+                "path": "/blog",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "OAI-SearchBot"
+              }
+            ]
+          },
+          {
+            "token": "PerplexityBot",
+            "blocked": [
+              {
+                "path": "/",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "PerplexityBot"
+              },
+              {
+                "path": "/pricing",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "PerplexityBot"
+              },
+              {
+                "path": "/about",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "PerplexityBot"
+              },
+              {
+                "path": "/blog",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "PerplexityBot"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai_live_access",
+      "group": "access",
+      "title": "robots.txt blocks 1 AI live-answer crawler",
+      "status": "fail",
+      "severity": "high",
+      "summary": "Google-Extended (Gemini grounding and training) on /, /about, /blog and /pricing: `Disallow: /` in its own group.",
+      "why": "These fetch a page at the moment a person asks about it, or ground an answer in it. Google: a control token with no request of its own. Blocking it keeps the site out of Gemini's grounding and training. Google Search is unaffected.",
+      "fix": "Remove the Disallow that catches them, or add a group for each crawler above your wildcard group. A crawler with its own group ignores the * group.",
+      "snippet": "User-agent: Google-Extended\nAllow: /",
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "evidence": {
+        "blocked": [
+          {
+            "token": "Google-Extended",
+            "blocked": [
+              {
+                "path": "/",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "Google-Extended"
+              },
+              {
+                "path": "/pricing",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "Google-Extended"
+              },
+              {
+                "path": "/about",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "Google-Extended"
+              },
+              {
+                "path": "/blog",
+                "via": "explicit",
+                "rule": "Disallow: /",
+                "group": "Google-Extended"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "ai_training_choice",
+      "group": "access",
+      "title": "3 training crawlers blocked, by your choice",
+      "status": "info",
+      "severity": null,
+      "summary": "robots.txt blocks GPTBot, ClaudeBot and CCBot.",
+      "why": "Training crawlers collect text for future models. Blocking them is the owner's call and hides nothing from live answers: each maker runs a separate crawler for search.",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "firewall",
+      "group": "access",
+      "title": "Requests in the name of 2 AI crawlers were turned away",
+      "status": "fail",
+      "severity": "medium",
+      "summary": "A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything.",
+      "why": "robots.txt can say yes while the firewall says no, and the crawler only meets the firewall. A firewall that checks crawler IP addresses may turn away a request that only carries the crawler's name and still let the real crawler in.",
+      "fix": "In your CDN or firewall, allow each AI crawler by its user agent together with its maker's published IP ranges. On Cloudflare, check the AI bot settings under Security, and note that Bot Fight Mode cannot be skipped by a custom rule.",
+      "snippet": "",
+      "source": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "evidence": {
+        "probes": [
+          {
+            "token": "OAI-SearchBot",
+            "role": "search",
+            "status": 200,
+            "result": "ok",
+            "words": 368,
+            "error": null
+          },
+          {
+            "token": "PerplexityBot",
+            "role": "search",
+            "status": 200,
+            "result": "ok",
+            "words": 368,
+            "error": null
+          },
+          {
+            "token": "Claude-SearchBot",
+            "role": "search",
+            "status": 403,
+            "result": "challenged",
+            "words": 0,
+            "error": "HTTP 403"
+          },
+          {
+            "token": "ChatGPT-User",
+            "role": "live",
+            "status": 200,
+            "result": "ok",
+            "words": 368,
+            "error": null
+          },
+          {
+            "token": "Perplexity-User",
+            "role": "live",
+            "status": 200,
+            "result": "ok",
+            "words": 368,
+            "error": null
+          },
+          {
+            "token": "Claude-User",
+            "role": "live",
+            "status": 403,
+            "result": "challenged",
+            "words": 0,
+            "error": "HTTP 403"
+          },
+          {
+            "token": "GPTBot",
+            "role": "training",
+            "status": 200,
+            "result": "ok",
+            "words": 368,
+            "error": null
+          },
+          {
+            "token": "ClaudeBot",
+            "role": "training",
+            "status": 403,
+            "result": "challenged",
+            "words": 0,
+            "error": "HTTP 403"
+          }
+        ]
+      }
+    },
+    {
+      "id": "indexable",
+      "group": "read",
+      "title": "1 page tells search engines not to index it",
+      "status": "fail",
+      "severity": "critical",
+      "summary": "noindex on /about, in a robots meta tag or an X-Robots-Tag header.",
+      "why": "Google: to be shown in AI Overviews or AI Mode, a page must be indexed. A noindex page is in no index, so no assistant that searches can find it.",
+      "fix": "Remove noindex from the pages buyers should find. It is often left on from a staging setup.",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "evidence": {}
+    },
+    {
+      "id": "quotable",
+      "group": "read",
+      "title": "Pages may be quoted",
+      "status": "pass",
+      "severity": null,
+      "summary": "No nosnippet or max-snippet:0 on the pages checked.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "evidence": {}
+    },
+    {
+      "id": "raw_html",
+      "group": "read",
+      "title": "1 page is empty until JavaScript runs",
+      "status": "fail",
+      "severity": "high",
+      "summary": "/pricing has 4 words in its HTML.",
+      "why": "Google says it can process JavaScript. OpenAI, Anthropic and Perplexity do not say their crawlers run it, so words that exist only after scripts run may never reach them.",
+      "fix": "Send the words in the HTML itself: server-side rendering, static generation, or pre-rendering for the pages buyers read.",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
+      "evidence": {}
+    },
+    {
+      "id": "pricing_readable",
+      "group": "read",
+      "title": "The pricing page shows no price until scripts run",
+      "status": "fail",
+      "severity": "medium",
+      "summary": "/pricing answered 200 with 4 words and no price among them.",
+      "why": "An assistant asked what you cost answers from what it can read. With no price in the HTML it guesses from other sites or from habit, which is how invented prices and invented free trials get said.",
+      "fix": "Write the prices, the billing period and whether there is a free plan or trial as plain text in the page's HTML.",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "title_description",
+      "group": "identity",
+      "title": "The homepage is missing a meta description",
+      "status": "fail",
+      "severity": "low",
+      "summary": "Read from the homepage's HTML.",
+      "why": "The title and description are the first words a search index stores for a page and the label an assistant shows beside a link.",
+      "fix": "Add a title that names the business and what it is, and a one-sentence description.",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "structured_data",
+      "group": "identity",
+      "title": "Structured data is present and valid",
+      "status": "pass",
+      "severity": null,
+      "summary": "JSON-LD types found: Blog.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "entity",
+      "group": "identity",
+      "title": "Structured data does not name the business",
+      "status": "fail",
+      "severity": "low",
+      "summary": "None of the JSON-LD blocks is an Organization, LocalBusiness, Person or SoftwareApplication with a name.",
+      "why": "This is the block that tells a machine which business the site belongs to, in the business's own words.",
+      "fix": "Add this to the homepage, with the name exactly as you write it everywhere else.",
+      "snippet": "<script type=\"application/ld+json\">\n{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"name\": \"Northside Coffee Roasters\",\n  \"url\": \"https://northsidecoffee.example/\"\n}\n</script>",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "product_facts",
+      "group": "identity",
+      "title": "No Product block found",
+      "status": "fail",
+      "severity": "medium",
+      "summary": "Looked on the homepage and the product pages found. Check one product page directly with --page /products/your-product.",
+      "why": "Shopping answers quote price and stock. Read from Product and Offer data they are exact; read from page text they are a guess, and a wrong price or a sold-out recommendation costs the sale.",
+      "fix": "Put Product and Offer JSON-LD in each product page's HTML with price, priceCurrency and availability. Most store platforms do this by default; a custom theme may have removed it.",
+      "snippet": "",
+      "source": "",
+      "evidence": {}
+    },
+    {
+      "id": "questions",
+      "group": "identity",
+      "title": "No questions answered on the pages checked",
+      "status": "info",
+      "severity": null,
+      "summary": "0 headings written as a question, and no FAQPage block.",
+      "why": "People ask assistants questions. A page that states a buyer's question and answers it in the next sentence gives the assistant a passage it can lift whole.",
+      "fix": "Where it helps a reader, add the questions buyers really ask (cost, fit, how it compares) with direct answers. Write them for people; Google warns against pages made only to catch every phrasing.",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+      "evidence": {}
+    },
+    {
+      "id": "sitemap",
+      "group": "discovery",
+      "title": "The sitemap lists the site's pages",
+      "status": "pass",
+      "severity": null,
+      "summary": "24 pages in 1 sitemap file.",
+      "why": "",
+      "fix": "",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "evidence": {}
+    },
+    {
+      "id": "sitemap_dates",
+      "group": "discovery",
+      "title": "Most sitemap dates are the same day",
+      "status": "fail",
+      "severity": "low",
+      "summary": "24 of 24 dated pages say 2026-11-26.",
+      "why": "Google uses lastmod only when it is consistently and verifiably accurate. One date stamped on every page at build time teaches a crawler to ignore the field, so a real update goes unnoticed.",
+      "fix": "If those pages did not all change that day, write each page's own last change instead of the build date.",
+      "snippet": "",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap",
+      "evidence": {
+        "urls": 24,
+        "dated": 24,
+        "topDate": "2026-11-26",
+        "topCount": 24,
+        "sameDay": true
+      }
+    },
+    {
+      "id": "llms_txt",
+      "group": "discovery",
+      "title": "No llms.txt",
+      "status": "info",
+      "severity": null,
+      "summary": "https://northsidecoffee.example/llms.txt answered 404.",
+      "why": "Google says its Search, AI Overviews included, does not use llms.txt, and no answer engine has said it ranks by it. Coding agents and some AI tools do read it to find a site's main pages. It costs little and decides nothing.",
+      "fix": "Optional. `marsell-aeo llms https://northsidecoffee.example` writes a starting file from your sitemap.",
+      "snippet": "",
+      "source": "https://llmstxt.org",
+      "evidence": {}
+    }
+  ],
+  "sections": [
+    "/",
+    "/pricing",
+    "/about",
+    "/blog"
+  ],
+  "bots": [
+    {
+      "token": "OAI-SearchBot",
+      "maker": "OpenAI",
+      "role": "search",
+      "powers": "ChatGPT search",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "note": "OpenAI: a site opted out of OAI-SearchBot is not shown in ChatGPT search answers. A robots.txt change takes about a day to apply.",
+      "addressed": true,
+      "paths": {
+        "/": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        },
+        "/pricing": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        },
+        "/about": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        },
+        "/blog": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        }
+      },
+      "blocked": [
+        {
+          "path": "/",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        },
+        {
+          "path": "/pricing",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        },
+        {
+          "path": "/about",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        },
+        {
+          "path": "/blog",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "OAI-SearchBot"
+        }
+      ],
+      "probe": {
+        "token": "OAI-SearchBot",
+        "role": "search",
+        "status": 200,
+        "result": "ok",
+        "words": 368,
+        "error": null
+      }
+    },
+    {
+      "token": "PerplexityBot",
+      "maker": "Perplexity",
+      "role": "search",
+      "powers": "Perplexity",
+      "docs": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "note": "Perplexity: PerplexityBot surfaces and links sites in its search results. It is not used for model training.",
+      "addressed": true,
+      "paths": {
+        "/": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        },
+        "/pricing": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        },
+        "/about": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        },
+        "/blog": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        }
+      },
+      "blocked": [
+        {
+          "path": "/",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        },
+        {
+          "path": "/pricing",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        },
+        {
+          "path": "/about",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        },
+        {
+          "path": "/blog",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "PerplexityBot"
+        }
+      ],
+      "probe": {
+        "token": "PerplexityBot",
+        "role": "search",
+        "status": 200,
+        "result": "ok",
+        "words": 368,
+        "error": null
+      }
+    },
+    {
+      "token": "Claude-SearchBot",
+      "maker": "Anthropic",
+      "role": "search",
+      "powers": "Claude search",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "note": "Anthropic: blocking Claude-SearchBot stops Claude from indexing the site for search and may reduce its visibility in answers.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "Claude-SearchBot",
+        "role": "search",
+        "status": 403,
+        "result": "challenged",
+        "words": 0,
+        "error": "HTTP 403"
+      }
+    },
+    {
+      "token": "Googlebot",
+      "maker": "Google",
+      "role": "search",
+      "powers": "Google Search, AI Overviews and AI Mode",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "note": "Google: AI Overviews and AI Mode show pages from the Search index, so they read what Googlebot may crawl.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Bingbot",
+      "maker": "Microsoft",
+      "role": "search",
+      "powers": "Bing and Copilot",
+      "docs": "https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Applebot",
+      "maker": "Apple",
+      "role": "search",
+      "powers": "Siri, Spotlight and Safari",
+      "docs": "https://support.apple.com/en-us/119829",
+      "note": "Apple: with no Applebot group in robots.txt, Applebot follows the Googlebot group.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "MistralAI-Index",
+      "maker": "Mistral",
+      "role": "search",
+      "powers": "Mistral's search index",
+      "docs": "https://docs.mistral.ai/robots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Amzn-SearchBot",
+      "maker": "Amazon",
+      "role": "search",
+      "powers": "Alexa and Amazon search",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "ChatGPT-User",
+      "maker": "OpenAI",
+      "role": "live",
+      "powers": "ChatGPT opening a page for a user",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "note": "OpenAI: ChatGPT-User acts for a person who asked, so robots.txt rules may not apply to it.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "ChatGPT-User",
+        "role": "live",
+        "status": 200,
+        "result": "ok",
+        "words": 368,
+        "error": null
+      }
+    },
+    {
+      "token": "Perplexity-User",
+      "maker": "Perplexity",
+      "role": "live",
+      "powers": "Perplexity opening a page for a user",
+      "docs": "https://docs.perplexity.ai/docs/resources/perplexity-crawlers",
+      "note": "Perplexity: a person asked for the fetch, so Perplexity-User generally ignores robots.txt.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "Perplexity-User",
+        "role": "live",
+        "status": 200,
+        "result": "ok",
+        "words": 368,
+        "error": null
+      }
+    },
+    {
+      "token": "Claude-User",
+      "maker": "Anthropic",
+      "role": "live",
+      "powers": "Claude opening a page for a user",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "note": "Anthropic: blocking Claude-User stops Claude from retrieving the site's pages when a person asks about them.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": {
+        "token": "Claude-User",
+        "role": "live",
+        "status": 403,
+        "result": "challenged",
+        "words": 0,
+        "error": "HTTP 403"
+      }
+    },
+    {
+      "token": "Google-Extended",
+      "maker": "Google",
+      "role": "live",
+      "powers": "Gemini grounding and training",
+      "docs": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers",
+      "note": "Google: a control token with no request of its own. Blocking it keeps the site out of Gemini's grounding and training. Google Search is unaffected.",
+      "addressed": true,
+      "paths": {
+        "/": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        },
+        "/pricing": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        },
+        "/about": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        },
+        "/blog": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        }
+      },
+      "blocked": [
+        {
+          "path": "/",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        },
+        {
+          "path": "/pricing",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        },
+        {
+          "path": "/about",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        },
+        {
+          "path": "/blog",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "Google-Extended"
+        }
+      ],
+      "probe": null
+    },
+    {
+      "token": "MistralAI-User",
+      "maker": "Mistral",
+      "role": "live",
+      "powers": "Mistral's assistant opening a page for a user",
+      "docs": "https://docs.mistral.ai/robots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "DuckAssistBot",
+      "maker": "DuckDuckGo",
+      "role": "live",
+      "powers": "DuckDuckGo's AI-assisted answers",
+      "docs": "https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Amzn-User",
+      "maker": "Amazon",
+      "role": "live",
+      "powers": "Alexa fetching a page for a user",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Meta-ExternalFetcher",
+      "maker": "Meta",
+      "role": "live",
+      "powers": "Meta AI opening a page for a user",
+      "docs": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+      "note": "Meta: the fetch was requested by a user, so this crawler may bypass robots.txt.",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "GPTBot",
+      "maker": "OpenAI",
+      "role": "training",
+      "powers": "OpenAI model training",
+      "docs": "https://developers.openai.com/api/docs/bots",
+      "note": "",
+      "addressed": true,
+      "paths": {
+        "/": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        },
+        "/pricing": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        },
+        "/about": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        },
+        "/blog": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        }
+      },
+      "blocked": [
+        {
+          "path": "/",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        },
+        {
+          "path": "/pricing",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        },
+        {
+          "path": "/about",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        },
+        {
+          "path": "/blog",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "GPTBot"
+        }
+      ],
+      "probe": {
+        "token": "GPTBot",
+        "role": "training",
+        "status": 200,
+        "result": "ok",
+        "words": 368,
+        "error": null
+      }
+    },
+    {
+      "token": "ClaudeBot",
+      "maker": "Anthropic",
+      "role": "training",
+      "powers": "Anthropic model training",
+      "docs": "https://support.claude.com/en/articles/8896518",
+      "note": "",
+      "addressed": true,
+      "paths": {
+        "/": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        },
+        "/pricing": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        },
+        "/about": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        },
+        "/blog": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        }
+      },
+      "blocked": [
+        {
+          "path": "/",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        },
+        {
+          "path": "/pricing",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        },
+        {
+          "path": "/about",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        },
+        {
+          "path": "/blog",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "ClaudeBot"
+        }
+      ],
+      "probe": {
+        "token": "ClaudeBot",
+        "role": "training",
+        "status": 403,
+        "result": "challenged",
+        "words": 0,
+        "error": "HTTP 403"
+      }
+    },
+    {
+      "token": "Applebot-Extended",
+      "maker": "Apple",
+      "role": "training",
+      "powers": "Apple model training",
+      "docs": "https://support.apple.com/en-us/119829",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "MistralAI-Training",
+      "maker": "Mistral",
+      "role": "training",
+      "powers": "Mistral model training",
+      "docs": "https://docs.mistral.ai/robots",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Meta-ExternalAgent",
+      "maker": "Meta",
+      "role": "training",
+      "powers": "Meta model training",
+      "docs": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "Amazonbot",
+      "maker": "Amazon",
+      "role": "training",
+      "powers": "Amazon's products and model training",
+      "docs": "https://developer.amazon.com/docs/amazonbot/amazonbot",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    },
+    {
+      "token": "CCBot",
+      "maker": "Common Crawl",
+      "role": "training",
+      "powers": "Common Crawl, the open archive many models train on",
+      "docs": "https://commoncrawl.org/ccbot",
+      "note": "",
+      "addressed": true,
+      "paths": {
+        "/": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        },
+        "/pricing": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        },
+        "/about": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        },
+        "/blog": {
+          "allowed": false,
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        }
+      },
+      "blocked": [
+        {
+          "path": "/",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        },
+        {
+          "path": "/pricing",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        },
+        {
+          "path": "/about",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        },
+        {
+          "path": "/blog",
+          "via": "explicit",
+          "rule": "Disallow: /",
+          "group": "CCBot"
+        }
+      ],
+      "probe": null
+    },
+    {
+      "token": "Bytespider",
+      "maker": "ByteDance",
+      "role": "training",
+      "powers": "ByteDance model training",
+      "docs": "",
+      "note": "",
+      "addressed": false,
+      "paths": {
+        "/": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/pricing": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/about": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        },
+        "/blog": {
+          "allowed": true,
+          "via": "wildcard",
+          "rule": null,
+          "group": "*"
+        }
+      },
+      "blocked": [],
+      "probe": null
+    }
+  ],
+  "subdomains": [],
+  "pages": [
+    {
+      "kind": "home",
+      "url": "https://northsidecoffee.example/",
+      "path": "/",
+      "status": 200,
+      "error": null,
+      "seconds": 0.7,
+      "words": 368,
+      "scriptShell": false,
+      "title": "Northside Coffee Roasters",
+      "description": "",
+      "canonical": null,
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [],
+      "schemaErrors": [],
+      "h1": [
+        "Coffee, roasted on Tuesdays"
+      ],
+      "hasPrice": false,
+      "truncated": false
+    },
+    {
+      "kind": "pricing",
+      "url": "https://northsidecoffee.example/pricing",
+      "path": "/pricing",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 4,
+      "scriptShell": true,
+      "title": "Plans",
+      "description": "",
+      "canonical": null,
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [],
+      "schemaErrors": [],
+      "h1": [],
+      "hasPrice": false,
+      "truncated": false
+    },
+    {
+      "kind": "about",
+      "url": "https://northsidecoffee.example/about",
+      "path": "/about",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 366,
+      "scriptShell": false,
+      "title": "About us",
+      "description": "",
+      "canonical": null,
+      "noindex": true,
+      "nosnippet": false,
+      "schemaTypes": [],
+      "schemaErrors": [],
+      "h1": [
+        "About Northside"
+      ],
+      "hasPrice": false,
+      "truncated": false
+    },
+    {
+      "kind": "blog",
+      "url": "https://northsidecoffee.example/blog",
+      "path": "/blog",
+      "status": 200,
+      "error": null,
+      "seconds": 0.0,
+      "words": 367,
+      "scriptShell": false,
+      "title": "Blog",
+      "description": "Notes from the roastery.",
+      "canonical": null,
+      "noindex": false,
+      "nosnippet": false,
+      "schemaTypes": [
+        "Blog"
+      ],
+      "schemaErrors": [],
+      "h1": [
+        "The roasting log"
+      ],
+      "hasPrice": false,
+      "truncated": false
+    }
+  ],
+  "robots": {
+    "url": "https://northsidecoffee.example/robots.txt",
+    "status": 200,
+    "real": true,
+    "sitemaps": [
+      "https://northsidecoffee.example/sitemap.xml"
+    ]
+  },
+  "sitemaps": {
+    "files": [
+      {
+        "url": "https://northsidecoffee.example/sitemap.xml",
+        "status": 200,
+        "kind": "urlset",
+        "urls": 24
+      }
+    ],
+    "pages": 24,
+    "notRead": 0,
+    "lastmod": {
+      "urls": 24,
+      "dated": 24,
+      "topDate": "2026-11-26",
+      "topCount": 24,
+      "sameDay": true
+    }
+  },
+  "llmsTxt": {
+    "present": false,
+    "status": 404,
+    "full": false
+  },
+  "findings": [
+    {
+      "severity": "critical",
+      "code": "ai_search_access",
+      "message": "robots.txt blocks 2 AI search crawlers. OAI-SearchBot (ChatGPT search) on /, /about, /blog and /pricing: `Disallow: /` in its own group; PerplexityBot (Perplexity) on /, /about, /blog and /pricing: `Disallow: /` in its own group."
+    },
+    {
+      "severity": "critical",
+      "code": "indexable",
+      "message": "1 page tells search engines not to index it. noindex on /about, in a robots meta tag or an X-Robots-Tag header."
+    },
+    {
+      "severity": "high",
+      "code": "ai_live_access",
+      "message": "robots.txt blocks 1 AI live-answer crawler. Google-Extended (Gemini grounding and training) on /, /about, /blog and /pricing: `Disallow: /` in its own group."
+    },
+    {
+      "severity": "high",
+      "code": "raw_html",
+      "message": "1 page is empty until JavaScript runs. /pricing has 4 words in its HTML."
+    },
+    {
+      "severity": "medium",
+      "code": "firewall",
+      "message": "Requests in the name of 2 AI crawlers were turned away. A browser got the homepage. The same request naming Claude-SearchBot (answered 403, a challenge page) and Claude-User (answered 403, a challenge page) did not. These requests came from your network, not the crawler's own, so confirm in the firewall's bot log before changing anything."
+    },
+    {
+      "severity": "medium",
+      "code": "pricing_readable",
+      "message": "The pricing page shows no price until scripts run. /pricing answered 200 with 4 words and no price among them."
+    },
+    {
+      "severity": "medium",
+      "code": "product_facts",
+      "message": "No Product block found. Looked on the homepage and the product pages found. Check one product page directly with --page /products/your-product."
+    },
+    {
+      "severity": "low",
+      "code": "title_description",
+      "message": "The homepage is missing a meta description. Read from the homepage's HTML."
+    },
+    {
+      "severity": "low",
+      "code": "entity",
+      "message": "Structured data does not name the business. None of the JSON-LD blocks is an Organization, LocalBusiness, Person or SoftwareApplication with a name."
+    },
+    {
+      "severity": "low",
+      "code": "sitemap_dates",
+      "message": "Most sitemap dates are the same day. 24 of 24 dated pages say 2026-11-26."
+    }
+  ]
+}

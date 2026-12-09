@@ -9,7 +9,7 @@ from typing import Any, List, Optional
 
 from . import REPO_URL, __version__
 from .bots import ROLE_LABEL, ROLE_ORDER
-from .score import COHORT_LABEL, engine_label, unsearched_sentence
+from .score import COHORT_LABEL, engine_label, readers_sentence, unsearched_sentence
 from .sitecheck import GROUPS
 
 MARK_LABEL = {
@@ -203,6 +203,8 @@ def _answers_section(score: dict) -> str:
     out.append(f'<p class="lead">{lead}.</p>')
     if c["unlabelled"]:
         out.append(f'<p class="lead"><b>{c["unlabelled"]:,} answers have not been read yet</b>, so named and recommended are undercounted. Cited is counted from the links themselves.</p>')
+    if readers_sentence(score):
+        out.append(f'<p class="muted">{e(readers_sentence(score))}</p>')
 
     if "diff" in score:
         d = score["diff"]

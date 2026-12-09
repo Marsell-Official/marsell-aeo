@@ -33,13 +33,18 @@ jobs:
         run: python skills/marsell-aeo/scripts/aeo.py score examples/getmarsell.com/answers.json --format md
 
   action:
-    name: The action, on the demo site
-    runs-on: ubuntu-latest
+    name: The actions, on the demo sites (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest] # macOS runs the same script under its older bash
     steps:
       - uses: actions/checkout@v7
-      - name: Start the demo site
+      - name: Start two demo sites, one failing and one that gets it right
         run: |
           python3 skills/marsell-aeo/scripts/tests/demo_site.py 8765 &
+          python3 skills/marsell-aeo/scripts/tests/demo_site.py 8766 harbor &
           sleep 2
       - name: The check finds its problems and fails the step
         id: broken
@@ -54,7 +59,49 @@ jobs:
           OUTCOME: ${{ steps.broken.outcome }}
           REPORT_HTML: ${{ steps.broken.outputs.report-html }}
           REPORT_JSON: ${{ steps.broken.outputs.report-json }}
+          BADGE: ${{ steps.broken.outputs.badge }}
         run: |
           test "$OUTCOME" = "failure"
           test -s "$REPORT_HTML"
           test -s "$REPORT_JSON"
+          grep -q "shut out of part of this site" "$BADGE"
+
+      # The failing site stands in for a pull request's preview, and the good one for the live site. Outside a pull
+      # request there is nowhere to comment: the step says so and goes on.
+      - name: With the live site beside it, a problem left out and a comment asked for, the step still passes
+        id: change
+        uses: ./
+        with:
+          url: http://127.0.0.1:8765
+          base-url: http://127.0.0.1:8766
+          archetype: dtc
+          fail-on: none
+          ignore: indexable raw_html
+          comment: true
+      - name: It wrote what the change did
+        env:
+          REPORT_JSON: ${{ steps.change.outputs.report-json }}
+        run: |
+          grep -q "AI crawlers newly shut out" "$(dirname "$REPORT_JSON")/changes.md"
+          python3 -c "import json, sys; c = {x['id']: x for x in json.load(open(sys.argv[1]))['checks']}; assert c['indexable']['leftOut'] == 'critical', c['indexable']" "$REPORT_JSON"
+
+      - name: The weekly run keeps its folder, and fails the step only after it is kept
+        id: track
+        continue-on-error: true
+        uses: ./track
+        with:
+          url: http://127.0.0.1:8765
+          dir: aeo-test
+          archetype: dtc
+          fail-on: critical
+          commit: false
+      - name: It failed, and the folder is whole
+        env:
+          OUTCOME: ${{ steps.track.outcome }}
+        run: |
+          test "$OUTCOME" = "failure"
+          test -s aeo-test/README.md
+          test -s aeo-test/report.html
+          test -s aeo-test/history.json
+          grep -q "shut out of part of this site" aeo-test/badge.svg
+          grep -q "This is the first run" aeo-test/README.md

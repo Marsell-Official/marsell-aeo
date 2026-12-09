@@ -203,8 +203,19 @@ def apply_labels(answers: List[dict], labels: Any) -> int:
             target["note"] = label["note"]
         if given:
             target["labelled"] = True
+            if label.get("readBy"):  # the model that read this answer, when a model did (`label`)
+                target["readBy"] = str(label["readBy"])
             matched += 1
     return matched
+
+
+def readers_sentence(score: dict) -> str:
+    """One plain sentence on the answers a model read, or "" when a person or an agent read them all."""
+    count, models = score["counts"].get("readByModel", 0), score.get("readers") or []
+    if not count:
+        return ""
+    by = models[0] if len(models) == 1 else ", ".join(models[:-1]) + " and " + models[-1]
+    return f"{count} of these answers {'was' if count == 1 else 'were'} read by a model ({by}), not by a person. Read a few yourself before acting on one."
 
 
 def unsearched_sentence(score: dict) -> str:
@@ -266,6 +277,7 @@ def score_answers(
     prompt_engines_silent: Dict[str, List[str]] = defaultdict(list)
     prompt_unrecorded: set = set()
     engines_seen: List[str] = []
+    readers: List[str] = []
 
     for a in answers:
         engine = a["engine"]
@@ -293,6 +305,10 @@ def score_answers(
             continue  # an engine that showed no answer is not an engine that left the business out
         if not a["labelled"]:
             counts["unlabelled"] += 1
+        elif a.get("readBy"):
+            counts["readByModel"] += 1
+            if a["readBy"] not in readers:
+                readers.append(str(a["readBy"]))
         searches[engine]["answers"] += 1
         if a.get("searched") is False:  # recorded as such when collected; a missing field is not a "no"
             searches[engine]["unsearched"] += 1
@@ -400,7 +416,9 @@ def score_answers(
             "noAnswer": counts["noAnswer"],
             "errors": counts["errors"],
             "unlabelled": counts["unlabelled"],
+            "readByModel": counts["readByModel"],
         },
+        "readers": sorted(readers),
         "rates": {
             "citedPct": _pct(counts["cited"], buyer),
             "namedPct": _pct(counts["named"], buyer),

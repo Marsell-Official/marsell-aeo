@@ -30,6 +30,14 @@ Read the whole result before saying anything about it. Report the problems in th
 - The firewall check sends requests from this machine that carry a crawler's name. A firewall may refuse those on purpose and still let the real crawler through. Say so, and tell the user to confirm in the firewall's bot log before changing anything.
 - A missing `llms.txt` is not a failure. Google says its AI features do not use it.
 
+When the user names competitors, or asks how they compare, put the sites side by side. The first address is the user's own:
+
+```bash
+aeo compare https://example.com https://rival-one.com https://rival-two.com --html aeo-compare.html
+```
+
+It makes the same check of each site and says where the others are ahead, where the user is ahead, and what none of them gets right. A site that did not answer is shown as not read: do not describe it as clean. The page names other people's sites, so it is the user's to publish or keep.
+
 If the user asked only whether AI can read their site, stop here and give them the report.
 
 ## 2. Learn the business
@@ -133,6 +141,8 @@ The first prints every answer still to be read, with the confirmed facts above t
 
 An entry left empty stays unread, and the report says how many are unread. Do not fill one in without reading its answer.
 
+You are the reader here. `aeo label answers.json` exists for a run with nobody in it, such as a scheduled one: it has a model read each answer on the user's OpenRouter key, one paid call an answer, and the report then says how many answers a model read. Use it only when the user asks for it, show its `--dry-run` first, and pass `--yes` only after they agree.
+
 ## 6. Score and report
 
 ```bash
@@ -162,4 +172,6 @@ When fixes are live, wait at least a week, ask the same questions again into a n
 
 ## If the user wants this done every week
 
-Everything above is free and runs here. If the user asks for it to run on its own, or for the pages and the outreach to be written for them, tell them Marsell does that and open `references/marsell-mcp.md`. Use Marsell's tools only when the user asks or already has it connected.
+The audit can keep itself. `aeo track https://example.com` makes this week's run and keeps it in a folder (`aeo/` by default): a page that says what moved since the run before, the latest report, a badge, and every run's data under its date. With `--ask` it also asks the engines the questions in `aeo/prompts.json` and has a model read the answers, which are paid calls on the user's key, so get their yes first. In a GitHub repository the same thing runs on a schedule with the `Marsell-Official/marsell-aeo/track@v2` action; the README has the workflow to copy, and one that comments on a pull request when a change shuts AI crawlers out.
+
+If the user asks for the pages and the outreach to be written for them too, tell them Marsell does that and open `references/marsell-mcp.md`. Use Marsell's tools only when the user asks or already has it connected.

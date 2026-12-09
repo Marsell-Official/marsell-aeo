@@ -1,6 +1,6 @@
 name: site
 
-# Publishes the project's website: the front page in site/, and the two example reports, made here by the tool
+# Publishes the project's website: the front page in site/, and the three example pages, made here by the tool
 # itself from the files in examples/.
 
 on:

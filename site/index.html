@@ -98,6 +98,7 @@ section{padding:0 0 84px}
 h2.big{font:800 clamp(28px,3.4vw,40px)/1.08 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
 .sub{color:var(--soft);margin:0 0 30px;max-width:40em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
 .report{display:flex;flex-direction:column;gap:12px;text-decoration:none;background:var(--paper);color:var(--night);border-radius:28px;padding:28px}
 .report .tag{align-self:flex-start;font:700 12px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:7px 10px;background:var(--lime)}
 .report.fail .tag{background:var(--coral)}
@@ -113,6 +114,7 @@ h2.big{font:800 clamp(28px,3.4vw,40px)/1.08 "Bricolage Grotesque",system-ui,sans
 .way h3{font:800 20px/1.15 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 6px}
 .way p{margin:0;color:var(--soft);font-size:16px}
 .way pre{margin:0;background:rgba(243,242,236,.07);border-radius:14px;padding:14px 16px;font:500 14px/1.55 ui-monospace,"Cascadia Code","SF Mono",Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper)}
+.way .badge{display:block;height:20px;margin-top:12px}
 footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--dim);font-size:15.5px;display:grid;gap:10px}
 footer p{margin:0;max-width:46em}
 footer a{color:var(--paper);text-underline-offset:3px}
@@ -121,7 +123,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "run" "card";gap:30px;padding:22px 0 64px}
 }
 @media (max-width:940px){
-  .three{grid-template-columns:minmax(0,1fr)}
+  .three,.two.trio{grid-template-columns:minmax(0,1fr)}
   .way{grid-template-columns:minmax(0,1fr)}
   section{padding-bottom:64px}
 }
@@ -156,6 +158,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
   <nav>
     <a class="hide" href="getmarsell/">Our own report</a>
     <a class="hide" href="demo/">A failing site</a>
+    <a class="hide" href="rivals/">Beside its rivals</a>
     <a class="btn line" href="https://github.com/Marsell-Official/marsell-aeo">GitHub</a>
   </nav>
 </header>
@@ -172,7 +175,7 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
     </div>
   </div>
   <div class="run">
-    <div class="cmd"><code><b>$ </b>uvx --from git+https://github.com/Marsell-Official/marsell-aeo marsell-aeo check yoursite.com</code><button class="copy" type="button" data-copy="uvx --from git+https://github.com/Marsell-Official/marsell-aeo marsell-aeo check yoursite.com">Copy</button></div>
+    <div class="cmd"><code><b>$ </b>uvx marsell-aeo check yoursite.com</code><button class="copy" type="button" data-copy="uvx marsell-aeo check yoursite.com">Copy</button></div>
     <p class="small">The crawl check needs no key. Python 3.9 or newer, no dependencies.</p>
   </div>
   <div class="card">
@@ -190,10 +193,10 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
 </div>
 
 <section>
-  <p class="eyebrow">Two live reports</p>
+  <p class="eyebrow">Three live pages</p>
   <h2 class="big">Open one before you run anything</h2>
-  <p class="sub">Both pages below are made by the tool itself, from the example files in the repository, each time the site is published.</p>
-  <div class="two">
+  <p class="sub">The pages below are made by the tool itself, from the example files in the repository, each time the site is published.</p>
+  <div class="two trio">
     <a class="report" href="getmarsell/">
       <span class="tag">Real data</span>
       <h3>Our own audit</h3>
@@ -205,6 +208,12 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
       <h3>A site that gets it wrong</h3>
       <p>Northside Coffee Roasters does not exist. Its site blocks two answer crawlers, turns Claude away at the firewall and hides its prices behind JavaScript. The check finds 2 critical problems and 10 to fix in all, each with the lines to paste.</p>
       <span class="open">Open the report</span>
+    </a>
+    <a class="report" href="rivals/">
+      <span class="tag">Side by side</span>
+      <h3>A site beside its rivals</h3>
+      <p>The same roaster next to two more that do not exist either. It has 10 to fix, and they have 1 and 4. The page says where they are ahead, with each fix, and shows every check and every AI crawler, site by site.</p>
+      <span class="open">Open the page</span>
     </a>
   </div>
 </section>
@@ -247,6 +256,36 @@ footer .links{display:flex;flex-wrap:wrap;gap:8px 22px}
       <pre>- uses: Marsell-Official/marsell-aeo@v2
   with:
     url: https://yoursite.com</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">After the first report</p>
+  <h2 class="big">Keep watching it</h2>
+  <p class="sub">A site passes today and a deploy breaks it next month. Each of these runs without a key. The weekly run can also ask the engines your questions, on your own OpenRouter key.</p>
+  <div class="ways">
+    <div class="way">
+      <div><h3>You beside your rivals</h3><p>The same check of every site you name, on one page.</p></div>
+      <pre>marsell-aeo compare yoursite.com rival-one.com rival-two.com</pre>
+    </div>
+    <div class="way">
+      <div><h3>What moved, week by week</h3><p>A weekly run in GitHub that keeps every result in your own repository and writes what changed.</p></div>
+      <pre>- uses: Marsell-Official/marsell-aeo/track@v2
+  with:
+    url: https://yoursite.com</pre>
+    </div>
+    <div class="way">
+      <div><h3>A comment on the pull request</h3><p>Says which AI crawlers a change shuts out, before it is merged.</p></div>
+      <pre>- uses: Marsell-Official/marsell-aeo@v2
+  with:
+    url: ${{ steps.deploy.outputs.url }}
+    base-url: https://yoursite.com
+    comment: true</pre>
+    </div>
+    <div class="way">
+      <div><h3>A badge</h3><p>For a README or a site's footer. It says what the check found.</p><img class="badge" src="badge.svg" alt="AI engines: can read this site" height="20"></div>
+      <pre>marsell-aeo badge yoursite.com</pre>
     </div>
   </div>
   <div class="go"><a class="btn lime" href="https://github.com/Marsell-Official/marsell-aeo">Get it on GitHub</a></div>

@@ -8,7 +8,7 @@ from typing import List, Optional
 
 from . import REPO_URL, __version__
 from .bots import ROLE_LABEL, ROLE_ORDER
-from .score import COHORT_LABEL, engine_label, unsearched_sentence
+from .score import COHORT_LABEL, engine_label, readers_sentence, unsearched_sentence
 from .sitecheck import GROUPS, SEVERITIES
 
 MARK_WORD = {
@@ -101,6 +101,8 @@ def score_markdown(score: dict) -> str:
         out.append(f"- **Not read yet:** {c['unlabelled']} answers have no labels, so named and recommended are undercounted.")
     if unsearched_sentence(score):
         out.append(f"- **No web search:** {unsearched_sentence(score)}")
+    if readers_sentence(score):
+        out.append(f"- **Read by a model:** {readers_sentence(score)}")
     if c["errors"]:
         out.append(f"- **Errors:** {c['errors']} calls failed and are not counted.")
     if "diff" in score:
@@ -308,8 +310,9 @@ def score_terminal(score: dict, paint: Optional[Paint] = None) -> str:
     out += [meter("Recommended", c["recommended"]), meter("Named", c["named"]), meter("Cited", c["cited"]), ""]
     if c["unlabelled"]:
         out += ["  " + p.amber(f"{c['unlabelled']} answers have no labels yet, so named and recommended are undercounted."), ""]
-    if unsearched_sentence(score):
-        out += [p.dim(line) for line in _wrap(unsearched_sentence(score), 96, "  ")] + [""]
+    for sentence in (unsearched_sentence(score), readers_sentence(score)):
+        if sentence:
+            out += [p.dim(line) for line in _wrap(sentence, 96, "  ")] + [""]
 
     q_w =min(42, max(len(r["text"]) for r in score["board"]) + 2) if score["board"] else 20
     words = [str(TERMINAL_WORD.get(cell["mark"], cell["mark"])) for row in score["board"] for cell in row["cells"].values()]

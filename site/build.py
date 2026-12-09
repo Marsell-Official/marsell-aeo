@@ -2,10 +2,10 @@
 
     python site/build.py _site
 
-The front page is site/index.html. The two example reports are made here by the tool itself, from the files in
-examples/, so the live pages always show what the current code produces. A report is written to be private
-(it carries noindex and no share card); these two are public examples, so their copies get a share card and
-may be indexed.
+The front page is site/index.html. The example pages (two reports, and one site beside its rivals) are made
+here by the tool itself, from the files in examples/, so the live pages always show what the current code
+produces. A page the tool writes is private (it carries noindex and no share card); these are public examples,
+so their copies get a share card and may be indexed.
 """
 
 from __future__ import annotations
@@ -39,6 +39,13 @@ REPORTS = [
         "title": "A site that fails the AI crawl check",
         "description": "A made-up coffee roaster whose site shuts AI answer engines out, and the report that says how to fix it.",
     },
+    {
+        "path": "rivals",
+        "command": "compare",
+        "args": ["examples/rivals/northsidecoffee.example.json", "examples/rivals/harborroasters.example.json", "examples/rivals/tincupcoffee.example.json"],
+        "title": "One site beside its rivals on the AI crawl check",
+        "description": "Three made-up coffee roasters, checked the same way: where the others are ahead, where you are, and what none of them gets right.",
+    },
 ]
 
 
@@ -67,16 +74,22 @@ def build(out: Path) -> None:
     shutil.copy(ROOT / "site" / "index.html", out / "index.html")
     shutil.copy(ROOT / "assets" / "social-preview.png", out / "og.png")
     (out / ".nojekyll").write_text("", encoding="utf-8")  # the folder is served as it is
+    # The badge the front page shows is the tool's own, made from our own check.
+    if cli.main(["badge", str(ROOT / "examples" / "getmarsell.com" / "site.json"), "-o", str(out / "badge.svg")]) != 0:
+        raise SystemExit("The badge was not written.")
     for page in REPORTS:
         target = out / page["path"] / "index.html"
         target.parent.mkdir()
         args = [str(ROOT / a) if a.startswith("examples/") else a for a in page["args"]]
-        code = cli.main(["report", *args, "-o", str(target), "-q"])
+        if page.get("command") == "compare":
+            code = cli.main(["compare", *args, "--html", str(target), "-q"])
+        else:
+            code = cli.main(["report", *args, "-o", str(target), "-q"])
         if code != 0 or not target.exists():
-            raise SystemExit(f"The report for {page['path']} was not written (exit {code}).")
+            raise SystemExit(f"The page for {page['path']} was not written (exit {code}).")
         text = target.read_text(encoding="utf-8")
         if PRIVATE not in text:
-            raise SystemExit("The report's head has changed: the noindex tag this script replaces is gone.")
+            raise SystemExit(f"The head of the page for {page['path']} has changed: the noindex tag this script replaces is gone.")
         target.write_text(text.replace(PRIVATE, share_card(page), 1), encoding="utf-8")
     # Each page's date is a real one: the front page's last commit, and for a report the day its data was collected.
     pages = [(BASE, last_commit_day("site/index.html"))]
